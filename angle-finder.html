@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ထောင့်ရှာပုစ္ဆာ (Angle Finder) — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .topic-pill-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .topic-switch-btn {
+      padding: 9px 15px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--bg-secondary); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .topic-switch-btn.active {
+      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      box-shadow: var(--glow-shadow);
+    }
+    .diagram-box {
+      margin: 12px 0 16px; padding: 14px; border-radius: 14px;
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      display: flex; justify-content: center; align-items: center; overflow-x: auto;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .quiz-progress-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px; padding: 12px 16px; border-radius: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      font-family: "JetBrains Mono", "Noto Sans Myanmar", sans-serif; font-size: 0.85rem;
+    }
+    .choice-option-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", sans-serif; font-size: 0.92rem; text-align: left; cursor: pointer;
+    }
+    .choice-option-btn.selected {
+      border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.22); font-weight: 700;
+    }
+    .submit-quiz-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+    .score-result-box {
+      margin-top: 22px; padding: 22px; border-radius: 16px;
+      border: 1.5px solid var(--accent-primary); background: var(--bg-secondary); text-align: center;
+    }
+    .score-big { font-family: "Orbitron", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-primary); margin: 8px 0; }
+    .score-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+    .secondary-action-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body data-topic="main">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a id="backToModuleLink" href="parallel.html" class="back-link">
+          <span>←</span>
+          <span id="backToModuleText">သင်ခန်းစာသို့ ပြန်သွားရန်</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span id="angleTopicBadge">ANGLE FINDER // ထောင့်ရှာပုစ္ဆာ</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 id="anglePageHeading" class="subpage-mm-heading">ထောင့်ရှာပုစ္ဆာများ — ပုံကြည့်၍ x, y ရှာဖွေခြင်း</h2>
+        <p class="subtitle"><span class="acronym">[ MYANMAR SCHOOL GEOMETRY ]</span> • ပုံအမျိုးမျိုးမှ ထောင့်တန်ဖိုးများ ရှာ၍ A, B, C, D မှ ရွေးချယ်ပါ</p>
+      </div>
+    </header>
+
+    <section class="exercises-panel">
+      <div class="section-label compact-label"><span class="line"></span><span>SELECT TOPIC &amp; LEVEL</span><span class="line"></span></div>
+
+      <div class="topic-pill-bar" role="group" aria-label="Geometry Topic">
+        <button type="button" class="topic-switch-btn active" data-topic="parallel">မြင်းပြိုင်နှင့် ဖြတ်မျဉ်း</button>
+        <button type="button" class="topic-switch-btn" data-topic="rectangle">စတုဂံ / စတုရန်း</button>
+        <button type="button" class="topic-switch-btn" data-topic="triangle">တြိဂံ</button>
+        <button type="button" class="topic-switch-btn" data-topic="circle">စက်ဝိုင်း</button>
+      </div>
+
+      <div class="level-selector" role="group" aria-label="Difficulty Level">
+        <button type="button" class="level-btn" data-level="easy"><span class="level-dot easy-dot"></span><span>EASY (အလွယ်)</span></button>
+        <button type="button" class="level-btn" data-level="normal"><span class="level-dot normal-dot"></span><span>NORMAL (အသင့်အတင့်)</span></button>
+        <button type="button" class="level-btn" data-level="hard"><span class="level-dot hard-dot"></span><span>HARD (အခက်အခဲ)</span></button>
+      </div>
+
+      <div id="questionArea" class="question-area">
+        <div id="anglePlaceholder" class="placeholder-card">
+          <span class="coord-tag">STATUS // CHOOSE LEVEL TO LOAD 10 RANDOM DIAGRAM SUMS</span>
+          <p class="placeholder-mm">Easy / Normal / Hard တစ်ခုခုကို နှိပ်ပါ</p>
+        </div>
+
+        <div id="angleSessionBox" style="display: none;">
+          <div class="quiz-progress-bar">
+            <span id="angleMetaText"></span>
+            <span id="angleAnsweredCounter">ဖြေဆိုပြီး: 0 / 10</span>
+          </div>
+          <div id="angleProblemsList" class="questions-list"></div>
+          <div class="submit-quiz-row">
+            <button type="button" id="angleReshuffleBtn" class="secondary-action-btn"><span>↻ ၁၀ ပုဒ် ထပ်မံကျပန်းရွေးရန်</span></button>
+            <button type="button" id="angleSubmitBtn" class="launch-btn"><span>အဖြေများ တင်သွင်းရန် (SUBMIT)</span><span class="arrow">→</span></button>
+          </div>
+          <div id="angleScoreBox" class="score-result-box" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>DIAGRAM ANGLE FINDER</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) { root.setAttribute("data-theme", t); themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE"; }
+
+    const topicMeta = {
+      parallel: { file: "parallel.html", labelMm: "မြင်းပြိုင်များနှင့် ဖြတ်မျဉ်းများ (Parallel & Intersecting Lines)", badge: "ANGLE FINDER // PARALLEL & INTERSECTING LINES" },
+      rectangle: { file: "rectangle.html", labelMm: "စတုဂံနှင့် စတုရန်းများ (Rectangles & Squares)", badge: "ANGLE FINDER // RECTANGLE & SQUARE" },
+      triangle: { file: "triangle.html", labelMm: "တြိဂံများ (Triangles)", badge: "ANGLE FINDER // TRIANGLES" },
+      circle: { file: "circle.html", labelMm: "စက်ဝိုင်းများ (Circles)", badge: "ANGLE FINDER // CIRCLES" }
+    };
+
+    // --- Distinct SVG Diagram Builders ---
+    function svgAltTransversal(given, target) {
+      return `<svg width="340" height="170" viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
+        <line x1="25" y1="45" x2="315" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="25" y1="125" x2="315" y2="125" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="95" y1="15" x2="245" y2="155" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="165" y="36" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${given}</text>
+        <text x="182" y="116" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${target}</text>
+      </svg>`;
+    }
+
+    function svgSameSideInterior(aTop, aBot) {
+      return `<svg width="340" height="170" viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="45" x2="310" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="30" y1="125" x2="310" y2="125" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="210" y1="15" x2="120" y2="155" stroke="#818cf8" stroke-width="2.5"/>
+        <text x="155" y="64" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${aTop}</text>
+        <text x="115" y="114" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${aBot}</text>
+      </svg>`;
+    }
+
+    function svgCrossLines(topA, rightA, botA, leftA) {
+      return `<svg width="300" height="165" viewBox="0 0 300 165" xmlns="http://www.w3.org/2000/svg">
+        <line x1="55" y1="25" x2="245" y2="140" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="55" y1="140" x2="245" y2="25" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="135" y="52" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${topA}</text>
+        <text x="186" y="87" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${rightA}</text>
+        <text x="135" y="124" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${botA}</text>
+        <text x="86" y="87" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${leftA}</text>
+      </svg>`;
+    }
+
+    function svgTwoTransversals(a1, a2) {
+      return `<svg width="350" height="170" viewBox="0 0 350 170" xmlns="http://www.w3.org/2000/svg">
+        <line x1="25" y1="45" x2="325" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="25" y1="125" x2="325" y2="125" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="70" y1="15" x2="145" y2="155" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="270" y1="15" x2="195" y2="155" stroke="#818cf8" stroke-width="2"/>
+        <text x="95" y="36" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a1}</text>
+        <text x="204" y="116" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a2}</text>
+      </svg>`;
+    }
+
+    // Distinct Rectangle Layouts
+    function svgRectCornerSplit(p1, p2) {
+      return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="65" y="26" width="190" height="118" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="65" y1="26" x2="255" y2="144" stroke="#f59e0b" stroke-width="2"/>
+        <text x="74" y="45" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${p1}</text>
+        <text x="108" y="44" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${p2}</text>
+      </svg>`;
+    }
+
+    function svgRectCenterDiagonals(centerA, sideA) {
+      return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="65" y="26" width="190" height="118" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="65" y1="26" x2="255" y2="144" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="255" y1="26" x2="65" y2="144" stroke="#818cf8" stroke-width="2"/>
+        <text x="145" y="75" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${centerA}</text>
+        <text x="185" y="89" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${sideA}</text>
+      </svg>`;
+    }
+
+    function svgRectExtBase(extA, innerA) {
+      return `<svg width="330" height="170" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="34" width="175" height="106" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="235" y1="140" x2="305" y2="140" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="204" y="130" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${innerA}</text>
+        <text x="245" y="130" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${extA}</text>
+      </svg>`;
+    }
+
+    function svgRectOppCornerRay(rayA, remA) {
+      return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="65" y="28" width="190" height="114" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="65" y1="142" x2="185" y2="28" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="166" y="46" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${rayA}</text>
+        <text x="206" y="46" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${remA}</text>
+      </svg>`;
+    }
+
+    // Distinct Triangle Layouts
+    function svgTriInterior(topA, leftA, rightA) {
+      return `<svg width="310" height="170" viewBox="0 0 310 170" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="155,22 55,142 255,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="142" y="48" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${topA}</text>
+        <text x="68" y="134" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${leftA}</text>
+        <text x="214" y="134" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${rightA}</text>
+      </svg>`;
+    }
+
+    function svgTriExterior(in1, in2, extA) {
+      return `<svg width="330" height="170" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="145,24 55,142 225,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="225" y1="142" x2="305" y2="142" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="133" y="50" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${in1}</text>
+        <text x="68" y="134" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${in2}</text>
+        <text x="236" y="132" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${extA}</text>
+      </svg>`;
+    }
+
+    function svgTriRightAltitude(a1, a2) {
+      return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="75,26 75,142 255,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="75" y1="26" x2="155" y2="142" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="82" y="48" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a1}</text>
+        <text x="122" y="134" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a2}</text>
+      </svg>`;
+    }
+
+    // Distinct Circle Layouts
+    function svgCircleCentralInscribed(cA, iA) {
+      return `<svg width="300" height="175" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="150" cy="88" r="3" fill="#f59e0b"/>
+        <line x1="150" y1="88" x2="104" y2="134" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="150" y1="88" x2="196" y2="134" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="150" y1="24" x2="104" y2="134" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="150" y1="24" x2="196" y2="134" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="136" y="106" fill="#f59e0b" font-size="12" font-weight="bold" font-family="JetBrains Mono">${cA}</text>
+        <text x="140" y="46" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${iA}</text>
+      </svg>`;
+    }
+
+    function svgCircleSemicircle(a1, a2) {
+      return `<svg width="300" height="175" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="86" y1="88" x2="214" y2="88" stroke="#f59e0b" stroke-width="2.5"/>
+        <polygon points="86,88 214,88 175,29" fill="none" stroke="#818cf8" stroke-width="2"/>
+        <text x="102" y="81" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a1}</text>
+        <text x="164" y="54" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a2}</text>
+      </svg>`;
+    }
+
+    function svgCircleCyclic(op1, op2) {
+      return `<svg width="300" height="175" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="150,24 214,88 150,152 86,88" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        <text x="140" y="44" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${op1}</text>
+        <text x="138" y="142" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${op2}</text>
+      </svg>`;
+    }
+
+    const angleProblemsPool = {
+      parallel: {
+        easy: [
+          { q: "ပုံပါ မျဉ်းပြိုင်တွင် ဝိသမတ်သတ်ထောင့် x ကို ရှာပါ။", svg: svgAltTransversal("65°", "x"), choices: ["65°", "115°", "25°", "90°"], answer: 0, explain: "ဝိသမတ်သတ်ထောင့်များ ညီမျှသဖြင့် x = 65°။" },
+          { q: "ပုံပါ မျဉ်းပြိုင်ကြား အတွင်းဘက်တစ်ဖက်တည်းထောင့် y ကို ရှာပါ။", svg: svgSameSideInterior("72°", "y"), choices: ["108°", "72°", "18°", "90°"], answer: 0, explain: "180° - 72° = 108° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းနှစ်ကြောင်းမှ ထိပ်ဆိုင်ထောင့် x ကို ရှာပါ။", svg: svgCrossLines("54°", "", "x", ""), choices: ["54°", "126°", "36°", "90°"], answer: 0, explain: "ထိပ်ဆိုင်ထောင့်များ ညီမျှ၍ x = 54°။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းမှ မျဉ်းဖြောင့်ပေါ်ရှိ ကပ်လျက်ထောင့် y ကို ရှာပါ။", svg: svgCrossLines("115°", "y", "", ""), choices: ["65°", "115°", "25°", "90°"], answer: 0, explain: "180° - 115° = 65° ဖြစ်သည်။" },
+          { q: "ပုံပါ မျဉ်းပြိုင်တွင် x ကို ရှာပါ။", svg: svgAltTransversal("83°", "x"), choices: ["83°", "97°", "7°", "90°"], answer: 0, explain: "ဝိသမတ်သတ်ထောင့် x = 83° ဖြစ်သည်။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့် x ကို ရှာပါ။", svg: svgSameSideInterior("95°", "x"), choices: ["85°", "95°", "15°", "90°"], answer: 0, explain: "180° - 95° = 85° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထိပ်ဆိုင်ထောင့် y ကို ရှာပါ။", svg: svgCrossLines("", "78°", "", "y"), choices: ["78°", "102°", "12°", "90°"], answer: 0, explain: "ထိပ်ဆိုင်ထောင့် y = 78° ဖြစ်သည်။" },
+          { q: "ပုံပါ မျဉ်းပြိုင်တွင် ဝိသမတ်သတ်ထောင့် y ကို ရှာပါ။", svg: svgAltTransversal("42°", "y"), choices: ["42°", "138°", "48°", "90°"], answer: 0, explain: "y = 42° ဖြစ်သည်။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့် y ကို ရှာပါ။", svg: svgSameSideInterior("124°", "y"), choices: ["56°", "124°", "34°", "90°"], answer: 0, explain: "180° - 124° = 56° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းမှ ကပ်လျက်ထောင့် x ကို ရှာပါ။", svg: svgCrossLines("68°", "", "", "x"), choices: ["112°", "68°", "22°", "90°"], answer: 0, explain: "180° - 68° = 112° ဖြစ်သည်။" },
+          { q: "ပုံပါ မျဉ်းပြိုင်တွင် ဝိသမတ်သတ်ထောင့် x ကို ရှာပါ။", svg: svgAltTransversal("109°", "x"), choices: ["109°", "71°", "19°", "90°"], answer: 0, explain: "x = 109° ဖြစ်သည်။" }
+        ],
+        normal: [
+          { q: "ပုံပါ မျဉ်းပြိုင်နှစ်ကြောင်းကြား ဝိသမတ်သတ်ထောင့် x ကို ရှာပါ။", svg: svgAltTransversal("67°", "x"), choices: ["67°", "113°", "23°", "90°"], answer: 0, explain: "x = 67° ဖြစ်သည်။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့် y ကို ရှာပါ။", svg: svgSameSideInterior("86°", "y"), choices: ["94°", "86°", "4°", "90°"], answer: 0, explain: "180° - 86° = 94° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းနှစ်ကြောင်းမှ ထောင့် x ကို ရှာပါ။", svg: svgCrossLines("122°", "x", "", ""), choices: ["58°", "122°", "32°", "90°"], answer: 0, explain: "180° - 122° = 58° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းနှစ်ကြောင်းမှ ထိပ်ဆိုင်ထောင့် y ကို ရှာပါ။", svg: svgCrossLines("49°", "", "y", ""), choices: ["49°", "131°", "41°", "90°"], answer: 0, explain: "y = 49° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းနှစ်ကြောင်းမှ ထောင့် x ကို ရှာပါ။", svg: svgTwoTransversals("64°", "x"), choices: ["64°", "116°", "26°", "90°"], answer: 0, explain: "ဝိသမတ်သတ်ထောင့်အရ x = 64° ဖြစ်သည်။" },
+          { q: "ပုံပါ မျဉ်းပြိုင်တွင် x ကို ရှာပါ။", svg: svgAltTransversal("118°", "x"), choices: ["118°", "62°", "28°", "90°"], answer: 0, explain: "x = 118° ဖြစ်သည်။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့် x ကို ရှာပါ။", svg: svgSameSideInterior("59°", "x"), choices: ["121°", "59°", "31°", "90°"], answer: 0, explain: "180° - 59° = 121° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းမှ ထောင့် y ကို ရှာပါ။", svg: svgCrossLines("", "104°", "y", ""), choices: ["76°", "104°", "14°", "90°"], answer: 0, explain: "180° - 104° = 76° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းနှစ်ကြောင်းမှ ထောင့် y ကို ရှာပါ။", svg: svgTwoTransversals("73°", "y"), choices: ["73°", "107°", "17°", "90°"], answer: 0, explain: "y = 73° ဖြစ်သည်။" },
+          { q: "ပုံပါ မျဉ်းပြိုင်တွင် ဝိသမတ်သတ်ထောင့် y ကို ရှာပါ။", svg: svgAltTransversal("91°", "y"), choices: ["91°", "89°", "1°", "90°"], answer: 0, explain: "y = 91° ဖြစ်သည်။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့် y ကို ရှာပါ။", svg: svgSameSideInterior("101°", "y"), choices: ["79°", "101°", "11°", "90°"], answer: 0, explain: "180° - 101° = 79° ဖြစ်သည်။" }
+        ],
+        hard: [
+          { q: "ပုံပါ ဝိသမတ်သတ်ထောင့်များ (3x + 10)° နှင့် (5x - 20)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgAltTransversal("(3x+10)°", "(5x-20)°"), choices: ["15", "20", "10", "25"], answer: 0, explain: "3x + 10 = 5x - 20 ⇒ 2x = 30 ⇒ x = 15။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ (2x + 15)° နှင့် (3x + 25)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("(2x+15)°", "(3x+25)°"), choices: ["28", "25", "30", "20"], answer: 0, explain: "5x + 40 = 180 ⇒ 5x = 140 ⇒ x = 28။" },
+          { q: "ပုံပါ ထိပ်ဆိုင်ထောင့်များ (4x - 6)° နှင့် (2x + 24)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCrossLines("(4x-6)°", "", "(2x+24)°", ""), choices: ["15", "12", "18", "10"], answer: 0, explain: "4x - 6 = 2x + 24 ⇒ 2x = 30 ⇒ x = 15။" },
+          { q: "ပုံပါ ဝိသမတ်သတ်ထောင့်များ (2x + 25)° နှင့် (4x - 15)° ဖြစ်လျှင် ထောင့်တန်ဖိုးကို ရှာပါ။", svg: svgAltTransversal("(2x+25)°", "(4x-15)°"), choices: ["65°", "55°", "75°", "45°"], answer: 0, explain: "2x + 25 = 4x - 15 ⇒ x = 20; 2(20)+25 = 65°။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ (x + 30)° နှင့် (2x + 30)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("(x+30)°", "(2x+30)°"), choices: ["40", "30", "50", "35"], answer: 0, explain: "3x + 60 = 180 ⇒ 3x = 120 ⇒ x = 40။" },
+          { q: "ပုံပါ ထိပ်ဆိုင်ထောင့်များ (5x - 12)° နှင့် (3x + 18)° ဖြစ်လျှင် ထောင့်တန်ဖိုးကို ရှာပါ။", svg: svgCrossLines("", "(5x-12)°", "", "(3x+18)°"), choices: ["63°", "53°", "73°", "48°"], answer: 0, explain: "2x = 30 ⇒ x = 15; 3(15)+18 = 63°။" },
+          { q: "ပုံပါ ဝိသမတ်သတ်ထောင့်များ (6x - 10)° နှင့် (4x + 20)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTwoTransversals("(6x-10)°", "(4x+20)°"), choices: ["15", "10", "20", "12"], answer: 0, explain: "2x = 30 ⇒ x = 15။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ 2x° နှင့် 4x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("2x°", "4x°"), choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
+          { q: "ပုံပါ ဝိသမတ်သတ်ထောင့်များ (3x + 5)° နှင့် (4x - 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgAltTransversal("(3x+5)°", "(4x-15)°"), choices: ["20", "15", "25", "10"], answer: 0, explain: "3x + 5 = 4x - 15 ⇒ x = 20။" },
+          { q: "ပုံပါ ထောင့် (2x + 20)° နှင့် ကပ်လျက်ထောင့် 4x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCrossLines("(2x+20)°", "4x°", "", ""), choices: ["26.67° (80/3)", "30", "25", "20"], answer: 0, explain: "6x + 20 = 180 ⇒ 6x = 160 ⇒ x = 80/3 (26.67)။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ (x + 40)° နှင့် (x + 60)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("(x+40)°", "(x+60)°"), choices: ["40", "50", "30", "60"], answer: 0, explain: "2x + 100 = 180 ⇒ 2x = 80 ⇒ x = 40။" }
+        ]
+      },
+      rectangle: {
+        easy: [
+          { q: "ပုံပါ ထောင့်မှန်စတုဂံထောင့် 90° ကို ထောင့်ဖြတ်မျဉ်းက ခွဲရာတွင် 35° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("35°", "x"), choices: ["55°", "35°", "65°", "45°"], answer: 0, explain: "90° - 35° = 55° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgRectExtBase("x", "90°"), choices: ["90°", "60°", "45°", "180°"], answer: 0, explain: "180° - 90° = 90° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းနှစ်ကြောင်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("110°", "x"), choices: ["70°", "110°", "20°", "90°"], answer: 0, explain: "180° - 110° = 70° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 42° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("42°", "x"), choices: ["48°", "42°", "58°", "38°"], answer: 0, explain: "90° - 42° = 48° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "65°"), choices: ["115°", "65°", "25°", "90°"], answer: 0, explain: "180° - 65° = 115° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုရန်း၏ ထောင့်မှန် 90° ကို ထောင့်ဖြတ်မျဉ်းက ခွဲရာတွင် x ကို ရှာပါ။", svg: svgRectCornerSplit("45°", "x"), choices: ["45°", "90°", "35°", "55°"], answer: 0, explain: "90° - 45° = 45° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("80°", "x"), choices: ["100°", "80°", "40°", "90°"], answer: 0, explain: "180° - 80° = 100° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 25° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("25°", "x"), choices: ["65°", "25°", "75°", "55°"], answer: 0, explain: "90° - 25° = 65° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "50°"), choices: ["130°", "50°", "40°", "90°"], answer: 0, explain: "180° - 50° = 130° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 60° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("60°", "x"), choices: ["30°", "60°", "40°", "90°"], answer: 0, explain: "90° - 60° = 30° ဖြစ်သည်။" }
+        ],
+        normal: [
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်တစ်ခု 74° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("74°", "x"), choices: ["106°", "74°", "16°", "90°"], answer: 0, explain: "180° - 74° = 106° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်ထောင့်တွင် 33° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("33°", "x"), choices: ["57°", "33°", "67°", "47°"], answer: 0, explain: "90° - 33° = 57° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "48°"), choices: ["132°", "48°", "42°", "90°"], answer: 0, explain: "180° - 48° = 132° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 52° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("52°", "x"), choices: ["38°", "52°", "48°", "62°"], answer: 0, explain: "90° - 52° = 38° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("126°", "x"), choices: ["54°", "126°", "36°", "90°"], answer: 0, explain: "180° - 126° = 54° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 19° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("19°", "x"), choices: ["71°", "19°", "81°", "61°"], answer: 0, explain: "90° - 19° = 71° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "83°"), choices: ["97°", "83°", "7°", "90°"], answer: 0, explain: "180° - 83° = 97° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 64° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("64°", "x"), choices: ["26°", "64°", "36°", "74°"], answer: 0, explain: "90° - 64° = 26° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("98°", "x"), choices: ["82°", "98°", "8°", "90°"], answer: 0, explain: "180° - 98° = 82° ဖြစ်သည်။" },
+          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 47° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("47°", "x"), choices: ["43°", "47°", "53°", "33°"], answer: 0, explain: "90° - 47° = 43° ဖြစ်သည်။" }
+        ],
+        hard: [
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (2x + 10)° နှင့် (x + 20)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(2x+10)°", "(x+20)°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (3x + 15)° နှင့် (2x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(3x+15)°", "(2x+15)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30။" },
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို 3x° နှင့် 2x° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("3x°", "2x°"), choices: ["18", "15", "20", "12"], answer: 0, explain: "5x = 90 ⇒ x = 18။" },
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (4x + 6)° နှင့် (2x + 24)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(4x+6)°", "(2x+24)°"), choices: ["10", "12", "15", "8"], answer: 0, explain: "6x + 30 = 90 ⇒ 6x = 60 ⇒ x = 10။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ 4x° နှင့် 2x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("4x°", "2x°"), choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (x + 25)° နှင့် (x + 15)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(x+25)°", "(x+15)°"), choices: ["25", "20", "30", "15"], answer: 0, explain: "2x + 40 = 90 ⇒ 2x = 50 ⇒ x = 25။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (x + 50)° နှင့် (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(x+50)°", "(2x+10)°"), choices: ["40", "30", "50", "20"], answer: 0, explain: "3x + 60 = 180 ⇒ 3x = 120 ⇒ x = 40။" },
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (5x - 5)° နှင့် (x + 5)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(5x-5)°", "(x+5)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "6x = 90 ⇒ x = 15။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (3x - 10)° နှင့် (3x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(3x-10)°", "(3x+10)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (2x + 30)° နှင့် x° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(2x+30)°", "x°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" }
+        ]
+      },
+      triangle: {
+        easy: [
+          { q: "ပုံပါ တြိဂံ၏ ထိပ်ထောင့် x ကို ရှာပါ။", svg: svgTriInterior("x", "60°", "70°"), choices: ["50°", "60°", "70°", "40°"], answer: 0, explain: "180° - (60° + 70°) = 50°။" },
+          { q: "ပုံပါ တြိဂံ၏ ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgTriExterior("50°", "65°", "x"), choices: ["115°", "65°", "50°", "125°"], answer: 0, explain: "50° + 65° = 115° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ထိပ်ထောင့် x ကို ရှာပါ။", svg: svgTriInterior("x", "45°", "85°"), choices: ["50°", "45°", "60°", "40°"], answer: 0, explain: "180° - (45° + 85°) = 50°။" },
+          { q: "ပုံပါ တြိဂံ၏ ပြင်ပထောင့် y ကို ရှာပါ။", svg: svgTriExterior("40°", "75°", "y"), choices: ["115°", "75°", "65°", "105°"], answer: 0, explain: "40° + 75° = 115° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံမှ x ကို ရှာပါ။", svg: svgTriRightAltitude("35°", "x"), choices: ["55°", "35°", "65°", "45°"], answer: 0, explain: "90° - 35° = 55° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ထိပ်ထောင့် x ကို ရှာပါ။", svg: svgTriInterior("x", "55°", "55°"), choices: ["70°", "55°", "65°", "60°"], answer: 0, explain: "180° - 110° = 70° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgTriExterior("60°", "60°", "x"), choices: ["120°", "60°", "90°", "100°"], answer: 0, explain: "60° + 60° = 120° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံမှ y ကို ရှာပါ။", svg: svgTriRightAltitude("50°", "y"), choices: ["40°", "50°", "60°", "30°"], answer: 0, explain: "90° - 50° = 40° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ထိပ်ထောင့် y ကို ရှာပါ။", svg: svgTriInterior("y", "72°", "48°"), choices: ["60°", "50°", "70°", "80°"], answer: 0, explain: "180° - 120° = 60° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgTriExterior("38°", "52°", "x"), choices: ["90°", "80°", "100°", "70°"], answer: 0, explain: "38° + 52° = 90° ဖြစ်သည်။" }
+        ],
+        normal: [
+          { q: "ပုံပါ တြိဂံ၏ ပြင်ပထောင့် 124° နှင့် အတွင်းထောင့် 68° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("x", "68°", "124°"), choices: ["56°", "68°", "124°", "46°"], answer: 0, explain: "124° - 68° = 56° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ထိပ်ထောင့် 44° နှင့် အခြေထောင့်များ ညီမျှလျှင် x ကို ရှာပါ။", svg: svgTriInterior("44°", "x", "x"), choices: ["68°", "44°", "58°", "72°"], answer: 0, explain: "(180° - 44°) ÷ 2 = 68° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံမှ x ကို ရှာပါ။", svg: svgTriRightAltitude("27°", "x"), choices: ["63°", "27°", "73°", "53°"], answer: 0, explain: "90° - 27° = 63° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgTriExterior("47°", "66°", "x"), choices: ["113°", "67°", "103°", "123°"], answer: 0, explain: "47° + 66° = 113° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ထိပ်ထောင့် 66° နှင့် အခြေထောင့်များ ညီမျှလျှင် y ကို ရှာပါ။", svg: svgTriInterior("66°", "y", "y"), choices: ["57°", "66°", "47°", "60°"], answer: 0, explain: "(180° - 66°) ÷ 2 = 57° ဖြစ်သည်။" },
+          { q: "ပုံပါ ပြင်ပထောင့် 135° နှင့် အတွင်းထောင့် 75° ဖြစ်လျှင် y ကို ရှာပါ။", svg: svgTriExterior("75°", "y", "135°"), choices: ["60°", "75°", "55°", "65°"], answer: 0, explain: "135° - 75° = 60° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံမှ x ကို ရှာပါ။", svg: svgTriRightAltitude("61°", "x"), choices: ["29°", "61°", "39°", "19°"], answer: 0, explain: "90° - 61° = 29° ဖြစ်သည်။" },
+          { q: "ပုံပါ တြိဂံ၏ ထိပ်ထောင့် x ကို ရှာပါ။", svg: svgTriInterior("x", "53°", "74°"), choices: ["53°", "63°", "43°", "57°"], answer: 0, explain: "180° - 127° = 53° ဖြစ်သည်။" },
+          { q: "ပုံပါ ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgTriExterior("58°", "49°", "x"), choices: ["107°", "97°", "117°", "73°"], answer: 0, explain: "58° + 49° = 107° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံမှ y ကို ရှာပါ။", svg: svgTriRightAltitude("42°", "y"), choices: ["48°", "42°", "58°", "38°"], answer: 0, explain: "90° - 42° = 48° ဖြစ်သည်။" }
+        ],
+        hard: [
+          { q: "ပုံပါ တြိဂံထောင့်များ x°, 2x°, 3x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriInterior("x°", "2x°", "3x°"), choices: ["30", "20", "40", "25"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
+          { q: "ပုံပါ ပြင်ပထောင့် 4x° သည် အတွင်းထောင့် (x + 20)° နှင့် (2x + 10)° ပေါင်းလဒ်ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("(x+20)°", "(2x+10)°", "4x°"), choices: ["30", "20", "40", "25"], answer: 0, explain: "3x + 30 = 4x ⇒ x = 30။" },
+          { q: "ပုံပါ တြိဂံထောင့်များ (x + 10)°, (x + 20)°, (x + 30)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriInterior("(x+10)°", "(x+20)°", "(x+30)°"), choices: ["40", "30", "50", "35"], answer: 0, explain: "3x + 60 = 180 ⇒ x = 40။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံတွင် 2x° နှင့် 3x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriRightAltitude("2x°", "3x°"), choices: ["18", "15", "20", "12"], answer: 0, explain: "5x = 90 ⇒ x = 18။" },
+          { q: "ပုံပါ ပြင်ပထောင့် (3x + 15)° သည် 65° နှင့် 40° ပေါင်းလဒ်ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("65°", "40°", "(3x+15)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "3x + 15 = 105 ⇒ 3x = 90 ⇒ x = 30။" },
+          { q: "ပုံပါ တြိဂံထောင့်များ 2x°, 3x°, 4x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriInterior("2x°", "3x°", "4x°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "9x = 180 ⇒ x = 20။" },
+          { q: "ပုံပါ ပြင်ပထောင့် (5x - 10)° နှင့် အတွင်းထောင့်များ 40°, 50° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("40°", "50°", "(5x-10)°"), choices: ["20", "18", "22", "15"], answer: 0, explain: "5x - 10 = 90 ⇒ 5x = 100 ⇒ x = 20။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံတွင် (x + 15)° နှင့် (2x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriRightAltitude("(x+15)°", "(2x+15)°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" },
+          { q: "ပုံပါ တြိဂံထောင့်များ (2x - 10)°, (2x)°, (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriInterior("(2x-10)°", "2x°", "(2x+10)°"), choices: ["30", "20", "40", "25"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
+          { q: "ပုံပါ ပြင်ပထောင့် (4x - 20)° သည် 50° နှင့် 50° ပေါင်းလဒ်ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("50°", "50°", "(4x-20)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "4x - 20 = 100 ⇒ 4x = 120 ⇒ x = 30။" }
+        ]
+      },
+      circle: {
+        easy: [
+          { q: "ပုံပါ စက်ဝိုင်းတွင် ဗဟိုထောင့် 80° ဖြစ်လျှင် စက်ဝိုင်းပေါ်ထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("80°", "x"), choices: ["40°", "80°", "160°", "20°"], answer: 0, explain: "80° ÷ 2 = 40° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 35° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "35°"), choices: ["70°", "35°", "140°", "55°"], answer: 0, explain: "2 × 35° = 70° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းတစ်ပိုင်းအတွင်း ထောင့် x ကို ရှာပါ။", svg: svgCircleSemicircle("90°", "x"), choices: ["90°", "45°", "60°", "180°"], answer: 0, explain: "အချင်းပေါ်တည်သော ထောင့်သည် 90° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းအတွင်းထည့် စတုဂံမှ မျက်နှာချင်းဆိုင်ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("70°", "x"), choices: ["110°", "70°", "20°", "90°"], answer: 0, explain: "180° - 70° = 110° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဗဟိုထောင့် 100° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("100°", "x"), choices: ["50°", "100°", "200°", "40°"], answer: 0, explain: "100° ÷ 2 = 50° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 25° ဖြစ်လျှင် ဗဟိုထောင့် y ကို ရှာပါ။", svg: svgCircleCentralInscribed("y", "25°"), choices: ["50°", "25°", "75°", "100°"], answer: 0, explain: "2 × 25° = 50° ဖြစ်သည်။" },
+          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် y ကို ရှာပါ။", svg: svgCircleCyclic("105°", "y"), choices: ["75°", "105°", "15°", "90°"], answer: 0, explain: "180° - 105° = 75° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဗဟိုထောင့် 60° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("60°", "x"), choices: ["30°", "60°", "120°", "40°"], answer: 0, explain: "60° ÷ 2 = 30° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 45° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "45°"), choices: ["90°", "45°", "135°", "60°"], answer: 0, explain: "2 × 45° = 90° ဖြစ်သည်။" },
+          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("85°", "x"), choices: ["95°", "85°", "5°", "90°"], answer: 0, explain: "180° - 85° = 95° ဖြစ်သည်။" }
+        ],
+        normal: [
+          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 48° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "48°"), choices: ["96°", "48°", "24°", "132°"], answer: 0, explain: "2 × 48° = 96° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဗဟိုထောင့် 124° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("124°", "x"), choices: ["62°", "124°", "56°", "90°"], answer: 0, explain: "124° ÷ 2 = 62° ဖြစ်သည်။" },
+          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("118°", "x"), choices: ["62°", "118°", "28°", "90°"], answer: 0, explain: "180° - 118° = 62° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 53° ဖြစ်လျှင် ဗဟိုထောင့် y ကို ရှာပါ။", svg: svgCircleCentralInscribed("y", "53°"), choices: ["106°", "53°", "127°", "90°"], answer: 0, explain: "2 × 53° = 106° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဗဟိုထောင့် 94° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("94°", "x"), choices: ["47°", "94°", "188°", "43°"], answer: 0, explain: "94° ÷ 2 = 47° ဖြစ်သည်။" },
+          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် y ကို ရှာပါ။", svg: svgCircleCyclic("64°", "y"), choices: ["116°", "64°", "26°", "90°"], answer: 0, explain: "180° - 64° = 116° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 61° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "61°"), choices: ["122°", "61°", "119°", "90°"], answer: 0, explain: "2 × 61° = 122° ဖြစ်သည်။" },
+          { q: "ပုံပါ ဗဟိုထောင့် 142° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("142°", "x"), choices: ["71°", "142°", "38°", "90°"], answer: 0, explain: "142° ÷ 2 = 71° ဖြစ်သည်။" },
+          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("97°", "x"), choices: ["83°", "97°", "7°", "90°"], answer: 0, explain: "180° - 97° = 83° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 29° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "29°"), choices: ["58°", "29°", "151°", "61°"], answer: 0, explain: "2 × 29° = 58° ဖြစ်သည်။" }
+        ],
+        hard: [
+          { q: "ပုံပါ ဗဟိုထောင့် 4x° နှင့် စက်ဝိုင်းပေါ်ထောင့် (x + 30)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("4x°", "(x+30)°"), choices: ["30", "20", "15", "40"], answer: 0, explain: "4x = 2(x + 30) ⇒ 2x = 60 ⇒ x = 30။" },
+          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ (2x + 10)° နှင့် (3x + 20)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("(2x+10)°", "(3x+20)°"), choices: ["30", "20", "40", "25"], answer: 0, explain: "5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30။" },
+          { q: "ပုံပါ ဗဟိုထောင့် (3x + 10)° နှင့် စက်ဝိုင်းပေါ်ထောင့် (2x - 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("(3x+10)°", "(2x-10)°"), choices: ["30", "20", "25", "15"], answer: 0, explain: "3x + 10 = 4x - 20 ⇒ x = 30။" },
+          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ 2x° နှင့် 4x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("2x°", "4x°"), choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
+          { q: "ပုံပါ ဗဟိုထောင့် 6x° နှင့် စက်ဝိုင်းပေါ်ထောင့် (2x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("6x°", "(2x+15)°"), choices: ["15", "20", "10", "25"], answer: 0, explain: "6x = 4x + 30 ⇒ 2x = 30 ⇒ x = 15။" },
+          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ (x + 25)° နှင့် (2x + 5)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("(x+25)°", "(2x+5)°"), choices: ["50", "40", "60", "45"], answer: 0, explain: "3x + 30 = 180 ⇒ 3x = 150 ⇒ x = 50။" },
+          { q: "ပုံပါ ဗဟိုထောင့် 5x° နှင့် စက်ဝိုင်းပေါ်ထောင့် (x + 30)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("5x°", "(x+30)°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "5x = 2x + 60 ⇒ 3x = 60 ⇒ x = 20။" },
+          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ 3x° နှင့် 6x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("3x°", "6x°"), choices: ["20", "30", "15", "25"], answer: 0, explain: "9x = 180 ⇒ x = 20။" },
+          { q: "ပုံပါ ဗဟိုထောင့် (4x + 20)° နှင့် စက်ဝိုင်းပေါ်ထောင့် (x + 25)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("(4x+20)°", "(x+25)°"), choices: ["15", "20", "10", "25"], answer: 0, explain: "4x + 20 = 2x + 50 ⇒ 2x = 30 ⇒ x = 15။" },
+          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ (4x - 10)° နှင့် (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("(4x-10)°", "(2x+10)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "6x = 180 ⇒ x = 30။" }
+        ]
+      }
+    };
+
+    let currentTopic = "parallel";
+    let currentLevel = null;
+    let currentTen = [];
+    let selections = {};
+
+    function shuffleChoices(item) {
+      const pairs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+      }
+      return { q: item.q, svg: item.svg, choices: pairs.map((p) => p.text), answer: pairs.findIndex((p) => p.isCorrect), explain: item.explain };
+    }
+
+    function pickRandomItems(pool, count = 10) {
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, Math.min(count, copy.length)).map(shuffleChoices);
+    }
+
+    function applyTopic(topicKey) {
+      currentTopic = topicMeta[topicKey] ? topicKey : "parallel";
+      const meta = topicMeta[currentTopic];
+      document.getElementById("backToModuleLink").href = meta.file;
+      document.getElementById("backToModuleText").textContent = `${meta.file.replace(".html", "").toUpperCase()} သို့ ပြန်သွားရန်`;
+      document.getElementById("angleTopicBadge").textContent = meta.badge;
+      document.getElementById("anglePageHeading").textContent = `ထောင့်ရှာပုစ္ဆာ — ${meta.labelMm}`;
+      document.querySelectorAll(".topic-switch-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.topic === currentTopic));
+      if (currentLevel) startAngleSession(currentLevel);
+    }
+
+    document.querySelectorAll(".topic-switch-btn").forEach((btn) => btn.addEventListener("click", () => applyTopic(btn.dataset.topic)));
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startAngleSession(btn.dataset.level);
+      });
+    });
+
+    function startAngleSession(level) {
+      currentLevel = level;
+      const pool = angleProblemsPool[currentTopic]?.[level] || angleProblemsPool.parallel[level];
+      currentTen = pickRandomItems(pool, 10);
+      selections = {};
+      document.getElementById("anglePlaceholder").style.display = "none";
+      document.getElementById("angleSessionBox").style.display = "block";
+      document.getElementById("angleScoreBox").style.display = "none";
+      document.getElementById("angleMetaText").textContent = `TOPIC // ${currentTopic.toUpperCase()} • LEVEL // ${level.toUpperCase()} • ${currentTen.length} RANDOM ITEMS`;
+      renderAngleProblems();
+      updateAngleCounter();
+    }
+
+    function renderAngleProblems() {
+      const listEl = document.getElementById("angleProblemsList");
+      const letters = ["A", "B", "C", "D"];
+      listEl.innerHTML = currentTen.map((item, idx) => {
+        const sel = selections[idx];
+        return `
+          <article class="question-slot-card">
+            <div class="question-slot-head">
+              <span class="module-num">#${String(idx + 1).padStart(2, "0")} / ${currentTen.length}</span>
+              <span class="coord-tag">${currentTopic.toUpperCase()} • ${currentLevel.toUpperCase()}</span>
+            </div>
+            <p class="question-text">${item.q}</p>
+            <div class="diagram-box">${item.svg}</div>
+            <div class="choice-pills">
+              ${item.choices.map((cText, cIdx) => `
+                <button type="button" class="choice-option-btn ${sel === cIdx ? "selected" : ""}" data-p-idx="${idx}" data-c-idx="${cIdx}">
+                  <strong>${letters[cIdx]}.</strong><span>${cText}</span>
+                </button>
+              `).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".choice-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pIdx = Number(btn.dataset.pIdx);
+          const cIdx = Number(btn.dataset.cIdx);
+          selections[pIdx] = cIdx;
+          btn.parentElement.querySelectorAll(".choice-option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateAngleCounter();
+        });
+      });
+    }
+
+    function updateAngleCounter() {
+      document.getElementById("angleAnsweredCounter").textContent = `ဖြေဆိုပြီး: ${Object.keys(selections).length} / ${currentTen.length}`;
+    }
+
+    document.getElementById("angleReshuffleBtn").addEventListener("click", () => { if (currentLevel) startAngleSession(currentLevel); });
+
+    document.getElementById("angleSubmitBtn").addEventListener("click", () => {
+      const total = currentTen.length;
+      const done = Object.keys(selections).length;
+      if (done < total) {
+        alert(`ပုစ္ဆာ ${total} ပုဒ်လုံးကို အရင်ဖြေဆိုပါ။ (${done}/${total} ဖြေဆိုပြီးပါပြီ)`);
+        return;
+      }
+
+      let score = 0;
+      const wrongItems = [];
+      const letters = ["A", "B", "C", "D"];
+
+      currentTen.forEach((item, idx) => {
+        const chosen = selections[idx];
+        if (chosen === item.answer) score += 1;
+        else wrongItems.push({
+          number: idx + 1,
+          question: item.q,
+          userAnswer: `${letters[chosen]}. ${item.choices[chosen]}`,
+          correctAnswer: `${letters[item.answer]}. ${item.choices[item.answer]}`,
+          explain: item.explain
+        });
+      });
+
+      localStorage.setItem("bog-return-state", JSON.stringify({ page: "angle-finder.html", topic: currentTopic, level: currentLevel }));
+      localStorage.setItem("bog-last-review", JSON.stringify({
+        moduleName: topicMeta[currentTopic].labelMm,
+        videoTitle: "ထောင့်ရှာပုစ္ဆာ (Diagram Angle Finder)",
+        mode: "ထောင့်ရှာပုစ္ဆာ",
+        level: currentLevel.toUpperCase(),
+        score, total, wrongItems,
+        returnUrl: `angle-finder.html?topic=${currentTopic}`
+      }));
+
+      const box = document.getElementById("angleScoreBox");
+      box.style.display = "block";
+      box.innerHTML = `
+        <span class="coord-tag">RESULT // ANGLE FINDER COMPLETED</span>
+        <div class="score-big">${score} / ${total} မှတ်</div>
+        <p class="placeholder-desc">မှန်ကန်သော အဖြေ ${score} ပုဒ် • မှားယွင်းသော အဖြေ ${wrongItems.length} ပုဒ်</p>
+        <div class="score-actions">
+          ${wrongItems.length > 0 ? `<a href="review.html" class="launch-btn"><span>မှားသွားသော အဖြေများ ပြန်ကြည့်ရန် (REVIEW)</span><span class="arrow">→</span></a>` : `<span class="formula-tag">အားလုံး မှန်ကန်ပါသည်!</span>`}
+          <button type="button" class="secondary-action-btn" onclick="startAngleSession('${currentLevel}')"><span>↻ အသစ် ထပ်ဖြေရန်</span></button>
+        </div>
+      `;
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    (function initPage() {
+      const params = new URLSearchParams(window.location.search);
+      const qTopic = params.get("topic");
+      applyTopic(qTopic && topicMeta[qTopic] ? qTopic : "parallel");
+
+      if (params.get("fromReview") === "1") {
+        const raw = localStorage.getItem("bog-return-state");
+        if (raw) {
+          try {
+            const saved = JSON.parse(raw);
+            localStorage.removeItem("bog-return-state");
+            if (saved.topic && topicMeta[saved.topic]) applyTopic(saved.topic);
+            if (saved.level) {
+              document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === saved.level));
+              startAngleSession(saved.level);
+            }
+          } catch (e) {}
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

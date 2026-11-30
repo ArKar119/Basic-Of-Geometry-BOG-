@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>စက်ဝိုင်းများ (Circle) — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .mode-switch-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .mode-tab-btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--bg-secondary); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .mode-tab-btn.active {
+      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      box-shadow: var(--glow-shadow);
+    }
+    .angle-finder-btn {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.16));
+    }
+    .quiz-progress-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px; padding: 12px 16px; border-radius: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      font-family: "JetBrains Mono", "Noto Sans Myanmar", sans-serif; font-size: 0.85rem;
+    }
+    .choice-option-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", sans-serif; font-size: 0.92rem; text-align: left; cursor: pointer;
+    }
+    .choice-option-btn.selected {
+      border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.22); font-weight: 700;
+    }
+    .submit-quiz-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+    .score-result-box {
+      margin-top: 22px; padding: 22px; border-radius: 16px;
+      border: 1.5px solid var(--accent-primary); background: var(--bg-secondary); text-align: center;
+    }
+    .score-big { font-family: "Orbitron", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-primary); margin: 8px 0; }
+    .score-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+    .secondary-action-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body data-topic="circle">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a href="index.html" class="back-link"><span>←</span><span>MAIN MENU</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span>MODULE 04 // CIRCLES</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 class="subpage-mm-heading">စက်ဝိုင်းများ — ဗီဒီယိုသင်ခန်းစာများ</h2>
+        <p class="subtitle"><span class="acronym">[ 4×4 VIDEO MATRIX ]</span> • ဗီဒီယိုအောက်ရှိ <strong>“လေ့လာရန် နှိပ်ပါ”</strong> ကို နှိပ်၍ ဖြေဆိုပါ</p>
+      </div>
+    </header>
+
+    <section id="videoGridView" class="menu-section">
+      <div class="section-label"><span class="line"></span><span>4×4 VIDEO GRID // စက်ဝိုင်းသင်ခန်းစာ ဗီဒီယိုများ</span><span class="line"></span></div>
+      <div id="videoGrid4x4" class="video-grid-4x4"></div>
+    </section>
+
+    <section id="detailView" class="detail-view" style="display: none;">
+      <div class="detail-toolbar">
+        <button id="backToGridBtn" class="back-btn" type="button"><span>←</span><span>ဗီဒီယိုစာရင်းသို့ ပြန်သွားရန်</span></button>
+        <span class="coord-tag" id="detailSlotBadge">VIDEO #01</span>
+      </div>
+
+      <div class="detail-video-box">
+        <div class="detail-video-header">
+          <h2 id="detailVideoTitle" class="mm-title">စက်ဝိုင်းသင်ခန်းစာ #01</h2>
+          <p id="detailVideoSub" class="en-title">CIRCLE LESSON 01</p>
+        </div>
+        <div id="detailPlayerContainer" class="video-frame-wrapper detail-frame"></div>
+      </div>
+
+      <div class="exercises-panel">
+        <div class="section-label compact-label"><span class="line"></span><span>QUESTIONS, PUZZLES &amp; ANGLE FINDER</span><span class="line"></span></div>
+
+        <div class="mode-switch-row" role="group" aria-label="Activity Type">
+          <button type="button" class="mode-tab-btn active" data-mode="questions">သီအိုရီ မေးခွန်းများ (Questions)</button>
+          <button type="button" class="mode-tab-btn" data-mode="puzzles">စက်ဝိုင်း Puzzles</button>
+          <a href="angle-finder.html?topic=circle" class="mode-tab-btn angle-finder-btn">ထောင့်ရှာပုစ္ဆာ ↗</a>
+        </div>
+
+        <div class="level-selector" role="group" aria-label="Difficulty Level">
+          <button type="button" class="level-btn" data-level="easy"><span class="level-dot easy-dot"></span><span>EASY (အလွယ်)</span></button>
+          <button type="button" class="level-btn" data-level="normal"><span class="level-dot normal-dot"></span><span>NORMAL (အသင့်အတင့်)</span></button>
+          <button type="button" class="level-btn" data-level="hard"><span class="level-dot hard-dot"></span><span>HARD (အခက်အခဲ)</span></button>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <div id="levelPlaceholderNotice" class="placeholder-card">
+            <span class="coord-tag">STATUS // SELECT LEVEL</span>
+            <p class="placeholder-mm">Easy / Normal / Hard ခလုတ်တစ်ခုခုကို နှိပ်ပါ</p>
+          </div>
+
+          <div id="activeSessionBox" style="display: none;">
+            <div class="quiz-progress-bar">
+              <span id="sessionMetaText"></span>
+              <span id="answeredCounterText">ဖြေဆိုပြီး: 0 / 10</span>
+            </div>
+            <div id="activeQuestionsList" class="questions-list"></div>
+            <div class="submit-quiz-row">
+              <button type="button" id="reshuffleBtn" class="secondary-action-btn"><span>↻ ၁၀ ပုဒ် ထပ်မံကျပန်းရွေးရန်</span></button>
+              <button type="button" id="submitAnswersBtn" class="launch-btn"><span>အဖြေများ တင်သွင်းရန် (SUBMIT)</span><span class="arrow">→</span></button>
+            </div>
+            <div id="scoreResultBox" class="score-result-box" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>MODULE 04: CIRCLE</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) { root.setAttribute("data-theme", t); themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE"; }
+
+    const circleVideos = [
+      { id: 1, titleMm: "စက်ဝိုင်းသင်ခန်းစာ #01", titleEn: "CIRCLE LESSON 01", embedId: "xcxEnH2P4oU" }
+    ];
+
+    const questionsPool = {
+      easy: [
+        { q: "စက်ဝိုင်းတစ်ခု၏ ဗဟိုမှ စက်ဝိုင်းပေါ်ရှိ မည်သည့်အမှတ်သို့မဆို ဆွဲသောမျဉ်းကို မည်သို့ခေါ်သနည်း။", choices: ["အချင်းဝက် (Radius)", "အချင်း (Diameter)", "ထောင့်ဖြတ်မျဉ်း", "ဗဟိုထောင့်"], answer: 0, explain: "ဗဟိုမှတ်မှ စက်ဝိုင်းပေါ်ရှိ အမှတ်သို့ ဆွဲသောမျဉ်းကို အချင်းဝက်ဟု ခေါ်သည်။" },
+        { q: "စက်ဝိုင်းတစ်ခု၏ အချင်း (Diameter) သည် အချင်းဝက် (Radius) ၏ မည်မျှဆ ရှိသနည်း။", choices: ["၂ ဆ", "တစ်ဝက်", "၃ ဆ", "၄ ဆ"], answer: 0, explain: "အချင်း d = 2r ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းတစ်ပတ်လုံး၏ ဗဟိုထောင့်ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["360°", "180°", "90°", "270°"], answer: 0, explain: "စက်ဝိုင်းတစ်ပတ်လုံးရှိ ဗဟိုထောင့် ပေါင်းလဒ်သည် 360° ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းတစ်ပိုင်း (Semicircle) အတွင်း ဖြစ်ပေါ်သော စက်ဝိုင်းပေါ်ထောင့်သည် မည်မျှရှိသနည်း။", choices: ["90°", "60°", "45°", "180°"], answer: 0, explain: "အချင်းပေါ်တည်သော စက်ဝိုင်းပေါ်ထောင့်သည် 90° ဖြစ်သည်။" },
+        { q: "အချင်းဝက် 7 cm ရှိသော စက်ဝိုင်း၏ အချင်းမှာ မည်မျှနည်း။", choices: ["14 cm", "3.5 cm", "21 cm", "28 cm"], answer: 0, explain: "2 × 7 = 14 cm ဖြစ်သည်။" },
+        { q: "အချင်း 10 cm ရှိသော စက်ဝိုင်း၏ အချင်းဝက်မှာ မည်မျှနည်း။", choices: ["5 cm", "20 cm", "15 cm", "2.5 cm"], answer: 0, explain: "10 ÷ 2 = 5 cm ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်း၏ ပတ်လည်မျဉ်းကို မည်သို့ခေါ်သနည်း။", choices: ["စက်ဝိုင်းပတ်လည် (Circumference)", "အချင်းဝက်", "ဗဟိုမှတ်", "ဧရိယာ"], answer: 0, explain: "စက်ဝိုင်း၏ အပြင်ဘက် ပတ်လည်မျဉ်းကို Circumference ဟု ခေါ်သည်။" },
+        { q: "ဗဟိုထောင့်သည် စက်ဝိုင်းပေါ်ထောင့်နှင့် မည်သို့ဆက်စပ်နေသနည်း။", choices: ["တူညီသော စက်ကွေးပေါ်တွင် ဗဟိုထောင့်သည် ၂ ဆ ရှိသည်", "တူညီကြသည်", "ဗဟိုထောင့်သည် တစ်ဝက်ရှိသည်", "မသက်ဆိုင်ပါ"], answer: 0, explain: "တူညီသော စက်ကွေးပေါ်ရှိ ဗဟိုထောင့်သည် စက်ဝိုင်းပေါ်ထောင့်၏ နှစ်ဆ ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းပေါ်ရှိ အမှတ်နှစ်ခုကို ဆက်သွယ်သော မျဉ်းဖြောင့်ပိုင်းကို မည်သို့ခေါ်သနည်း။", choices: ["မျဉ်းတား (Chord)", "အချင်းဝက်", "ဗဟိုမှတ်", "ထောင့်"], answer: 0, explain: "စက်ဝိုင်းပေါ်ရှိ နှစ်မှတ်ကို ဆက်သော မျဉ်းပိုင်းကို Chord ဟု ခေါ်သည်။" },
+        { q: "စက်ဝိုင်း၏ အရှည်ဆုံး မျဉ်းတား (Longest chord) မှာ မည်သည့်အရာနည်း။", choices: ["အချင်း (Diameter)", "အချင်းဝက်", "စက်ကွေး", "ထောင့်မတ်"], answer: 0, explain: "ဗဟိုမှတ်ကို ဖြတ်သွားသော အချင်းသည် အရှည်ဆုံး မျဉ်းတား ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "တူညီသော စက်ကွေးပေါ်တွင် ဗဟိုထောင့်သည် 84° ရှိလျှင် စက်ဝိုင်းပေါ်ထောင့်မှာ မည်မျှနည်း။", choices: ["42°", "84°", "168°", "38°"], answer: 0, explain: "84° ÷ 2 = 42° ဖြစ်သည်။" },
+        { q: "တူညီသော စက်ကွေးပေါ်တွင် စက်ဝိုင်းပေါ်ထောင့်သည် 38° ရှိလျှင် ဗဟိုထောင့်မှာ မည်မျှနည်း။", choices: ["76°", "38°", "19°", "142°"], answer: 0, explain: "2 × 38° = 76° ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းတစ်ပတ်ကို ညီမျှသော အပိုင်း ၄ ပိုင်း ခွဲလျှင် ဗဟိုထောင့်တစ်ခုစီမှာ မည်မျှနည်း။", choices: ["90°", "60°", "45°", "120°"], answer: 0, explain: "360° ÷ 4 = 90° ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းတစ်ပတ်ကို ညီမျှသော အပိုင်း ၆ ပိုင်း ခွဲလျှင် ဗဟိုထောင့်တစ်ခုစီမှာ မည်မျှနည်း။", choices: ["60°", "45°", "90°", "30°"], answer: 0, explain: "360° ÷ 6 = 60° ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းအတွင်းထည့် စတုဂံ (Cyclic Quadrilateral) ၏ မျက်နှာချင်းဆိုင် ထောင့်နှစ်ခု ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["180°", "90°", "360°", "120°"], answer: 0, explain: "Cyclic quadrilateral ၏ မျက်နှာချင်းဆိုင်ထောင့် ပေါင်းလဒ် 180° ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းအတွင်းထည့် စတုဂံ၏ ထောင့်တစ်ခုသည် 75° ရှိလျှင် မျက်နှာချင်းဆိုင်ထောင့်မှာ မည်မျှနည်း။", choices: ["105°", "75°", "15°", "90°"], answer: 0, explain: "180° - 75° = 105° ဖြစ်သည်။" },
+        { q: "တူညီသော စက်ကွေးပေါ်တည်သော စက်ဝိုင်းပေါ်ထောင့်နှစ်ခုသည် မည်သို့ရှိသနည်း။", choices: ["ညီမျှကြသည်", "ပေါင်းလဒ် 90° ရှိသည်", "မညီမျှပါ", "တစ်ခုက 180° ဖြစ်သည်"], answer: 0, explain: "တူညီသော စက်ကွေးပေါ်ရှိ စက်ဝိုင်းပေါ်ထောင့်များ ညီမျှသည်။" },
+        { q: "အချင်းဝက် 9 cm ရှိသော စက်ဝိုင်း၏ အချင်းမှာ မည်မျှနည်း။", choices: ["18 cm", "4.5 cm", "27 cm", "81 cm"], answer: 0, explain: "2 × 9 = 18 cm ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းတစ်ပတ်ကို ညီမျှသော အပိုင်း ၈ ပိုင်း ခွဲလျှင် ဗဟိုထောင့်တစ်ခုစီမှာ မည်မျှနည်း။", choices: ["45°", "60°", "90°", "30°"], answer: 0, explain: "360° ÷ 8 = 45° ဖြစ်သည်။" },
+        { q: "အချင်းပေါ်ရှိ စက်ဝိုင်းပေါ်ထောင့်တစ်ခုမှာ မည်သည့်ထောင့်အမျိုးအစားနည်း။", choices: ["ထောင့်မတ် (90°)", "ထောင့်ကျဉ်း", "ထောင့်ကျယ်", "ထောင့်ဖြောင့်"], answer: 0, explain: "90° ထောင့်မတ် ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "ဗဟိုထောင့်ကို 4x° နှင့် စက်ဝိုင်းပေါ်ထောင့်ကို (x + 30)° ဟု ပေးထားလျှင် x ကို ရှာပါ။", choices: ["30", "20", "15", "40"], answer: 0, explain: "4x = 2(x + 30) ⇒ 2x = 60 ⇒ x = 30 ဖြစ်သည်။" },
+        { q: "အထက်ပါ x = 30 ဖြင့် ဗဟိုထောင့် 4x° မှာ မည်မျှနည်း။", choices: ["120°", "60°", "90°", "80°"], answer: 0, explain: "4 × 30° = 120° ဖြစ်သည်။" },
+        { q: "Cyclic quadrilateral ၏ မျက်နှာချင်းဆိုင်ထောင့်နှစ်ခုမှာ (2x + 10)° နှင့် (3x + 20)° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["30", "20", "40", "25"], answer: 0, explain: "5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30 ဖြစ်သည်။" },
+        { q: "အထက်ပါ x = 30 ဖြင့် ထောင့်ကြီး (3x + 20)° မှာ မည်မျှနည်း။", choices: ["110°", "70°", "90°", "120°"], answer: 0, explain: "3(30) + 20 = 110° ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းပေါ်ထောင့်ကို (2x - 10)° နှင့် ဗဟိုထောင့်ကို (3x + 10)° ဟု ပေးထားလျှင် x ကို ရှာပါ။", choices: ["30", "20", "25", "15"], answer: 0, explain: "3x + 10 = 2(2x - 10) ⇒ 3x + 10 = 4x - 20 ⇒ x = 30 ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းတစ်ပတ်ကို 2 : 3 : 4 အချိုးဖြင့် ဗဟိုထောင့်သုံးခု ခွဲလျှင် အကြီးဆုံးဗဟိုထောင့်မှာ မည်မျှနည်း။", choices: ["160°", "80°", "120°", "140°"], answer: 0, explain: "9k = 360° ⇒ k = 40°; 4k = 160° ဖြစ်သည်။" },
+        { q: "အထက်ပါ k = 40° ဖြင့် အငယ်ဆုံးဗဟိုထောင့် 2k မှာ မည်မျှနည်း။", choices: ["80°", "40°", "120°", "160°"], answer: 0, explain: "2 × 40° = 80° ဖြစ်သည်။" },
+        { q: "စက်ဝိုင်းပေါ်ထောင့်တစ်ခုသည် 54° ရှိလျှင် ထိုစက်ကွေးနှင့် သက်ဆိုင်သော ဗဟိုထောင့်မှာ မည်မျှနည်း။", choices: ["108°", "54°", "27°", "126°"], answer: 0, explain: "2 × 54° = 108° ဖြစ်သည်။" },
+        { q: "ဗဟိုထောင့်တစ်ခုသည် 136° ရှိလျှင် စက်ဝိုင်းပေါ်ထောင့်မှာ မည်မျှနည်း။", choices: ["68°", "136°", "44°", "90°"], answer: 0, explain: "136° ÷ 2 = 68° ဖြစ်သည်။" },
+        { q: "Cyclic quadrilateral ထောင့်တစ်ခုသည် 2x° နှင့် မျက်နှာချင်းဆိုင်ထောင့်သည် 4x° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30 ဖြစ်သည်။" }
+      ]
+    };
+
+    const puzzlesPool = {
+      easy: [
+        { q: "Puzzle E-01: စက်ဝိုင်းတစ်ပတ် ဗဟိုထောင့်ပေါင်း မည်မျှနည်း။", choices: ["360°", "180°", "90°", "270°"], answer: 0, explain: "360° ဖြစ်သည်။" },
+        { q: "Puzzle E-02: အချင်းဝက် 6 ဆိုလျှင် အချင်း မည်မျှနည်း။", choices: ["12", "3", "18", "24"], answer: 0, explain: "2 × 6 = 12 ဖြစ်သည်။" },
+        { q: "Puzzle E-03: အချင်း 16 ဆိုလျှင် အချင်းဝက် မည်မျှနည်း။", choices: ["8", "32", "4", "12"], answer: 0, explain: "16 ÷ 2 = 8 ဖြစ်သည်။" },
+        { q: "Puzzle E-04: ဗဟိုထောင့် 60° ဆိုလျှင် စက်ဝိုင်းပေါ်ထောင့် မည်မျှနည်း။", choices: ["30°", "60°", "120°", "90°"], answer: 0, explain: "60° ÷ 2 = 30° ဖြစ်သည်။" },
+        { q: "Puzzle E-05: စက်ဝိုင်းပေါ်ထောင့် 25° ဆိုလျှင် ဗဟိုထောင့် မည်မျှနည်း။", choices: ["50°", "25°", "75°", "100°"], answer: 0, explain: "2 × 25° = 50° ဖြစ်သည်။" },
+        { q: "Puzzle E-06: စက်ဝိုင်းတစ်ပိုင်းပေါ်ထောင့် မည်မျှနည်း။", choices: ["90°", "180°", "60°", "45°"], answer: 0, explain: "90° ဖြစ်သည်။" },
+        { q: "Puzzle E-07: အရှည်ဆုံးမျဉ်းတားမှာ မည်သည့်အရာနည်း။", choices: ["အချင်း", "အချင်းဝက်", "စက်ကွေး", "ထောင့်"], answer: 0, explain: "အချင်း ဖြစ်သည်။" },
+        { q: "Puzzle E-08: ဗဟိုထောင့် 120° ဆိုလျှင် စက်ဝိုင်းပေါ်ထောင့် မည်မျှနည်း။", choices: ["60°", "120°", "240°", "30°"], answer: 0, explain: "120° ÷ 2 = 60° ဖြစ်သည်။" },
+        { q: "Puzzle E-09: စက်ဝိုင်းပေါ်ထောင့် 45° ဆိုလျှင် ဗဟိုထောင့် မည်မျှနည်း။", choices: ["90°", "45°", "135°", "60°"], answer: 0, explain: "2 × 45° = 90° ဖြစ်သည်။" },
+        { q: "Puzzle E-10: အချင်းဝက် 12 ဆိုလျှင် အချင်း မည်မျှနည်း။", choices: ["24", "6", "36", "48"], answer: 0, explain: "24 ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "Puzzle N-01: ဗဟိုထောင့် 92° ဆိုလျှင် စက်ဝိုင်းပေါ်ထောင့် မည်မျှနည်း။", choices: ["46°", "92°", "184°", "44°"], answer: 0, explain: "92° ÷ 2 = 46° ဖြစ်သည်။" },
+        { q: "Puzzle N-02: စက်ဝိုင်းပေါ်ထောင့် 43° ဆိုလျှင် ဗဟိုထောင့် မည်မျှနည်း။", choices: ["86°", "43°", "137°", "21.5°"], answer: 0, explain: "2 × 43° = 86° ဖြစ်သည်။" },
+        { q: "Puzzle N-03: Cyclic quadrilateral ထောင့်တစ်ခု 110° ဆိုလျှင် မျက်နှာချင်းဆိုင်ထောင့် မည်မျှနည်း။", choices: ["70°", "110°", "20°", "90°"], answer: 0, explain: "180° - 110° = 70° ဖြစ်သည်။" },
+        { q: "Puzzle N-04: စက်ဝိုင်းတစ်ပတ်ကို 10 ပိုင်း ညီမျှခွဲလျှင် ဗဟိုထောင့်တစ်ခု မည်မျှနည်း။", choices: ["36°", "40°", "30°", "45°"], answer: 0, explain: "360° ÷ 10 = 36° ဖြစ်သည်။" },
+        { q: "Puzzle N-05: ဗဟိုထောင့် 150° ဆိုလျှင် စက်ဝိုင်းပေါ်ထောင့် မည်မျှနည်း။", choices: ["75°", "150°", "30°", "60°"], answer: 0, explain: "150° ÷ 2 = 75° ဖြစ်သည်။" },
+        { q: "Puzzle N-06: စက်ဝိုင်းပေါ်ထောင့် 55° ဆိုလျှင် ဗဟိုထောင့် မည်မျှနည်း။", choices: ["110°", "55°", "125°", "90°"], answer: 0, explain: "2 × 55° = 110° ဖြစ်သည်။" },
+        { q: "Puzzle N-07: Cyclic quadrilateral ထောင့်တစ်ခု 64° ဆိုလျှင် မျက်နှာချင်းဆိုင်ထောင့် မည်မျှနည်း။", choices: ["116°", "64°", "26°", "90°"], answer: 0, explain: "180° - 64° = 116° ဖြစ်သည်။" },
+        { q: "Puzzle N-08: တူညီစက်ကွေးပေါ်ရှိ စက်ဝိုင်းပေါ်ထောင့်တစ်ခု 49° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["49°", "98°", "131°", "41°"], answer: 0, explain: "ညီမျှ၍ 49° ဖြစ်သည်။" },
+        { q: "Puzzle N-09: အချင်း 22 ဆိုလျှင် အချင်းဝက် မည်မျှနည်း။", choices: ["11", "44", "5.5", "22"], answer: 0, explain: "22 ÷ 2 = 11 ဖြစ်သည်။" },
+        { q: "Puzzle N-10: ဗဟိုထောင့် 78° ဆိုလျှင် စက်ဝိုင်းပေါ်ထောင့် မည်မျှနည်း။", choices: ["39°", "78°", "156°", "102°"], answer: 0, explain: "78° ÷ 2 = 39° ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "Puzzle H-01: ဗဟိုထောင့် 3x° နှင့် စက်ဝိုင်းပေါ်ထောင့် (x + 15)° ဆိုလျှင် x ကို ရှာပါ။", choices: ["30", "20", "15", "25"], answer: 0, explain: "3x = 2(x + 15) ⇒ 3x = 2x + 30 ⇒ x = 30 ဖြစ်သည်။" },
+        { q: "Puzzle H-02: အထက်ပါ x = 30 ဖြင့် ဗဟိုထောင့် 3x° မည်မျှနည်း။", choices: ["90°", "60°", "120°", "45°"], answer: 0, explain: "3 × 30° = 90° ဖြစ်သည်။" },
+        { q: "Puzzle H-03: Cyclic မျက်နှာချင်းဆိုင်ထောင့် (x + 20)° နှင့် (3x - 40)° ဆိုလျှင် x ကို ရှာပါ။", choices: ["50", "40", "60", "45"], answer: 0, explain: "4x - 20 = 180 ⇒ 4x = 200 ⇒ x = 50 ဖြစ်သည်။" },
+        { q: "Puzzle H-04: စက်ဝိုင်းပေါ်ထောင့် 2x° နှင့် ဗဟိုထောင့် (5x - 10)° ဆိုလျှင် x ကို ရှာပါ။", choices: ["10", "15", "20", "12"], answer: 0, explain: "5x - 10 = 4x ⇒ x = 10 ဖြစ်သည်။" },
+        { q: "Puzzle H-05: ဗဟိုထောင့် 164° ဆိုလျှင် စက်ဝိုင်းပေါ်ထောင့် မည်မျှနည်း။", choices: ["82°", "164°", "16°", "98°"], answer: 0, explain: "164° ÷ 2 = 82° ဖြစ်သည်။" },
+        { q: "Puzzle H-06: စက်ဝိုင်းပေါ်ထောင့် 67° ဆိုလျှင် ဗဟိုထောင့် မည်မျှနည်း။", choices: ["134°", "67°", "113°", "123°"], answer: 0, explain: "2 × 67° = 134° ဖြစ်သည်။" },
+        { q: "Puzzle H-07: ဗဟိုထောင့်နှစ်ခု 3 : 5 အချိုးရှိပြီး ပေါင်းလဒ် 160° ဆိုလျှင် ထောင့်ကြီး မည်မျှနည်း။", choices: ["100°", "60°", "80°", "120°"], answer: 0, explain: "8k = 160° ⇒ k = 20°; 5k = 100° ဖြစ်သည်။" },
+        { q: "Puzzle H-08: အထက်ပါ k = 20° ဖြင့် ထောင့်ငယ် 3k မည်မျှနည်း။", choices: ["60°", "100°", "40°", "80°"], answer: 0, explain: "3 × 20° = 60° ဖြစ်သည်။" },
+        { q: "Puzzle H-09: Cyclic ထောင့်တစ်ခု 3x° နှင့် မျက်နှာချင်းဆိုင်ထောင့် 6x° ဆိုလျှင် x ကို ရှာပါ။", choices: ["20", "30", "15", "25"], answer: 0, explain: "9x = 180 ⇒ x = 20 ဖြစ်သည်။" },
+        { q: "Puzzle H-10: အချင်းဝက် 15 ဆိုလျှင် အချင်း မည်မျှနည်း။", choices: ["30", "7.5", "45", "60"], answer: 0, explain: "30 ဖြစ်သည်။" }
+      ]
+    };
+
+    const gridEl = document.getElementById("videoGrid4x4");
+    const gridView = document.getElementById("videoGridView");
+    const detailView = document.getElementById("detailView");
+    const backToGridBtn = document.getElementById("backToGridBtn");
+
+    let currentVideo = circleVideos[0];
+    let currentMode = "questions";
+    let currentLevel = null;
+    let currentTenItems = [];
+    let userSelections = {};
+
+    function createIframeHTML(v) {
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${v.embedId}?rel=0" title="${v.titleEn}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    }
+
+    const activeVideos = circleVideos.filter((v) => v.embedId && v.embedId.trim() !== "");
+    activeVideos.forEach((video) => {
+      const card = document.createElement("article");
+      card.className = "video-slot-card";
+      card.innerHTML = `
+        <div class="video-card-top"><span class="module-num">VID ${String(video.id).padStart(2, "0")}</span><span class="coord-tag">CIRCLE</span></div>
+        <div class="video-frame-wrapper">${createIframeHTML(video)}</div>
+        <div class="video-card-meta"><h3 class="video-mm-title">${video.titleMm}</h3><p class="video-en-sub">${video.titleEn}</p></div>
+        <button type="button" class="learn-btn"><span>လေ့လာရန် နှိပ်ပါ</span><span class="arrow">→</span></button>
+      `;
+      card.querySelector(".learn-btn").addEventListener("click", () => openDetailView(video));
+      gridEl.appendChild(card);
+    });
+
+    function shuffleQuestionChoices(item) {
+      const pairs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+      }
+      return { q: item.q, choices: pairs.map((p) => p.text), answer: pairs.findIndex((p) => p.isCorrect), explain: item.explain };
+    }
+
+    function pickTenRandom(sourceList) {
+      const copy = [...sourceList];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 10).map(shuffleQuestionChoices);
+    }
+
+    function resetSessionUI() {
+      currentLevel = null; currentTenItems = []; userSelections = {};
+      document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("levelPlaceholderNotice").style.display = "block";
+      document.getElementById("activeSessionBox").style.display = "none";
+      document.getElementById("scoreResultBox").style.display = "none";
+    }
+
+    function setModeUI(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
+    }
+
+    function openDetailView(video, options = {}) {
+      currentVideo = video;
+      document.getElementById("detailSlotBadge").textContent = `VIDEO #${String(video.id).padStart(2, "0")} // CIRCLE`;
+      document.getElementById("detailVideoTitle").textContent = video.titleMm;
+      document.getElementById("detailVideoSub").textContent = video.titleEn;
+      document.getElementById("detailPlayerContainer").innerHTML = createIframeHTML(video);
+      resetSessionUI();
+      if (options.mode) setModeUI(options.mode);
+      gridView.style.display = "none";
+      detailView.style.display = "block";
+      if (options.level && questionsPool[options.level]) {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === options.level));
+        startRandomTenSession(options.level);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backToGridBtn.addEventListener("click", () => {
+      localStorage.removeItem("bog-return-state");
+      document.getElementById("detailPlayerContainer").innerHTML = "";
+      detailView.style.display = "none";
+      gridView.style.display = "block";
+    });
+
+    document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((tab) => {
+      tab.addEventListener("click", () => { setModeUI(tab.dataset.mode); if (currentLevel) startRandomTenSession(currentLevel); });
+    });
+
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startRandomTenSession(btn.dataset.level);
+      });
+    });
+
+    function startRandomTenSession(level) {
+      currentLevel = level;
+      const pool = currentMode === "questions" ? questionsPool[level] : puzzlesPool[level];
+      currentTenItems = pickTenRandom(pool);
+      userSelections = {};
+      document.getElementById("levelPlaceholderNotice").style.display = "none";
+      document.getElementById("activeSessionBox").style.display = "block";
+      document.getElementById("scoreResultBox").style.display = "none";
+      document.getElementById("sessionMetaText").textContent = `MODE // ${currentMode.toUpperCase()} • LEVEL // ${level.toUpperCase()} • 10 RANDOM ITEMS`;
+      renderTenItems();
+      updateAnsweredCounter();
+    }
+
+    function renderTenItems() {
+      const qList = document.getElementById("activeQuestionsList");
+      const letters = ["A", "B", "C", "D"];
+      qList.innerHTML = currentTenItems.map((item, idx) => `
+        <div class="question-slot-card">
+          <div class="question-slot-head"><span class="module-num">#${String(idx + 1).padStart(2, "0")} / 10</span><span class="coord-tag">${currentLevel.toUpperCase()}</span></div>
+          <p class="question-text">${item.q}</p>
+          <div class="choice-pills">
+            ${item.choices.map((cText, cIdx) => `
+              <button type="button" class="choice-option-btn ${userSelections[idx] === cIdx ? "selected" : ""}" data-q-index="${idx}" data-c-index="${cIdx}">
+                <strong>${letters[cIdx]}.</strong><span>${cText}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      qList.querySelectorAll(".choice-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          userSelections[Number(btn.dataset.qIndex)] = Number(btn.dataset.cIndex);
+          btn.parentElement.querySelectorAll(".choice-option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    function updateAnsweredCounter() {
+      document.getElementById("answeredCounterText").textContent = `ဖြေဆိုပြီး: ${Object.keys(userSelections).length} / ${currentTenItems.length}`;
+    }
+
+    document.getElementById("reshuffleBtn").addEventListener("click", () => { if (currentLevel) startRandomTenSession(currentLevel); });
+
+    document.getElementById("submitAnswersBtn").addEventListener("click", () => {
+      const total = currentTenItems.length;
+      const done = Object.keys(userSelections).length;
+      if (done < total) {
+        alert(`မေးခွန်း/Puzzle ${total} ပုဒ်လုံးကို အရင်ဖြေဆိုပါ။ (${done}/${total} ဖြေဆိုပြီးပါပြီ)`);
+        return;
+      }
+
+      let score = 0;
+      const wrongItems = [];
+      const letters = ["A", "B", "C", "D"];
+      currentTenItems.forEach((item, idx) => {
+        const chosen = userSelections[idx];
+        if (chosen === item.answer) score += 1;
+        else wrongItems.push({
+          number: idx + 1, question: item.q,
+          userAnswer: `${letters[chosen]}. ${item.choices[chosen]}`,
+          correctAnswer: `${letters[item.answer]}. ${item.choices[item.answer]}`,
+          explain: item.explain
+        });
+      });
+
+      localStorage.setItem("bog-return-state", JSON.stringify({ page: "circle.html", videoId: currentVideo.id, mode: currentMode, level: currentLevel }));
+      localStorage.setItem("bog-last-review", JSON.stringify({
+        moduleName: "စက်ဝိုင်းများ (Circles)",
+        videoTitle: currentVideo.titleMm,
+        mode: currentMode === "questions" ? "သီအိုရီ မေးခွန်းများ" : "စက်ဝိုင်း Puzzles",
+        level: currentLevel.toUpperCase(),
+        score, total, wrongItems, returnUrl: "circle.html"
+      }));
+
+      const scoreBox = document.getElementById("scoreResultBox");
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `
+        <span class="coord-tag">RESULT // QUIZ COMPLETED</span>
+        <div class="score-big">${score} / ${total} မှတ်</div>
+        <p class="placeholder-desc">မှန်ကန်သော အဖြေ ${score} ပုဒ် • မှားယွင်းသော အဖြေ ${wrongItems.length} ပုဒ်</p>
+        <div class="score-actions">
+          ${wrongItems.length > 0 ? `<a href="review.html" class="launch-btn"><span>မှားသွားသော အဖြေများ ပြန်ကြည့်ရန် (REVIEW)</span><span class="arrow">→</span></a>` : `<span class="formula-tag">အားလုံး မှန်ကန်ပါသည်!</span>`}
+          <button type="button" class="secondary-action-btn" onclick="startRandomTenSession('${currentLevel}')"><span>↻ အသစ် ၁၀ ပုဒ် ထပ်ဖြေရန်</span></button>
+        </div>
+      `;
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    (function restoreFromReviewIfNeeded() {
+      if (new URLSearchParams(window.location.search).get("fromReview") !== "1") return;
+      const raw = localStorage.getItem("bog-return-state");
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        localStorage.removeItem("bog-return-state");
+        const target = circleVideos.find((v) => v.id === saved.videoId) || activeVideos[0] || circleVideos[0];
+        if (target) openDetailView(target, { mode: saved.mode, level: saved.level });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

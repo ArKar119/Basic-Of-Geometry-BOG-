@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>စတုဂံနှင့် စတုရန်းများ (Rectangle) — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .mode-switch-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .mode-tab-btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--bg-secondary); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .mode-tab-btn.active {
+      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      box-shadow: var(--glow-shadow);
+    }
+    .angle-finder-btn {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.16));
+    }
+    .quiz-progress-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px; padding: 12px 16px; border-radius: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      font-family: "JetBrains Mono", "Noto Sans Myanmar", sans-serif; font-size: 0.85rem;
+    }
+    .choice-option-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", sans-serif; font-size: 0.92rem; text-align: left; cursor: pointer;
+    }
+    .choice-option-btn.selected {
+      border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.22); font-weight: 700;
+    }
+    .submit-quiz-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+    .score-result-box {
+      margin-top: 22px; padding: 22px; border-radius: 16px;
+      border: 1.5px solid var(--accent-primary); background: var(--bg-secondary); text-align: center;
+    }
+    .score-big { font-family: "Orbitron", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-primary); margin: 8px 0; }
+    .score-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+    .secondary-action-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body data-topic="rectangle">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a href="index.html" class="back-link"><span>←</span><span>MAIN MENU</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span>MODULE 02 // RECTANGLE &amp; SQUARE</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 class="subpage-mm-heading">စတုဂံနှင့် စတုရန်းများ — ဗီဒီယိုသင်ခန်းစာများ</h2>
+        <p class="subtitle"><span class="acronym">[ 4×4 VIDEO MATRIX ]</span> • ဗီဒီယိုအောက်ရှိ <strong>“လေ့လာရန် နှိပ်ပါ”</strong> ကို နှိပ်၍ ဖြေဆိုပါ</p>
+      </div>
+    </header>
+
+    <section id="videoGridView" class="menu-section">
+      <div class="section-label"><span class="line"></span><span>4×4 VIDEO GRID // စတုဂံသင်ခန်းစာ ဗီဒီယိုများ</span><span class="line"></span></div>
+      <div id="videoGrid4x4" class="video-grid-4x4"></div>
+    </section>
+
+    <section id="detailView" class="detail-view" style="display: none;">
+      <div class="detail-toolbar">
+        <button id="backToGridBtn" class="back-btn" type="button"><span>←</span><span>ဗီဒီယိုစာရင်းသို့ ပြန်သွားရန်</span></button>
+        <span class="coord-tag" id="detailSlotBadge">VIDEO #01</span>
+      </div>
+
+      <div class="detail-video-box">
+        <div class="detail-video-header">
+          <h2 id="detailVideoTitle" class="mm-title">စတုဂံသင်ခန်းစာ #01</h2>
+          <p id="detailVideoSub" class="en-title">RECTANGLE LESSON 01</p>
+        </div>
+        <div id="detailPlayerContainer" class="video-frame-wrapper detail-frame"></div>
+      </div>
+
+      <div class="exercises-panel">
+        <div class="section-label compact-label"><span class="line"></span><span>QUESTIONS, PUZZLES &amp; ANGLE FINDER</span><span class="line"></span></div>
+
+        <div class="mode-switch-row" role="group" aria-label="Activity Type">
+          <button type="button" class="mode-tab-btn active" data-mode="questions">သီအိုရီ မေးခွန်းများ (Questions)</button>
+          <button type="button" class="mode-tab-btn" data-mode="puzzles">စတုဂံ Puzzles</button>
+          <a href="angle-finder.html?topic=rectangle" class="mode-tab-btn angle-finder-btn">ထောင့်ရှာပုစ္ဆာ ↗</a>
+        </div>
+
+        <div class="level-selector" role="group" aria-label="Difficulty Level">
+          <button type="button" class="level-btn" data-level="easy"><span class="level-dot easy-dot"></span><span>EASY (အလွယ်)</span></button>
+          <button type="button" class="level-btn" data-level="normal"><span class="level-dot normal-dot"></span><span>NORMAL (အသင့်အတင့်)</span></button>
+          <button type="button" class="level-btn" data-level="hard"><span class="level-dot hard-dot"></span><span>HARD (အခက်အခဲ)</span></button>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <div id="levelPlaceholderNotice" class="placeholder-card">
+            <span class="coord-tag">STATUS // SELECT LEVEL</span>
+            <p class="placeholder-mm">Easy / Normal / Hard ခလုတ်တစ်ခုခုကို နှိပ်ပါ</p>
+          </div>
+
+          <div id="activeSessionBox" style="display: none;">
+            <div class="quiz-progress-bar">
+              <span id="sessionMetaText"></span>
+              <span id="answeredCounterText">ဖြေဆိုပြီး: 0 / 10</span>
+            </div>
+            <div id="activeQuestionsList" class="questions-list"></div>
+            <div class="submit-quiz-row">
+              <button type="button" id="reshuffleBtn" class="secondary-action-btn"><span>↻ ၁၀ ပုဒ် ထပ်မံကျပန်းရွေးရန်</span></button>
+              <button type="button" id="submitAnswersBtn" class="launch-btn"><span>အဖြေများ တင်သွင်းရန် (SUBMIT)</span><span class="arrow">→</span></button>
+            </div>
+            <div id="scoreResultBox" class="score-result-box" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>MODULE 02: RECTANGLE</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) { root.setAttribute("data-theme", t); themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE"; }
+
+    const rectVideos = [
+      { id: 1, titleMm: "စတုဂံသင်ခန်းစာ #01", titleEn: "RECTANGLE LESSON 01", embedId: "mnMBgmN1tQs" },
+      { id: 2, titleMm: "စတုဂံသင်ခန်းစာ #02", titleEn: "RECTANGLE LESSON 02", embedId: "jg6bYZWRiuc" }
+    ];
+
+    const questionsPool = {
+      easy: [
+        { q: "စတုဂံထောင့်မှန် (Rectangle) ၏ ထောင့်တစ်ခုစီသည် မည်မျှရှိသနည်း။", choices: ["90°", "60°", "45°", "180°"], answer: 0, explain: "စတုဂံထောင့်မှန်၏ ထောင့်လေးထောင့်စလုံး 90° စီ ရှိသည်။" },
+        { q: "စတုဂံထောင့်မှန်၏ မျက်နှာချင်းဆိုင်အနားများသည် မည်သို့ရှိသနည်း။", choices: ["အလျားညီပြီး ပြိုင်နေသည်", "မညီညီနိုင်ပါ", "ကွေးနေသည်", "မဆုံပါ"], answer: 0, explain: "မျက်နှာချင်းဆိုင်အနားများ ညီမျှပြီး ပြိုင်နေသည်။" },
+        { q: "စတုရန်း (Square) ၏ အနားလေးဖက်စလုံးသည် မည်သို့ရှိသနည်း။", choices: ["အလျားညီမျှသည်", "အလျားနှစ်မျိုးရှိသည်", "မညီမျှပါ", "တစ်ဖက်သာတူသည်"], answer: 0, explain: "စတုရန်း၏ အနားလေးဖက် တူညီသည်။" },
+        { q: "စတုဂံထောင့်မှန်၏ အတွင်းထောင့်လေးခု ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["360°", "180°", "270°", "90°"], answer: 0, explain: "90° × 4 = 360° ဖြစ်သည်။" },
+        { q: "အလျား 8 cm နှင့် အနံ 5 cm ရှိသော စတုဂံ၏ ပတ်လည်အရှည်ကို ရှာပါ။", choices: ["26 cm", "40 cm", "13 cm", "16 cm"], answer: 0, explain: "2(8 + 5) = 26 cm ဖြစ်သည်။" },
+        { q: "အလျား 7 cm နှင့် အနံ 4 cm ရှိသော စတုဂံ၏ ဧရိယာကို ရှာပါ။", choices: ["28 cm²", "22 cm²", "11 cm²", "14 cm²"], answer: 0, explain: "7 × 4 = 28 cm² ဖြစ်သည်။" },
+        { q: "အနား 6 cm ရှိသော စတုရန်း၏ ပတ်လည်အရှည်မှာ မည်မျှနည်း။", choices: ["24 cm", "36 cm", "12 cm", "18 cm"], answer: 0, explain: "4 × 6 = 24 cm ဖြစ်သည်။" },
+        { q: "အနား 6 cm ရှိသော စတုရန်း၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["36 cm²", "24 cm²", "12 cm²", "18 cm²"], answer: 0, explain: "6 × 6 = 36 cm² ဖြစ်သည်။" },
+        { q: "စတုဂံထောင့်မှန်၏ ထောင့်ဖြတ်မျဉ်းနှစ်ကြောင်း၏ အလျားသည် မည်သို့ရှိသနည်း။", choices: ["ညီမျှသည်", "မညီမျှပါ", "တစ်ခုက နှစ်ဆရှိသည်", "မသိနိုင်ပါ"], answer: 0, explain: "ထောင့်ဖြတ်မျဉ်းနှစ်ကြောင်း ညီမျှသည်။" },
+        { q: "စတုရန်းတိုင်းကို စတုဂံထောင့်မှန်ဟု ခေါ်နိုင်ပါသလား။", choices: ["ခေါ်နိုင်သည်", "မခေါ်နိုင်ပါ", "တစ်ခါတစ်ရံသာ", "မသက်ဆိုင်ပါ"], answer: 0, explain: "ထောင့်လေးထောင့် 90° ဖြစ်၍ စတုဂံထောင့်မှန်အဖြစ် ခေါ်နိုင်သည်။" },
+        { q: "အလျား 9 cm နှင့် အနံ 3 cm ရှိသော စတုဂံ၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["27 cm²", "24 cm²", "12 cm²", "18 cm²"], answer: 0, explain: "9 × 3 = 27 cm² ဖြစ်သည်။" },
+        { q: "အနား 5 cm ရှိသော စတုရန်း၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["25 cm²", "20 cm²", "10 cm²", "15 cm²"], answer: 0, explain: "5 × 5 = 25 cm² ဖြစ်သည်။" },
+        { q: "စတုဂံထောင့်မှန်၏ ကပ်လျက်အနားနှစ်ဖက်ကြား ထောင့်မှာ မည်မျှနည်း။", choices: ["90°", "45°", "60°", "180°"], answer: 0, explain: "ကပ်လျက်အနားများ 90° ထောင့်မတ်ကျသည်။" },
+        { q: "စတုဂံပတ်လည် ရှာရန် မည်သည့်ဖော်မြူလာကို သုံးသနည်း။", choices: ["2 × (အလျား + အနံ)", "အလျား × အနံ", "4 × အလျား", "အလျား + အနံ"], answer: 0, explain: "P = 2(l + w) ဖြစ်သည်။" },
+        { q: "စတုရန်းဧရိယာ ရှာရန် မည်သည့်ဖော်မြူလာကို သုံးသနည်း။", choices: ["အနား × အနား", "4 × အနား", "2 × အနား", "အနား + 4"], answer: 0, explain: "A = s² ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "ပတ်လည် 30 cm ရှိပြီး အလျား 9 cm ရှိသော စတုဂံ၏ အနံကို ရှာပါ။", choices: ["6 cm", "15 cm", "21 cm", "12 cm"], answer: 0, explain: "2(9 + w) = 30 ⇒ w = 6 cm ဖြစ်သည်။" },
+        { q: "ဧရိယာ 48 cm² ရှိပြီး အလျား 8 cm ရှိသော စတုဂံ၏ အနံကို ရှာပါ။", choices: ["6 cm", "16 cm", "40 cm", "12 cm"], answer: 0, explain: "48 ÷ 8 = 6 cm ဖြစ်သည်။" },
+        { q: "ပတ်လည် 32 cm ရှိသော စတုရန်း၏ အနားတစ်ဖက်အရှည်မှာ မည်မျှနည်း။", choices: ["8 cm", "16 cm", "64 cm", "4 cm"], answer: 0, explain: "32 ÷ 4 = 8 cm ဖြစ်သည်။" },
+        { q: "စတုဂံ၏ အလျားနှင့် အနံကို နှစ်ဆတိုးလျှင် ဧရိယာသည် ဘယ်နှစ်ဆ ဖြစ်မည်နည်း။", choices: ["၄ ဆ", "၂ ဆ", "၃ ဆ", "မပြောင်းလဲပါ"], answer: 0, explain: "2 × 2 = 4 ဆ ဖြစ်သည်။" },
+        { q: "စတုရန်းထောင့်မှန်ကို ထောင့်ဖြတ်မျဉ်းဆွဲလျှင် ရရှိသော ထောင့်တစ်ခုမှာ မည်မျှနည်း။", choices: ["45°", "90°", "30°", "60°"], answer: 0, explain: "90° ÷ 2 = 45° ဖြစ်သည်။" },
+        { q: "အလျား 10 cm နှင့် အနံ 3 cm ရှိသော စတုဂံ၏ ပတ်လည်မှာ မည်မျှနည်း။", choices: ["26 cm", "30 cm", "13 cm", "20 cm"], answer: 0, explain: "2(10 + 3) = 26 cm ဖြစ်သည်။" },
+        { q: "စတုဂံထောင့်မှန်၏ ထောင့်ဖြတ်မျဉ်းနှစ်ကြောင်း ဆုံမှတ်တွင် မည်သို့ဖြစ်သနည်း။", choices: ["ထက်ဝက်စီ ညီမျှစွာ ပိုင်းခြားသည်", "မညီမျှပါ", "မဆုံပါ", "အစွန်းတွင်ဆုံသည်"], answer: 0, explain: "ထောင့်ဖြတ်မျဉ်းများ ထက်ဝက်ခွဲကြသည်။" },
+        { q: "ဧရိယာ 81 cm² ရှိသော စတုရန်း၏ အနားတစ်ဖက်မှာ မည်မျှနည်း။", choices: ["9 cm", "27 cm", "18 cm", "20.25 cm"], answer: 0, explain: "9 × 9 = 81 ဖြစ်၍ အနား 9 cm။" },
+        { q: "အလျား 12 cm နှင့် အနံ 5 cm ရှိသော စတုဂံ၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["60 cm²", "34 cm²", "17 cm²", "24 cm²"], answer: 0, explain: "12 × 5 = 60 cm² ဖြစ်သည်။" },
+        { q: "ပတ်လည် 44 cm ရှိသော စတုရန်း၏ အနားတစ်ဖက်မှာ မည်မျှနည်း။", choices: ["11 cm", "22 cm", "8 cm", "12 cm"], answer: 0, explain: "44 ÷ 4 = 11 cm ဖြစ်သည်။" },
+        { q: "ဧရိယာ 56 cm² ရှိပြီး အနံ 7 cm ရှိသော စတုဂံ၏ အလျားမှာ မည်မျှနည်း။", choices: ["8 cm", "14 cm", "49 cm", "9 cm"], answer: 0, explain: "56 ÷ 7 = 8 cm ဖြစ်သည်။" },
+        { q: "ပတ်လည် 22 cm ရှိပြီး အနံ 4 cm ရှိသော စတုဂံ၏ အလျားမှာ မည်မျှနည်း။", choices: ["7 cm", "18 cm", "11 cm", "6 cm"], answer: 0, explain: "22 ÷ 2 - 4 = 7 cm ဖြစ်သည်။" },
+        { q: "ဧရိယာ 100 cm² ရှိသော စတုရန်း၏ ပတ်လည်အရှည်မှာ မည်မျှနည်း။", choices: ["40 cm", "25 cm", "100 cm", "20 cm"], answer: 0, explain: "အနား = 10 cm; ပတ်လည် = 4 × 10 = 40 cm။" },
+        { q: "ထောင့်မှန် 90° ကို 32° နှင့် x° ဟု ခွဲလျှင် x မှာ မည်မျှနည်း။", choices: ["58°", "32°", "68°", "48°"], answer: 0, explain: "90° - 32° = 58° ဖြစ်သည်။" },
+        { q: "စတုဂံထောင့်မှန်၏ ထောင့်ဖြတ်မျဉ်းနှစ်ကြောင်း ဖြတ်ရာမှ ထောင့်တစ်ခု 112° ဆိုလျှင် ကပ်လျက်ထောင့်မှာ မည်မျှနည်း။", choices: ["68°", "112°", "22°", "90°"], answer: 0, explain: "180° - 112° = 68° ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "စတုဂံတစ်ခု၏ အလျားသည် အနံထက် 4 cm ပိုရှည်ပြီး ပတ်လည် 28 cm ရှိလျှင် အနံကို ရှာပါ။", choices: ["5 cm", "9 cm", "6 cm", "7 cm"], answer: 0, explain: "2((w+4)+w) = 28 ⇒ w = 5 cm ဖြစ်သည်။" },
+        { q: "အထက်ပါ စတုဂံ၏ အလျားမှာ မည်မျှနည်း။", choices: ["9 cm", "5 cm", "13 cm", "10 cm"], answer: 0, explain: "5 + 4 = 9 cm ဖြစ်သည်။" },
+        { q: "အထက်ပါ စတုဂံ၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["45 cm²", "28 cm²", "14 cm²", "36 cm²"], answer: 0, explain: "9 × 5 = 45 cm² ဖြစ်သည်။" },
+        { q: "ထောင့်မှန်ကို ထောင့်ဖြတ်မျဉ်းက ခွဲရာတွင် 2x° နှင့် (x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["25", "20", "30", "15"], answer: 0, explain: "3x + 15 = 90 ⇒ x = 25 ဖြစ်သည်။" },
+        { q: "အနားများ 6 cm နှင့် 8 cm ရှိသော စတုရန်းနှစ်ခု၏ ဧရိယာပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["100 cm²", "196 cm²", "48 cm²", "56 cm²"], answer: 0, explain: "36 + 64 = 100 cm² ဖြစ်သည်။" },
+        { q: "အလျားကို 3 ဆတိုးပြီး အနံမပြောင်းလျှင် ဧရိယာမှာ မည်သို့ဖြစ်မည်နည်း။", choices: ["3 ဆ ဖြစ်မည်", "6 ဆ ဖြစ်မည်", "မပြောင်းလဲပါ", "တစ်ဝက်ဖြစ်မည်"], answer: 0, explain: "3 ဆ ဖြစ်သွားသည်။" },
+        { q: "ပတ်လည် 40 cm ရှိသော စတုရန်း၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["100 cm²", "160 cm²", "80 cm²", "40 cm²"], answer: 0, explain: "10 × 10 = 100 cm² ဖြစ်သည်။" },
+        { q: "ဧရိယာ 72 cm² ရှိပြီး အနံ 8 cm ရှိသော စတုဂံ၏ ပတ်လည်မှာ မည်မျှနည်း။", choices: ["34 cm", "17 cm", "80 cm", "24 cm"], answer: 0, explain: "အလျား = 9 cm; 2(9 + 8) = 34 cm။" },
+        { q: "အနား 12 cm ရှိ စတုရန်းနှင့် ဧရိယာတူ စတုဂံတွင် အနံ 9 cm ဆိုလျှင် အလျား မည်မျှနည်း။", choices: ["16 cm", "12 cm", "18 cm", "14 cm"], answer: 0, explain: "144 ÷ 9 = 16 cm ဖြစ်သည်။" },
+        { q: "အလျားနှင့် အနံအချိုး 3 : 2 ဖြစ်ပြီး ပတ်လည် 40 cm ရှိလျှင် အလျား မည်မျှနည်း။", choices: ["12 cm", "8 cm", "15 cm", "10 cm"], answer: 0, explain: "2(3k + 2k) = 40 ⇒ 10k = 40 ⇒ k = 4; 3k = 12 cm။" },
+        { q: "အထက်ပါ k = 4 ဖြင့် စတုဂံ၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["96 cm²", "80 cm²", "120 cm²", "64 cm²"], answer: 0, explain: "12 × 8 = 96 cm² ဖြစ်သည်။" },
+        { q: "စတုရန်းဧရိယာ 144 cm² ရှိလျှင် ပတ်လည်အရှည်မှာ မည်မျှနည်း။", choices: ["48 cm", "36 cm", "24 cm", "72 cm"], answer: 0, explain: "အနား = 12 cm; 4 × 12 = 48 cm။" },
+        { q: "စတုဂံတစ်ခု၏ အလျားသည် အနံထက် 6 cm ရှည်ပြီး ဧရိယာ 40 cm² ရှိလျှင် အနံ မည်မျှနည်း။", choices: ["4 cm", "10 cm", "5 cm", "8 cm"], answer: 0, explain: "w(w + 6) = 40 ⇒ w = 4 cm ဖြစ်သည်။" },
+        { q: "အထက်ပါ စတုဂံ၏ ပတ်လည်အရှည်မှာ မည်မျှနည်း။", choices: ["28 cm", "20 cm", "24 cm", "32 cm"], answer: 0, explain: "2(10 + 4) = 28 cm ဖြစ်သည်။" },
+        { q: "ထောင့်မှန်ကို 3x° နှင့် 2x° ခွဲလျှင် ထောင့်ကြီးမှာ မည်မျှနည်း။", choices: ["54°", "36°", "45°", "60°"], answer: 0, explain: "5x = 90° ⇒ x = 18°; 3x = 54°။" }
+      ]
+    };
+
+    const puzzlesPool = {
+      easy: [
+        { q: "Puzzle E-01: စတုဂံထောင့်မှန်ထောင့်လေးခုပေါင်း မည်မျှနည်း။", choices: ["360°", "180°", "270°", "90°"], answer: 0, explain: "360° ဖြစ်သည်။" },
+        { q: "Puzzle E-02: အနား 5 cm စတုရန်းပတ်လည် မည်မျှနည်း။", choices: ["20 cm", "25 cm", "10 cm", "15 cm"], answer: 0, explain: "20 cm ဖြစ်သည်။" },
+        { q: "Puzzle E-03: အနား 5 cm စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["25 cm²", "20 cm²", "10 cm²", "15 cm²"], answer: 0, explain: "25 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-04: အလျား 6၊ အနံ 2 စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["12", "16", "8", "24"], answer: 0, explain: "12 ဖြစ်သည်။" },
+        { q: "Puzzle E-05: အလျား 6၊ အနံ 2 စတုဂံပတ်လည် မည်မျှနည်း။", choices: ["16", "12", "8", "24"], answer: 0, explain: "16 ဖြစ်သည်။" },
+        { q: "Puzzle E-06: စတုဂံထောင့်မှန်ထောင့်တစ်ခု မည်မျှဒီဂရီနည်း။", choices: ["90°", "45°", "60°", "180°"], answer: 0, explain: "90° ဖြစ်သည်။" },
+        { q: "Puzzle E-07: စတုရန်းအနားဘယ်နှစ်ဖက်ညီနည်း။", choices: ["၄ ဖက်လုံး", "၂ ဖက်", "၃ ဖက်", "မညီပါ"], answer: 0, explain: "၄ ဖက်လုံး ညီမျှသည်။" },
+        { q: "Puzzle E-08: ဧရိယာ 16 စတုရန်း၏အနား မည်မျှနည်း။", choices: ["4", "8", "2", "6"], answer: 0, explain: "4 ဖြစ်သည်။" },
+        { q: "Puzzle E-09: ပတ်လည် 12 စတုရန်း၏အနား မည်မျှနည်း။", choices: ["3", "4", "6", "2"], answer: 0, explain: "3 ဖြစ်သည်။" },
+        { q: "Puzzle E-10: အလျား 4၊ အနံ 3 စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["12", "14", "7", "24"], answer: 0, explain: "12 ဖြစ်သည်။" },
+        { q: "Puzzle E-11: အလျား 4၊ အနံ 3 စတုဂံပတ်လည် မည်မျှနည်း။", choices: ["14", "12", "7", "24"], answer: 0, explain: "14 ဖြစ်သည်။" },
+        { q: "Puzzle E-12: အနား 2 cm စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["4 cm²", "8 cm²", "2 cm²", "6 cm²"], answer: 0, explain: "4 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-13: အနား 2 cm စတုရန်းပတ်လည် မည်မျှနည်း။", choices: ["8 cm", "4 cm", "2 cm", "6 cm"], answer: 0, explain: "8 cm ဖြစ်သည်။" },
+        { q: "Puzzle E-14: ထောင့်မှန် 90° ကို 40° ခွဲလျှင် ကျန်ထောင့် မည်မျှနည်း။", choices: ["50°", "40°", "140°", "60°"], answer: 0, explain: "50° ဖြစ်သည်။" },
+        { q: "Puzzle E-15: စတုဂံထောင့်ဖြတ်မျဉ်းနှစ်ကြောင်း ညီပါသလား။", choices: ["ညီပါသည်", "မညီပါ", "မသိပါ", "တစ်ဝက်ရှိသည်"], answer: 0, explain: "ညီမျှသည်။" }
+      ],
+      normal: [
+        { q: "Puzzle N-01: ဧရိယာ 36၊ အလျား 9 စတုဂံ၏ အနံ မည်မျှနည်း။", choices: ["4", "9", "18", "6"], answer: 0, explain: "4 ဖြစ်သည်။" },
+        { q: "Puzzle N-02: ပတ်လည် 24၊ အလျား 7 စတုဂံ၏ အနံ မည်မျှနည်း။", choices: ["5", "17", "12", "6"], answer: 0, explain: "5 ဖြစ်သည်။" },
+        { q: "Puzzle N-03: အနား 11 စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["121", "44", "22", "110"], answer: 0, explain: "121 ဖြစ်သည်။" },
+        { q: "Puzzle N-04: ထောင့်မှန် 90° ကို 30° ခွဲလျှင် ကျန်ထောင့် မည်မျှနည်း။", choices: ["60°", "30°", "150°", "90°"], answer: 0, explain: "60° ဖြစ်သည်။" },
+        { q: "Puzzle N-05: ဧရိယာ 50၊ အလျား 10 စတုဂံ၏ အနံ မည်မျှနည်း။", choices: ["5", "25", "40", "15"], answer: 0, explain: "5 ဖြစ်သည်။" },
+        { q: "Puzzle N-06: ပတ်လည် 36 စတုရန်း၏ အနား မည်မျှနည်း။", choices: ["9", "6", "12", "18"], answer: 0, explain: "9 ဖြစ်သည်။" },
+        { q: "Puzzle N-07: အလျား 9၊ အနံ 4 စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["36", "26", "13", "18"], answer: 0, explain: "36 ဖြစ်သည်။" },
+        { q: "Puzzle N-08: အလျား 9၊ အနံ 4 စတုဂံပတ်လည် မည်မျှနည်း။", choices: ["26", "36", "13", "18"], answer: 0, explain: "26 ဖြစ်သည်။" },
+        { q: "Puzzle N-09: စတုရန်းထောင့်ဖြတ်မျဉ်းက ခွဲသော ထောင့်တစ်ခု မည်မျှနည်း။", choices: ["45°", "90°", "60°", "30°"], answer: 0, explain: "45° ဖြစ်သည်။" },
+        { q: "Puzzle N-10: ဧရိယာ 49 စတုရန်း၏ ပတ်လည် မည်မျှနည်း။", choices: ["28", "14", "49", "56"], answer: 0, explain: "အနား = 7; 4 × 7 = 28။" },
+        { q: "Puzzle N-11: ပတ်လည် 20၊ အလျား 6 စတုဂံ၏ အနံ မည်မျှနည်း။", choices: ["4", "14", "10", "8"], answer: 0, explain: "4 ဖြစ်သည်။" },
+        { q: "Puzzle N-12: ဧရိယာ 42၊ အနံ 6 စတုဂံ၏ အလျား မည်မျှနည်း။", choices: ["7", "12", "36", "8"], answer: 0, explain: "7 ဖြစ်သည်။" },
+        { q: "Puzzle N-13: အနား 13 စတုရန်းပတ်လည် မည်မျှနည်း။", choices: ["52", "26", "169", "39"], answer: 0, explain: "52 ဖြစ်သည်။" },
+        { q: "Puzzle N-14: ထောင့်မှန် 90° ကို 22° ခွဲလျှင် ကျန်ထောင့် မည်မျှနည်း။", choices: ["68°", "22°", "158°", "78°"], answer: 0, explain: "68° ဖြစ်သည်။" },
+        { q: "Puzzle N-15: ဧရိယာ 121 စတုရန်း၏ အနား မည်မျှနည်း။", choices: ["11", "22", "30.25", "12"], answer: 0, explain: "11 ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "Puzzle H-01: အလျားသည် အနံထက် 2 ရှည်ပြီး ပတ်လည် 20 ဆိုလျှင် အနံ မည်မျှနည်း။", choices: ["4", "6", "5", "8"], answer: 0, explain: "4 ဖြစ်သည်။" },
+        { q: "Puzzle H-02: အထက်ပါ စတုဂံ၏ အလျား မည်မျှနည်း။", choices: ["6", "4", "8", "10"], answer: 0, explain: "6 ဖြစ်သည်။" },
+        { q: "Puzzle H-03: အထက်ပါ စတုဂံ၏ ဧရိယာ မည်မျှနည်း။", choices: ["24", "20", "16", "36"], answer: 0, explain: "24 ဖြစ်သည်။" },
+        { q: "Puzzle H-04: ထောင့်မှန် 90° ကို (x + 10)° နှင့် (2x + 20)° ခွဲလျှင် x ကို ရှာပါ။", choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ x = 20။" },
+        { q: "Puzzle H-05: ဧရိယာ 64 စတုရန်း၏ ပတ်လည် မည်မျှနည်း။", choices: ["32", "16", "64", "24"], answer: 0, explain: "အနား = 8; ပတ်လည် = 32။" },
+        { q: "Puzzle H-06: ပတ်လည် 28 စတုရန်း၏ ဧရိယာ မည်မျှနည်း။", choices: ["49", "28", "56", "64"], answer: 0, explain: "အနား = 7; ဧရိယာ = 49။" },
+        { q: "Puzzle H-07: အလျား 15၊ အနံ 6 စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["90", "42", "21", "60"], answer: 0, explain: "90 ဖြစ်သည်။" },
+        { q: "Puzzle H-08: အလျား 15၊ အနံ 6 စတုဂံပတ်လည် မည်မျှနည်း။", choices: ["42", "90", "21", "30"], answer: 0, explain: "42 ဖြစ်သည်။" },
+        { q: "Puzzle H-09: ဧရိယာ 100၊ အလျား 20 စတုဂံ၏ ပတ်လည် မည်မျှနည်း။", choices: ["50", "25", "100", "40"], answer: 0, explain: "အနံ = 5; 2(20 + 5) = 50။" },
+        { q: "Puzzle H-10: စတုရန်းအနား 2 ဆတိုးလျှင် ဧရိယာ မည်မျှဆ ဖြစ်မည်နည်း။", choices: ["4 ဆ", "2 ဆ", "8 ဆ", "မပြောင်းပါ"], answer: 0, explain: "4 ဆ ဖြစ်သည်။" },
+        { q: "Puzzle H-11: ထောင့်မှန် 90° ကို 4x° နှင့် 5x° ခွဲလျှင် x ကို ရှာပါ။", choices: ["10", "15", "12", "9"], answer: 0, explain: "9x = 90 ⇒ x = 10။" },
+        { q: "Puzzle H-12: အလျားသည် အနံထက် 5 ရှည်ပြီး ဧရိယာ 24 ဆိုလျှင် အနံ မည်မျှနည်း။", choices: ["3", "8", "4", "6"], answer: 0, explain: "3 × 8 = 24 ဖြစ်သည်။" },
+        { q: "Puzzle H-13: အထက်ပါ စတုဂံ၏ ပတ်လည် မည်မျှနည်း။", choices: ["22", "24", "11", "16"], answer: 0, explain: "2(8 + 3) = 22 ဖြစ်သည်။" },
+        { q: "Puzzle H-14: ပတ်လည် 48 စတုရန်း၏ ဧရိယာ မည်မျှနည်း။", choices: ["144", "48", "96", "64"], answer: 0, explain: "အနား = 12; 12 × 12 = 144။" },
+        { q: "Puzzle H-15: ထောင့်မှန် 90° ကို (x + 20)° နှင့် (x + 10)° ခွဲလျှင် x ကို ရှာပါ။", choices: ["30", "25", "35", "20"], answer: 0, explain: "2x + 30 = 90 ⇒ x = 30။" }
+      ]
+    };
+
+    const gridEl = document.getElementById("videoGrid4x4");
+    const gridView = document.getElementById("videoGridView");
+    const detailView = document.getElementById("detailView");
+    const backToGridBtn = document.getElementById("backToGridBtn");
+
+    let currentVideo = rectVideos[0];
+    let currentMode = "questions";
+    let currentLevel = null;
+    let currentTenItems = [];
+    let userSelections = {};
+
+    function createIframeHTML(v) {
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${v.embedId}?rel=0" title="${v.titleEn}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    }
+
+    const activeVideos = rectVideos.filter((v) => v.embedId && v.embedId.trim() !== "");
+    activeVideos.forEach((video) => {
+      const card = document.createElement("article");
+      card.className = "video-slot-card";
+      card.innerHTML = `
+        <div class="video-card-top"><span class="module-num">VID ${String(video.id).padStart(2, "0")}</span><span class="coord-tag">RECTANGLE</span></div>
+        <div class="video-frame-wrapper">${createIframeHTML(video)}</div>
+        <div class="video-card-meta"><h3 class="video-mm-title">${video.titleMm}</h3><p class="video-en-sub">${video.titleEn}</p></div>
+        <button type="button" class="learn-btn"><span>လေ့လာရန် နှိပ်ပါ</span><span class="arrow">→</span></button>
+      `;
+      card.querySelector(".learn-btn").addEventListener("click", () => openDetailView(video));
+      gridEl.appendChild(card);
+    });
+
+    function shuffleQuestionChoices(item) {
+      const pairs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+      }
+      return { q: item.q, choices: pairs.map((p) => p.text), answer: pairs.findIndex((p) => p.isCorrect), explain: item.explain };
+    }
+
+    function pickTenRandom(sourceList) {
+      const copy = [...sourceList];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 10).map(shuffleQuestionChoices);
+    }
+
+    function resetSessionUI() {
+      currentLevel = null; currentTenItems = []; userSelections = {};
+      document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("levelPlaceholderNotice").style.display = "block";
+      document.getElementById("activeSessionBox").style.display = "none";
+      document.getElementById("scoreResultBox").style.display = "none";
+    }
+
+    function setModeUI(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
+    }
+
+    function openDetailView(video, options = {}) {
+      currentVideo = video;
+      document.getElementById("detailSlotBadge").textContent = `VIDEO #${String(video.id).padStart(2, "0")} // RECTANGLE`;
+      document.getElementById("detailVideoTitle").textContent = video.titleMm;
+      document.getElementById("detailVideoSub").textContent = video.titleEn;
+      document.getElementById("detailPlayerContainer").innerHTML = createIframeHTML(video);
+      resetSessionUI();
+      if (options.mode) setModeUI(options.mode);
+      gridView.style.display = "none";
+      detailView.style.display = "block";
+      if (options.level && questionsPool[options.level]) {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === options.level));
+        startRandomTenSession(options.level);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backToGridBtn.addEventListener("click", () => {
+      localStorage.removeItem("bog-return-state");
+      document.getElementById("detailPlayerContainer").innerHTML = "";
+      detailView.style.display = "none";
+      gridView.style.display = "block";
+    });
+
+    document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((tab) => {
+      tab.addEventListener("click", () => { setModeUI(tab.dataset.mode); if (currentLevel) startRandomTenSession(currentLevel); });
+    });
+
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startRandomTenSession(btn.dataset.level);
+      });
+    });
+
+    function startRandomTenSession(level) {
+      currentLevel = level;
+      const pool = currentMode === "questions" ? questionsPool[level] : puzzlesPool[level];
+      currentTenItems = pickTenRandom(pool);
+      userSelections = {};
+      document.getElementById("levelPlaceholderNotice").style.display = "none";
+      document.getElementById("activeSessionBox").style.display = "block";
+      document.getElementById("scoreResultBox").style.display = "none";
+      document.getElementById("sessionMetaText").textContent = `MODE // ${currentMode.toUpperCase()} • LEVEL // ${level.toUpperCase()} • 10 RANDOM FROM ${pool.length}`;
+      renderTenItems();
+      updateAnsweredCounter();
+    }
+
+    function renderTenItems() {
+      const qList = document.getElementById("activeQuestionsList");
+      const letters = ["A", "B", "C", "D"];
+      qList.innerHTML = currentTenItems.map((item, idx) => `
+        <div class="question-slot-card">
+          <div class="question-slot-head"><span class="module-num">#${String(idx + 1).padStart(2, "0")} / 10</span><span class="coord-tag">${currentLevel.toUpperCase()}</span></div>
+          <p class="question-text">${item.q}</p>
+          <div class="choice-pills">
+            ${item.choices.map((cText, cIdx) => `
+              <button type="button" class="choice-option-btn ${userSelections[idx] === cIdx ? "selected" : ""}" data-q-index="${idx}" data-c-index="${cIdx}">
+                <strong>${letters[cIdx]}.</strong><span>${cText}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      qList.querySelectorAll(".choice-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          userSelections[Number(btn.dataset.qIndex)] = Number(btn.dataset.cIndex);
+          btn.parentElement.querySelectorAll(".choice-option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    function updateAnsweredCounter() {
+      document.getElementById("answeredCounterText").textContent = `ဖြေဆိုပြီး: ${Object.keys(userSelections).length} / ${currentTenItems.length}`;
+    }
+
+    document.getElementById("reshuffleBtn").addEventListener("click", () => { if (currentLevel) startRandomTenSession(currentLevel); });
+
+    document.getElementById("submitAnswersBtn").addEventListener("click", () => {
+      const total = currentTenItems.length;
+      const done = Object.keys(userSelections).length;
+      if (done < total) {
+        alert(`မေးခွန်း/Puzzle ${total} ပုဒ်လုံးကို အရင်ဖြေဆိုပါ။ (${done}/${total} ဖြေဆိုပြီးပါပြီ)`);
+        return;
+      }
+
+      let score = 0;
+      const wrongItems = [];
+      const letters = ["A", "B", "C", "D"];
+      currentTenItems.forEach((item, idx) => {
+        const chosen = userSelections[idx];
+        if (chosen === item.answer) score += 1;
+        else wrongItems.push({
+          number: idx + 1, question: item.q,
+          userAnswer: `${letters[chosen]}. ${item.choices[chosen]}`,
+          correctAnswer: `${letters[item.answer]}. ${item.choices[item.answer]}`,
+          explain: item.explain
+        });
+      });
+
+      localStorage.setItem("bog-return-state", JSON.stringify({ page: "rectangle.html", videoId: currentVideo.id, mode: currentMode, level: currentLevel }));
+      localStorage.setItem("bog-last-review", JSON.stringify({
+        moduleName: "စတုဂံနှင့် စတုရန်းများ (Rectangles & Squares)",
+        videoTitle: currentVideo.titleMm,
+        mode: currentMode === "questions" ? "သီအိုရီ မေးခွန်းများ" : "စတုဂံ Puzzles",
+        level: currentLevel.toUpperCase(),
+        score, total, wrongItems, returnUrl: "rectangle.html"
+      }));
+
+      const scoreBox = document.getElementById("scoreResultBox");
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `
+        <span class="coord-tag">RESULT // QUIZ COMPLETED</span>
+        <div class="score-big">${score} / ${total} မှတ်</div>
+        <p class="placeholder-desc">မှန်ကန်သော အဖြေ ${score} ပုဒ် • မှားယွင်းသော အဖြေ ${wrongItems.length} ပုဒ်</p>
+        <div class="score-actions">
+          ${wrongItems.length > 0 ? `<a href="review.html" class="launch-btn"><span>မှားသွားသော အဖြေများ ပြန်ကြည့်ရန် (REVIEW)</span><span class="arrow">→</span></a>` : `<span class="formula-tag">အားလုံး မှန်ကန်ပါသည်!</span>`}
+          <button type="button" class="secondary-action-btn" onclick="startRandomTenSession('${currentLevel}')"><span>↻ အသစ် ၁၀ ပုဒ် ထပ်ဖြေရန်</span></button>
+        </div>
+      `;
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    (function restoreFromReviewIfNeeded() {
+      if (new URLSearchParams(window.location.search).get("fromReview") !== "1") return;
+      const raw = localStorage.getItem("bog-return-state");
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        localStorage.removeItem("bog-return-state");
+        const target = rectVideos.find((v) => v.id === saved.videoId) || activeVideos[0] || rectVideos[0];
+        if (target) openDetailView(target, { mode: saved.mode, level: saved.level });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

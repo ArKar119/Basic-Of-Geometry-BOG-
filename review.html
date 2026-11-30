@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>အမှားပြန်စစ်ရန် (Review Wrong Answers) — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .review-summary-card {
+      padding: 20px; border-radius: 16px; background: var(--bg-secondary);
+      border: 1.5px solid var(--card-border); margin-bottom: 20px;
+    }
+    .review-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-top: 14px;
+    }
+    .review-stat-box {
+      padding: 12px; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--card-border);
+    }
+    .review-stat-label { font-family: "JetBrains Mono", "Noto Sans Myanmar", sans-serif; font-size: 0.75rem; color: var(--text-muted); }
+    .review-stat-val { font-family: "Orbitron", "Noto Sans Myanmar", sans-serif; font-size: 1.1rem; font-weight: 800; margin-top: 4px; color: var(--accent-primary); }
+    .wrong-card {
+      padding: 18px; border-radius: 14px; background: var(--card-bg);
+      border: 1px solid rgba(248, 113, 113, 0.45); margin-bottom: 14px;
+    }
+    .wrong-ans-line { color: #f87171; font-weight: 700; margin-top: 8px; }
+    .right-ans-line { color: #4ade80; font-weight: 700; margin-top: 4px; }
+    .explain-line {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--bg-secondary); border-left: 3px solid var(--accent-primary);
+      font-size: 0.92rem; line-height: 1.65;
+    }
+  </style>
+</head>
+<body data-topic="main">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a id="topBackLink" href="index.html" class="back-link"><span>←</span><span id="topBackText">ပြန်သွားရန်</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span>MISTAKE REVIEW &amp; EXPLANATION</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 class="subpage-mm-heading">မှားယွင်းခဲ့သော ပုစ္ဆာများ ပြန်လည်စစ်ဆေးခြင်း</h2>
+        <p class="subtitle"><span class="acronym">[ ERROR ANALYSIS ]</span> • မည်သည့်နေရာတွင် မှားခဲ့သည်ကို ရှင်းလင်းချက်နှင့်တကွ ပြန်လည်လေ့လာပါ</p>
+      </div>
+    </header>
+
+    <section class="exercises-panel">
+      <div id="reviewContent"></div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>REVIEW &amp; RETRY</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) { root.setAttribute("data-theme", t); themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE"; }
+
+    const container = document.getElementById("reviewContent");
+    const raw = localStorage.getItem("bog-last-review");
+
+    if (!raw) {
+      container.innerHTML = `
+        <div class="placeholder-card">
+          <span class="coord-tag">NO REVIEW DATA</span>
+          <p class="placeholder-mm">ပြန်စစ်ရန် အဖြေမှတ်တမ်း မရှိသေးပါ</p>
+          <p class="placeholder-desc">မေးခွန်း သို့မဟုတ် ထောင့်ရှာပုစ္ဆာ ဖြေဆိုပြီး Submit နှိပ်ပါ။</p>
+          <div style="margin-top:16px;"><a href="index.html" class="launch-btn"><span>MAIN MENU သို့ သွားရန်</span><span class="arrow">→</span></a></div>
+        </div>
+      `;
+    } else {
+      const data = JSON.parse(raw);
+      const sep = data.returnUrl.includes("?") ? "&" : "?";
+      const retryUrl = `${data.returnUrl}${sep}fromReview=1`;
+      document.getElementById("topBackLink").href = retryUrl;
+      document.getElementById("topBackText").textContent = "သင်ခန်းစာသို့ ပြန်သွားရန်";
+
+      const wrongList = Array.isArray(data.wrongItems) ? data.wrongItems : [];
+      container.innerHTML = `
+        <div class="review-summary-card">
+          <span class="coord-tag">SESSION SUMMARY // ${data.moduleName || "GEOMETRY"}</span>
+          <h3 class="mm-title" style="margin-top:8px;">${data.videoTitle || ""} — ${data.mode || ""} (${data.level || ""})</h3>
+          <div class="review-meta-grid">
+            <div class="review-stat-box"><div class="review-stat-label">ရမှတ် (SCORE)</div><div class="review-stat-val">${data.score} / ${data.total}</div></div>
+            <div class="review-stat-box"><div class="review-stat-label">မှန်ကန်</div><div class="review-stat-val">${data.score} ပုဒ်</div></div>
+            <div class="review-stat-box"><div class="review-stat-label">မှားယွင်း</div><div class="review-stat-val" style="color:#f87171;">${wrongList.length} ပုဒ်</div></div>
+          </div>
+          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="${retryUrl}" class="launch-btn"><span>↻ ထပ်မံဖြေဆိုရန် (RETRY SESSION)</span><span class="arrow">→</span></a>
+            <a href="index.html" class="back-btn" style="text-decoration:none;"><span>MAIN MENU</span></a>
+          </div>
+        </div>
+        ${wrongList.length === 0 ? `
+          <div class="placeholder-card">
+            <span class="coord-tag">PERFECT SCORE</span>
+            <p class="placeholder-mm">ဂုဏ်ယူပါသည်! မှားယွင်းသော ပုစ္ဆာ တစ်ပုဒ်မျှ မရှိပါ။</p>
+          </div>
+        ` : wrongList.map((w) => `
+          <article class="wrong-card">
+            <div class="question-slot-head"><span class="module-num">WRONG #${w.number}</span><span class="coord-tag">NEEDS REVIEW</span></div>
+            <p class="question-text">${w.question}</p>
+            <div class="wrong-ans-line">သင်ရွေးခဲ့သော အဖြေ: ${w.userAnswer}</div>
+            <div class="right-ans-line">မှန်ကန်သော အဖြေ: ${w.correctAnswer}</div>
+            <div class="explain-line"><strong>ရှင်းလင်းချက်:</strong> ${w.explain}</div>
+          </article>
+        `).join("")}
+      `;
+    }
+  </script>
+</body>
+</html>

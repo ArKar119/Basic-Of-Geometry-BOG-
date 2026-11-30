@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မြင်းပြိုင်များ (Parallel Lines) — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .mode-switch-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .mode-tab-btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--bg-secondary); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .mode-tab-btn.active {
+      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      box-shadow: var(--glow-shadow);
+    }
+    .angle-finder-btn {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.16));
+    }
+    .quiz-progress-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px; padding: 12px 16px; border-radius: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      font-family: "JetBrains Mono", "Noto Sans Myanmar", sans-serif; font-size: 0.85rem;
+    }
+    .choice-option-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", sans-serif; font-size: 0.92rem; text-align: left; cursor: pointer;
+    }
+    .choice-option-btn.selected {
+      border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.22); font-weight: 700;
+    }
+    .submit-quiz-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+    .score-result-box {
+      margin-top: 22px; padding: 22px; border-radius: 16px;
+      border: 1.5px solid var(--accent-primary); background: var(--bg-secondary); text-align: center;
+    }
+    .score-big { font-family: "Orbitron", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-primary); margin: 8px 0; }
+    .score-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+    .secondary-action-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body data-topic="parallel">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a href="index.html" class="back-link"><span>←</span><span>MAIN MENU</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span>MODULE 01 // PARALLEL &amp; INTERSECTING LINES</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 class="subpage-mm-heading">မြင်းပြိုင်များနှင့် ဖြတ်မျဉ်းများ — ဗီဒီယိုသင်ခန်းစာများ</h2>
+        <p class="subtitle"><span class="acronym">[ 4×4 VIDEO MATRIX ]</span> • ဗီဒီယိုအောက်ရှိ <strong>“လေ့လာရန် နှိပ်ပါ”</strong> ကို နှိပ်၍ ဖြေဆိုပါ</p>
+      </div>
+    </header>
+
+    <section id="videoGridView" class="menu-section">
+      <div class="section-label"><span class="line"></span><span>4×4 VIDEO GRID // မြင်းပြိုင်သင်ခန်းစာ ဗီဒီယိုများ</span><span class="line"></span></div>
+      <div id="videoGrid4x4" class="video-grid-4x4"></div>
+    </section>
+
+    <section id="detailView" class="detail-view" style="display: none;">
+      <div class="detail-toolbar">
+        <button id="backToGridBtn" class="back-btn" type="button"><span>←</span><span>ဗီဒီယိုစာရင်းသို့ ပြန်သွားရန်</span></button>
+        <span class="coord-tag" id="detailSlotBadge">VIDEO #01</span>
+      </div>
+
+      <div class="detail-video-box">
+        <div class="detail-video-header">
+          <h2 id="detailVideoTitle" class="mm-title">မြင်းပြိုင်သင်ခန်းစာ #01</h2>
+          <p id="detailVideoSub" class="en-title">PARALLEL LINES LESSON 01</p>
+        </div>
+        <div id="detailPlayerContainer" class="video-frame-wrapper detail-frame"></div>
+      </div>
+
+      <div class="exercises-panel">
+        <div class="section-label compact-label"><span class="line"></span><span>QUESTIONS, PUZZLES &amp; ANGLE FINDER</span><span class="line"></span></div>
+
+        <div class="mode-switch-row" role="group" aria-label="Activity Type">
+          <button type="button" class="mode-tab-btn active" data-mode="questions">သီအိုရီ မေးခွန်းများ (Questions)</button>
+          <button type="button" class="mode-tab-btn" data-mode="puzzles">မြင်းပြိုင်/ဖြတ်မျဉ်း Puzzles</button>
+          <a href="angle-finder.html?topic=parallel" class="mode-tab-btn angle-finder-btn">ထောင့်ရှာပုစ္ဆာ ↗</a>
+        </div>
+
+        <p class="level-prompt">Level တစ်ခုကို ရွေးချယ်လိုက်လျှင် ၁၅ ပုဒ်အထက်မှ <strong>ကျပန်း ၁၀ ပုဒ်</strong> ရွေးထုတ်ပေးပါမည်-</p>
+
+        <div class="level-selector" role="group" aria-label="Difficulty Level">
+          <button type="button" class="level-btn" data-level="easy"><span class="level-dot easy-dot"></span><span>EASY (အလွယ်)</span></button>
+          <button type="button" class="level-btn" data-level="normal"><span class="level-dot normal-dot"></span><span>NORMAL (အသင့်အတင့်)</span></button>
+          <button type="button" class="level-btn" data-level="hard"><span class="level-dot hard-dot"></span><span>HARD (အခက်အခဲ)</span></button>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <div id="levelPlaceholderNotice" class="placeholder-card">
+            <span class="coord-tag">STATUS // SELECT LEVEL</span>
+            <p class="placeholder-mm">Easy / Normal / Hard ခလုတ်တစ်ခုခုကို နှိပ်ပါ</p>
+          </div>
+
+          <div id="activeSessionBox" style="display: none;">
+            <div class="quiz-progress-bar">
+              <span id="sessionMetaText"></span>
+              <span id="answeredCounterText">ဖြေဆိုပြီး: 0 / 10</span>
+            </div>
+            <div id="activeQuestionsList" class="questions-list"></div>
+            <div class="submit-quiz-row">
+              <button type="button" id="reshuffleBtn" class="secondary-action-btn"><span>↻ ၁၀ ပုဒ် ထပ်မံကျပန်းရွေးရန်</span></button>
+              <button type="button" id="submitAnswersBtn" class="launch-btn"><span>အဖြေများ တင်သွင်းရန် (SUBMIT)</span><span class="arrow">→</span></button>
+            </div>
+            <div id="scoreResultBox" class="score-result-box" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>MODULE 01: PARALLEL LINES</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) { root.setAttribute("data-theme", t); themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE"; }
+
+    const parallelVideos = [
+      { id: 1, titleMm: "မြင်းပြိုင်သင်ခန်းစာ #01", titleEn: "PARALLEL LINES LESSON 01", embedId: "y4m3iYxzRo4" },
+      { id: 2, titleMm: "မြင်းပြိုင်သင်ခန်းစာ #02", titleEn: "PARALLEL LINES LESSON 02", embedId: "kwKcV3sbzTg" }
+    ];
+
+    const questionsPool = {
+      easy: [
+        { q: "တစ်ပြင်တည်းရှိ မဆုံသော မျဉ်းဖြောင့်နှစ်ကြောင်းကို မည်သို့ခေါ်သနည်း။", choices: ["ပြိုင်မျဉ်းများ", "ဖြတ်မျဉ်းများ", "ထောင့်မတ်မျဉ်းများ", "မျဉ်းကွေးများ"], answer: 0, explain: "တစ်ပြင်တည်းတွင် မဆုံသော မျဉ်းများကို ပြိုင်မျဉ်းဟု ခေါ်သည်။" },
+        { q: "မျဉ်းနှစ်ကြောင်း သို့မဟုတ် နှစ်ကြောင်းထက်ပိုသော မျဉ်းများကို ဖြတ်သွားသော မျဉ်းကို မည်သို့ခေါ်သနည်း။", choices: ["ဖြတ်မျဉ်း (Transversal)", "ဗဟိုမျဉ်း", "အချင်းဝက်", "ထောင့်ဖြတ်မျဉ်း"], answer: 0, explain: "အခြားမျဉ်းများကို ဖြတ်သွားသော မျဉ်းကို ဖြတ်မျဉ်းဟု ခေါ်သည်။" },
+        { q: "မျဉ်းပြိုင်နှစ်ကြောင်းကို ဖြတ်မျဉ်းဖြတ်သောအခါ ဝိသမတ်သတ်ထောင့်များသည် မည်သို့ရှိသနည်း။", choices: ["ညီမျှသည်", "ပေါင်းလဒ် 90° ရှိသည်", "ပေါင်းလဒ် 270° ရှိသည်", "မညီမျှနိုင်ပါ"], answer: 0, explain: "မျဉ်းပြိုင်များတွင် ဝိသမတ်သတ်ထောင့်များ ညီမျှသည်။" },
+        { q: "မျဉ်းပြိုင်နှစ်ကြောင်းကို ဖြတ်မျဉ်းဖြတ်သောအခါ သက်ဆိုင်ရာထောင့်များသည် မည်သို့ရှိသနည်း။", choices: ["ညီမျှသည်", "ပေါင်းလဒ် 90° ရှိသည်", "တစ်ခုက 0° ဖြစ်သည်", "မတူနိုင်ပါ"], answer: 0, explain: "မျဉ်းပြိုင်များတွင် သက်ဆိုင်ရာထောင့်များ ညီမျှသည်။" },
+        { q: "မျဉ်းပြိုင်ကြား ဖြတ်မျဉ်း၏ တစ်ဖက်တည်းရှိ အတွင်းထောင့်နှစ်ခု ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["180°", "90°", "120°", "360°"], answer: 0, explain: "အတွင်းဘက်တစ်ဖက်တည်းထောင့် ပေါင်းလဒ် 180° ဖြစ်သည်။" },
+        { q: "မျဉ်းဖြောင့်တစ်ကြောင်းပေါ်ရှိ ကပ်လျက်ထောင့်နှစ်ခု ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["180°", "90°", "60°", "360°"], answer: 0, explain: "ကပ်လျက်ထောင့် ပေါင်းလဒ် 180° ဖြစ်သည်။" },
+        { q: "ဖြတ်မျဉ်းနှစ်ကြောင်း ဖြတ်သွားရာမှ မျက်နှာချင်းဆိုင်ထောင့်များကို မည်သို့ခေါ်သနည်း။", choices: ["ထိပ်ဆိုင်ထောင့်များ", "သက်ဆိုင်ရာထောင့်များ", "ဝိသမတ်သတ်ထောင့်များ", "ထောင့်မတ်များ"], answer: 0, explain: "မျက်နှာချင်းဆိုင်ထောင့်များကို ထိပ်ဆိုင်ထောင့်ဟု ခေါ်သည်။" },
+        { q: "ထိပ်ဆိုင်ထောင့်နှစ်ခု၏ တန်ဖိုးမှာ မည်သို့ရှိသနည်း။", choices: ["အမြဲညီမျှသည်", "ပေါင်းလဒ် 90° ရှိသည်", "တစ်ခုက 180° ဖြစ်သည်", "မတူနိုင်ပါ"], answer: 0, explain: "ထိပ်ဆိုင်ထောင့်များ ညီမျှသည်။" },
+        { q: "မျဉ်းပြိုင်နှစ်ကြောင်းကို ဖြတ်မျဉ်းတစ်ခုဖြတ်လျှင် ဆုံမှတ် ဘယ်နှစ်ခု ဖြစ်ပေါ်သနည်း။", choices: ["၂ ခု", "၁ ခု", "၃ ခု", "၄ ခု"], answer: 0, explain: "ဆုံမှတ် ၂ ခု ဖြစ်ပေါ်သည်။" },
+        { q: "မျဉ်းပြိုင်နှစ်ကြောင်းကို ဖြတ်မျဉ်းတစ်ခုဖြတ်လျှင် စုစုပေါင်း ထောင့် ဘယ်နှစ်ခု ဖြစ်ပေါ်သနည်း။", choices: ["၈ ခု", "၄ ခု", "၆ ခု", "၁၂ ခု"], answer: 0, explain: "ထောင့် ၈ ခု ဖြစ်ပေါ်သည်။" },
+        { q: "မျဉ်းနှစ်ကြောင်း ထောင့်မတ်ကျဖြတ်လျှင် ထောင့်တစ်ခုသည် မည်မျှရှိသနည်း။", choices: ["90°", "45°", "180°", "60°"], answer: 0, explain: "ထောင့်မတ်ကျ ထောင့်သည် 90° ဖြစ်သည်။" },
+        { q: "90° ထက်ငယ်သော ထောင့်ကို မည်သို့ခေါ်သနည်း။", choices: ["ထောင့်ကျဉ်း (Acute angle)", "ထောင့်ကျယ်", "ထောင့်မတ်", "ထောင့်ဖြောင့်"], answer: 0, explain: "90° ထက်ငယ်သော ထောင့်သည် ထောင့်ကျဉ်း ဖြစ်သည်။" },
+        { q: "90° ထက်ကြီးပြီး 180° ထက်ငယ်သော ထောင့်ကို မည်သို့ခေါ်သနည်း။", choices: ["ထောင့်ကျယ် (Obtuse angle)", "ထောင့်ကျဉ်း", "ထောင့်မတ်", "ထောင့်ပြည့်"], answer: 0, explain: "90° နှင့် 180° ကြားထောင့်သည် ထောင့်ကျယ် ဖြစ်သည်။" },
+        { q: "180° ရှိသော ထောင့်ကို မည်သို့ခေါ်သနည်း။", choices: ["ထောင့်ဖြောင့် (Straight angle)", "ထောင့်မတ်", "ထောင့်ကျဉ်း", "ထောင့်ကျယ်"], answer: 0, explain: "180° သည် ထောင့်ဖြောင့် ဖြစ်သည်။" },
+        { q: "မျဉ်းပြိုင်သင်္ကေတ (Parallel symbol) မှာ မည်သည့်အရာနည်း။", choices: ["||", "⊥", "∠", "△"], answer: 0, explain: "|| သည် မျဉ်းပြိုင်သင်္ကေတ ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "မျဉ်းနှစ်ကြောင်းကို ဖြတ်မျဉ်းဖြတ်ရာ ဝိသမတ်သတ်ထောင့်များ ညီလျှင် မျဉ်းနှစ်ကြောင်းမှာ မည်သို့ရှိသနည်း။", choices: ["ပြိုင်နေကြသည်", "ထောင့်မတ်ကျနေသည်", "မသိနိုင်ပါ", "တစ်မှတ်ဆုံသည်"], answer: 0, explain: "ဝိသမတ်သတ်ထောင့်ညီလျှင် ပြိုင်နေသည်။" },
+        { q: "သက်ဆိုင်ရာထောင့်များ ညီနေလျှင် မျဉ်းနှစ်ကြောင်းမှာ မည်သို့ရှိသနည်း။", choices: ["ပြိုင်နေကြသည်", "မပြိုင်နိုင်ပါ", "ထပ်တူကျသည်", "ကွေးနေသည်"], answer: 0, explain: "သက်ဆိုင်ရာထောင့်ညီလျှင် ပြိုင်နေသည်။" },
+        { q: "မျဉ်းပြိုင်ကြား အတွင်းဘက်တစ်ဖက်တည်းထောင့်တစ်ခု 112° ဖြစ်လျှင် အခြားတစ်ခုမှာ မည်မျှနည်း။", choices: ["68°", "112°", "22°", "90°"], answer: 0, explain: "180° - 112° = 68° ဖြစ်သည်။" },
+        { q: "ဖြတ်မျဉ်းနှစ်ကြောင်းမှ ထိပ်ဆိုင်ထောင့်တစ်ခု 120° ဆိုလျှင် ကပ်လျက်ထောင့်မှာ မည်မျှနည်း။", choices: ["60°", "120°", "30°", "90°"], answer: 0, explain: "180° - 120° = 60° ဖြစ်သည်။" },
+        { q: "ပြင်ပဝိသမတ်သတ်ထောင့်တစ်ခု 75° ဆိုလျှင် အခြားပြင်ပဝိသမတ်သတ်ထောင့်မှာ မည်မျှနည်း။", choices: ["75°", "105°", "15°", "90°"], answer: 0, explain: "ပြင်ပဝိသမတ်သတ်ထောင့်များ ညီမျှ၍ 75° ဖြစ်သည်။" },
+        { q: "မျဉ်းပြိုင်ကြား အတွင်းထောင့်နှစ်ခု ညီမျှလျှင် ထောင့်တစ်ခုစီမှာ မည်မျှနည်း။", choices: ["90°", "45°", "60°", "120°"], answer: 0, explain: "180° ÷ 2 = 90° စီ ဖြစ်သည်။" },
+        { q: "မျဉ်းပြိုင်နှစ်ကြောင်းကို ဖြတ်မျဉ်းထောင့်မတ်ကျဖြတ်လျှင် ထောင့် ၈ ခုစလုံး မည်မျှစီနည်း။", choices: ["90°", "45°", "60°", "180°"], answer: 0, explain: "ထောင့်အားလုံး 90° စီ ဖြစ်သည်။" },
+        { q: "ဖြည့်ဖက်ထောင့် (Supplementary angles) နှစ်ခုပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["180°", "90°", "270°", "360°"], answer: 0, explain: "ဖြည့်ဖက်ထောင့် ပေါင်းလဒ် 180° ဖြစ်သည်။" },
+        { q: "ဖြည့်စွက်ထောင့် (Complementary angles) နှစ်ခုပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["90°", "180°", "270°", "360°"], answer: 0, explain: "ဖြည့်စွက်ထောင့် ပေါင်းလဒ် 90° ဖြစ်သည်။" },
+        { q: "35° ၏ ဖြည့်စွက်ထောင့် (Complement) မှာ မည်မျှနည်း။", choices: ["55°", "145°", "45°", "65°"], answer: 0, explain: "90° - 35° = 55° ဖြစ်သည်။" },
+        { q: "128° ၏ ဖြည့်ဖက်ထောင့် (Supplement) မှာ မည်မျှနည်း။", choices: ["52°", "38°", "62°", "72°"], answer: 0, explain: "180° - 128° = 52° ဖြစ်သည်။" },
+        { q: "မျဉ်းပြိုင်သုံးကြောင်းကို ဖြတ်မျဉ်းနှစ်ခုဖြတ်ရာမှ တစ်ဖက်ဖြတ်ပိုင်းများ ညီလျှင် အခြားဖြတ်ပိုင်းများ မည်သို့ရှိသနည်း။", choices: ["ညီမျှကြသည်", "မညီမျှပါ", "တစ်ဝက်ရှိသည်", "မသိနိုင်ပါ"], answer: 0, explain: "ပြိုင်မျဉ်းများ၏ ဖြတ်ပိုင်းဂုဏ်သတ္တိအရ ညီမျှကြသည်။" },
+        { q: "ထောင့်ကျဉ်းတစ်ခု၏ ဝိသမတ်သတ်ထောင့်မှာ မည်သည့်ထောင့်နည်း။", choices: ["ထောင့်ကျဉ်း", "ထောင့်ကျယ်", "ထောင့်မတ်", "ထောင့်ဖြောင့်"], answer: 0, explain: "ညီမျှ၍ ထောင့်ကျဉ်း ဖြစ်သည်။" },
+        { q: "ထောင့်ကျယ်တစ်ခု၏ ဖြည့်ဖက်ထောင့်မှာ မည်သည့်ထောင့်နည်း။", choices: ["ထောင့်ကျဉ်း", "ထောင့်ကျယ်", "ထောင့်မတ်", "ထောင့်ပြည့်"], answer: 0, explain: "180° မှ နုတ်၍ ထောင့်ကျဉ်း ဖြစ်သည်။" },
+        { q: "သက်ဆိုင်ရာထောင့်တစ်ခု 63° ဖြစ်လျှင် ၎င်းနှင့် ဆက်စပ်သော ကပ်လျက်ထောင့်မှာ မည်မျှနည်း။", choices: ["117°", "63°", "27°", "90°"], answer: 0, explain: "180° - 63° = 117° ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "ဝိသမတ်သတ်ထောင့်နှစ်ခု (3x + 15)° နှင့် (5x - 25)° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["20", "15", "25", "10"], answer: 0, explain: "3x + 15 = 5x - 25 ⇒ 2x = 40 ⇒ x = 20။" },
+        { q: "အထက်ပါ x = 20 ဖြင့် ဝိသမတ်သတ်ထောင့်တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["75°", "65°", "85°", "55°"], answer: 0, explain: "3(20) + 15 = 75° ဖြစ်သည်။" },
+        { q: "တစ်ဖက်တည်းရှိ အတွင်းထောင့်နှစ်ခု (2x + 10)° နှင့် (3x + 20)° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["30", "20", "40", "25"], answer: 0, explain: "5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30။" },
+        { q: "အထက်ပါ x = 30 ဖြင့် အတွင်းထောင့်ကြီးမှာ မည်မျှနည်း။", choices: ["110°", "70°", "120°", "100°"], answer: 0, explain: "3(30) + 20 = 110° ဖြစ်သည်။" },
+        { q: "သက်ဆိုင်ရာထောင့်နှစ်ခု (4y - 12)° နှင့် (2y + 28)° ဖြစ်လျှင် y ကို ရှာပါ။", choices: ["20", "16", "24", "12"], answer: 0, explain: "4y - 12 = 2y + 28 ⇒ 2y = 40 ⇒ y = 20။" },
+        { q: "ထိပ်ဆိုင်ထောင့်နှစ်ခု (6x - 18)° နှင့် (4x + 12)° ဖြစ်လျှင် ထောင့်တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["72°", "60°", "84°", "68°"], answer: 0, explain: "2x = 30 ⇒ x = 15; 4(15) + 12 = 72° ဖြစ်သည်။" },
+        { q: "အတွင်းဘက်တစ်ဖက်တည်းထောင့်နှစ်ခု အချိုး 2 : 3 ဖြစ်လျှင် ထောင့်ကြီးမှာ မည်မျှနည်း။", choices: ["108°", "72°", "90°", "120°"], answer: 0, explain: "5k = 180° ⇒ k = 36°; 3k = 108° ဖြစ်သည်။" },
+        { q: "အတွင်းဘက်တစ်ဖက်တည်းထောင့်နှစ်ခု အချိုး 2 : 3 ဖြစ်လျှင် ထောင့်ငယ်မှာ မည်မျှနည်း။", choices: ["72°", "108°", "60°", "80°"], answer: 0, explain: "2k = 72° ဖြစ်သည်။" },
+        { q: "ဖြည့်ဖက်ထောင့်နှစ်ခု ခြားနားချက် 40° ရှိလျှင် ထောင့်ကြီးမှာ မည်မျှနည်း။", choices: ["110°", "70°", "100°", "80°"], answer: 0, explain: "L + S = 180°, L - S = 40° ⇒ L = 110° ဖြစ်သည်။" },
+        { q: "ဖြည့်စွက်ထောင့်နှစ်ခု ခြားနားချက် 20° ရှိလျှင် ထောင့်ကြီးမှာ မည်မျှနည်း။", choices: ["55°", "35°", "45°", "65°"], answer: 0, explain: "L + S = 90°, L - S = 20° ⇒ L = 55° ဖြစ်သည်။" },
+        { q: "ဝိသမတ်သတ်ထောင့် (2x + 14)° နှင့် (4x - 22)° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["18", "16", "20", "14"], answer: 0, explain: "2x + 14 = 4x - 22 ⇒ 2x = 36 ⇒ x = 18။" },
+        { q: "တစ်ဖက်တည်းရှိ အတွင်းထောင့်များ (x + 25)° နှင့် (2x + 35)° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["40", "35", "45", "30"], answer: 0, explain: "3x + 60 = 180 ⇒ 3x = 120 ⇒ x = 40။" },
+        { q: "သက်ဆိုင်ရာထောင့် (3x + 9)° နှင့် (5x - 15)° ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["12", "10", "14", "15"], answer: 0, explain: "2x = 24 ⇒ x = 12။" },
+        { q: "ထောင့်တစ်ခု၏ ဖြည့်ဖက်ထောင့်သည် ထိုထောင့်၏ ၃ ဆ ဖြစ်လျှင် ထောင့်ငယ်မှာ မည်မျှနည်း။", choices: ["45°", "135°", "30°", "60°"], answer: 0, explain: "a + 3a = 180° ⇒ 4a = 180° ⇒ a = 45° ဖြစ်သည်။" },
+        { q: "ထောင့်တစ်ခု၏ ဖြည့်စွက်ထောင့်သည် ထိုထောင့်၏ ၄ ဆ ဖြစ်လျှင် ထောင့်ငယ်မှာ မည်မျှနည်း။", choices: ["18°", "72°", "20°", "15°"], answer: 0, explain: "a + 4a = 90° ⇒ 5a = 90° ⇒ a = 18° ဖြစ်သည်။" }
+      ]
+    };
+
+    const puzzlesPool = {
+      easy: [
+        { q: "Puzzle E-01: L1 || L2 တွင် ဝိသမတ်သတ်ထောင့် 55° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["55°", "125°", "35°", "90°"], answer: 0, explain: "55° ဖြစ်သည်။" },
+        { q: "Puzzle E-02: ထိပ်ဆိုင်ထောင့် 42° ဆိုလျှင် မျက်နှာချင်းဆိုင်ထောင့် မည်မျှနည်း။", choices: ["42°", "138°", "48°", "90°"], answer: 0, explain: "42° ဖြစ်သည်။" },
+        { q: "Puzzle E-03: ဖြောင့်မျဉ်းပေါ်ရှိ ထောင့် 135° ဆိုလျှင် ကပ်လျက်ထောင့် မည်မျှနည်း။", choices: ["45°", "135°", "55°", "90°"], answer: 0, explain: "180° - 135° = 45° ဖြစ်သည်။" },
+        { q: "Puzzle E-04: L1 || L2 တွင် သက်ဆိုင်ရာထောင့် 77° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["77°", "103°", "13°", "90°"], answer: 0, explain: "77° ဖြစ်သည်။" },
+        { q: "Puzzle E-05: အတွင်းဘက်တစ်ဖက်တည်းထောင့် 60° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["120°", "60°", "30°", "90°"], answer: 0, explain: "180° - 60° = 120° ဖြစ်သည်။" },
+        { q: "Puzzle E-06: မျဉ်းပြိုင် ၂ ကြောင်းကို ဖြတ်မျဉ်း ၁ ကြောင်းဖြတ်လျှင် ထောင့်ဘယ်နှစ်ခုနည်း။", choices: ["၈ ခု", "၄ ခု", "၆ ခု", "၂ ခု"], answer: 0, explain: "၈ ခု ဖြစ်သည်။" },
+        { q: "Puzzle E-07: ထောင့်မတ်ကျ ထောင့်တစ်ခု မည်မျှနည်း။", choices: ["90°", "45°", "180°", "120°"], answer: 0, explain: "90° ဖြစ်သည်။" },
+        { q: "Puzzle E-08: ကပ်လျက်ထောင့်တစ်ခု 90° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["90°", "45°", "180°", "60°"], answer: 0, explain: "90° ဖြစ်သည်။" },
+        { q: "Puzzle E-09: L1 || L2 တွင် ဝိသမတ်သတ်ထောင့် 102° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["102°", "78°", "12°", "90°"], answer: 0, explain: "102° ဖြစ်သည်။" },
+        { q: "Puzzle E-10: ထိပ်ဆိုင်ထောင့်နှစ်ခု ပေါင်းလဒ် 110° ဆိုလျှင် တစ်ခုစီ မည်မျှနည်း။", choices: ["55°", "110°", "70°", "35°"], answer: 0, explain: "55° ဖြစ်သည်။" },
+        { q: "Puzzle E-11: 90° ထက်ငယ်သော ထောင့်အမျိုးအစားမှာ မည်သည့်အရာနည်း။", choices: ["ထောင့်ကျဉ်း", "ထောင့်ကျယ်", "ထောင့်မတ်", "ထောင့်ဖြောင့်"], answer: 0, explain: "ထောင့်ကျဉ်း ဖြစ်သည်။" },
+        { q: "Puzzle E-12: ဖြောင့်မျဉ်းပေါ်ရှိ ထောင့် 150° ဆိုလျှင် ကပ်လျက်ထောင့် မည်မျှနည်း။", choices: ["30°", "150°", "60°", "90°"], answer: 0, explain: "180° - 150° = 30° ဖြစ်သည်။" },
+        { q: "Puzzle E-13: L1 || L2 တွင် သက်ဆိုင်ရာထောင့် 39° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["39°", "141°", "51°", "90°"], answer: 0, explain: "39° ဖြစ်သည်။" },
+        { q: "Puzzle E-14: အတွင်းဘက်တစ်ဖက်တည်းထောင့် 100° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["80°", "100°", "20°", "90°"], answer: 0, explain: "180° - 100° = 80° ဖြစ်သည်။" },
+        { q: "Puzzle E-15: ထိပ်ဆိုင်ထောင့် 88° ဆိုလျှင် မျက်နှာချင်းဆိုင်ထောင့် မည်မျှနည်း။", choices: ["88°", "92°", "2°", "90°"], answer: 0, explain: "88° ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "Puzzle N-01: ဝိသမတ်သတ်ထောင့် 68° ဆိုလျှင် ၎င်း၏ ကပ်လျက်ထောင့် မည်မျှနည်း။", choices: ["112°", "68°", "22°", "90°"], answer: 0, explain: "180° - 68° = 112° ဖြစ်သည်။" },
+        { q: "Puzzle N-02: အတွင်းဘက်တစ်ဖက်တည်းထောင့်တစ်ခု 85° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["95°", "85°", "5°", "105°"], answer: 0, explain: "180° - 85° = 95° ဖြစ်သည်။" },
+        { q: "Puzzle N-03: သက်ဆိုင်ရာထောင့် 124° ဆိုလျှင် ထိပ်ဆိုင်ထောင့် မည်မျှနည်း။", choices: ["124°", "56°", "66°", "90°"], answer: 0, explain: "124° ဖြစ်သည်။" },
+        { q: "Puzzle N-04: ထိပ်ဆိုင်ထောင့်တစ်ခု 47° ဆိုလျှင် ကပ်လျက်ထောင့် မည်မျှနည်း။", choices: ["133°", "47°", "43°", "90°"], answer: 0, explain: "180° - 47° = 133° ဖြစ်သည်။" },
+        { q: "Puzzle N-05: ပြင်ပဝိသမတ်သတ်ထောင့် 119° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["119°", "61°", "29°", "90°"], answer: 0, explain: "119° ဖြစ်သည်။" },
+        { q: "Puzzle N-06: L1 || L2 ကြား အတွင်းထောင့်နှစ်ခု ညီလျှင် ထောင့်တစ်ခုစီ မည်မျှနည်း။", choices: ["90°", "45°", "60°", "120°"], answer: 0, explain: "90° စီ ဖြစ်သည်။" },
+        { q: "Puzzle N-07: ကပ်လျက်ထောင့်ပေါင်း 180° ဖြစ်ပြီး တစ်ခု 96° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["84°", "96°", "74°", "104°"], answer: 0, explain: "180° - 96° = 84° ဖြစ်သည်။" },
+        { q: "Puzzle N-08: 28° ၏ ဖြည့်စွက်ထောင့် (Complement) မည်မျှနည်း။", choices: ["62°", "152°", "72°", "52°"], answer: 0, explain: "90° - 28° = 62° ဖြစ်သည်။" },
+        { q: "Puzzle N-09: 142° ၏ ဖြည့်ဖက်ထောင့် (Supplement) မည်မျှနည်း။", choices: ["38°", "48°", "52°", "128°"], answer: 0, explain: "180° - 142° = 38° ဖြစ်သည်။" },
+        { q: "Puzzle N-10: သက်ဆိုင်ရာထောင့် 51° ဆိုလျှင် ဝိသမတ်သတ်ထောင့် မည်မျှနည်း။", choices: ["51°", "129°", "39°", "90°"], answer: 0, explain: "51° ဖြစ်သည်။" },
+        { q: "Puzzle N-11: အတွင်းဘက်တစ်ဖက်တည်းထောင့် 114° ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["66°", "114°", "24°", "90°"], answer: 0, explain: "180° - 114° = 66° ဖြစ်သည်။" },
+        { q: "Puzzle N-12: ထိပ်ဆိုင်ထောင့်နှစ်ခု ပေါင်းလဒ် 156° ဆိုလျှင် တစ်ခုစီ မည်မျှနည်း။", choices: ["78°", "156°", "24°", "102°"], answer: 0, explain: "156° ÷ 2 = 78° ဖြစ်သည်။" },
+        { q: "Puzzle N-13: မျဉ်းပြိုင်တွင် ထောင့်ကျဉ်းတစ်ခု 37° ဆိုလျှင် သက်ဆိုင်ရာထောင့် မည်မျှနည်း။", choices: ["37°", "143°", "53°", "90°"], answer: 0, explain: "37° ဖြစ်သည်။" },
+        { q: "Puzzle N-14: ဖြောင့်မျဉ်းပေါ်ရှိ ထောင့် 74° ဆိုလျှင် ကပ်လျက်ထောင့် မည်မျှနည်း။", choices: ["106°", "74°", "16°", "90°"], answer: 0, explain: "180° - 74° = 106° ဖြစ်သည်။" },
+        { q: "Puzzle N-15: 64° ၏ ဖြည့်စွက်ထောင့် မည်မျှနည်း။", choices: ["26°", "116°", "36°", "16°"], answer: 0, explain: "90° - 64° = 26° ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "Puzzle H-01: ဝိသမတ်သတ်ထောင့် (2x + 12)° နှင့် (4x - 18)° ဆိုလျှင် x ကို ရှာပါ။", choices: ["15", "12", "18", "10"], answer: 0, explain: "2x + 12 = 4x - 18 ⇒ x = 15။" },
+        { q: "Puzzle H-02: အတွင်းဘက်တစ်ဖက်တည်းထောင့် (x + 30)° နှင့် (2x + 15)° ဆိုလျှင် x ကို ရှာပါ။", choices: ["45", "35", "50", "40"], answer: 0, explain: "3x + 45 = 180 ⇒ x = 45။" },
+        { q: "Puzzle H-03: သက်ဆိုင်ရာထောင့် (5x - 10)° နှင့် (3x + 20)° ဆိုလျှင် x ကို ရှာပါ။", choices: ["15", "10", "20", "12"], answer: 0, explain: "2x = 30 ⇒ x = 15။" },
+        { q: "Puzzle H-04: ထိပ်ဆိုင်ထောင့် (7x - 14)° နှင့် (5x + 10)° ဆိုလျှင် ထောင့်တန်ဖိုး မည်မျှနည်း။", choices: ["70°", "60°", "80°", "50°"], answer: 0, explain: "2x = 24 ⇒ x = 12; 5(12)+10 = 70°။" },
+        { q: "Puzzle H-05: အတွင်းဘက်တစ်ဖက်တည်းထောင့် အချိုး 1 : 4 ဆိုလျှင် ထောင့်ကြီး မည်မျှနည်း။", choices: ["144°", "36°", "120°", "108°"], answer: 0, explain: "5k = 180° ⇒ 4k = 144°။" },
+        { q: "Puzzle H-06: အတွင်းဘက်တစ်ဖက်တည်းထောင့် အချိုး 1 : 4 ဆိုလျှင် ထောင့်ငယ် မည်မျှနည်း။", choices: ["36°", "144°", "45°", "60°"], answer: 0, explain: "k = 36° ဖြစ်သည်။" },
+        { q: "Puzzle H-07: ဖြည့်ဖက်ထောင့်ပေါင်း 180° နှင့် ခြားနားချက် 50° ဆိုလျှင် ထောင့်ကြီး မည်မျှနည်း။", choices: ["115°", "65°", "105°", "75°"], answer: 0, explain: "2L = 230° ⇒ L = 115° ဖြစ်သည်။" },
+        { q: "Puzzle H-08: ထောင့်ကြီး 115° ဖြစ်လျှင် ၎င်း၏ ဖြည့်ဖက်ထောင့် မည်မျှနည်း။", choices: ["65°", "115°", "55°", "75°"], answer: 0, explain: "180° - 115° = 65° ဖြစ်သည်။" },
+        { q: "Puzzle H-09: ဝိသမတ်သတ်ထောင့် 88° ဆိုလျှင် ၎င်း၏ ဖြည့်ဖက်ထောင့် မည်မျှနည်း။", choices: ["92°", "88°", "2°", "180°"], answer: 0, explain: "180° - 88° = 92° ဖြစ်သည်။" },
+        { q: "Puzzle H-10: ထောင့်တစ်ခု 2x° နှင့် ကပ်လျက်ထောင့် 4x° ဆိုလျှင် x ကို ရှာပါ။", choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30 ဖြစ်သည်။" },
+        { q: "Puzzle H-11: (3x + 6)° နှင့် (4x - 14)° ဝိသမတ်သတ်ထောင့်ညီလျှင် x ကို ရှာပါ။", choices: ["20", "15", "25", "10"], answer: 0, explain: "3x + 6 = 4x - 14 ⇒ x = 20။" },
+        { q: "Puzzle H-12: (2x + 20)° နှင့် (2x + 40)° တစ်ဖက်တည်းအတွင်းထောင့်ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["30", "25", "35", "20"], answer: 0, explain: "4x + 60 = 180 ⇒ 4x = 120 ⇒ x = 30။" },
+        { q: "Puzzle H-13: သက်ဆိုင်ရာထောင့် (6x - 8)° နှင့် (4x + 16)° ညီလျှင် x ကို ရှာပါ။", choices: ["12", "10", "14", "16"], answer: 0, explain: "2x = 24 ⇒ x = 12။" },
+        { q: "Puzzle H-14: ထိပ်ဆိုင်ထောင့် (3x + 15)° နှင့် (5x - 5)° ညီလျှင် ထောင့်တန်ဖိုး မည်မျှနည်း။", choices: ["45°", "35°", "55°", "40°"], answer: 0, explain: "2x = 20 ⇒ x = 10; 3(10)+15 = 45°။" },
+        { q: "Puzzle H-15: ဖြည့်စွက်ထောင့်အချိုး 2 : 3 ဖြစ်လျှင် ထောင့်ကြီး မည်မျှနည်း။", choices: ["54°", "36°", "45°", "60°"], answer: 0, explain: "5k = 90° ⇒ k = 18°; 3k = 54°။" }
+      ]
+    };
+
+    const gridEl = document.getElementById("videoGrid4x4");
+    const gridView = document.getElementById("videoGridView");
+    const detailView = document.getElementById("detailView");
+    const backToGridBtn = document.getElementById("backToGridBtn");
+
+    let currentVideo = parallelVideos[0];
+    let currentMode = "questions";
+    let currentLevel = null;
+    let currentTenItems = [];
+    let userSelections = {};
+
+    function createIframeHTML(v) {
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${v.embedId}?rel=0" title="${v.titleEn}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    }
+
+    const activeVideos = parallelVideos.filter((v) => v.embedId && v.embedId.trim() !== "");
+    activeVideos.forEach((video) => {
+      const card = document.createElement("article");
+      card.className = "video-slot-card";
+      card.innerHTML = `
+        <div class="video-card-top"><span class="module-num">VID ${String(video.id).padStart(2, "0")}</span><span class="coord-tag">PARALLEL</span></div>
+        <div class="video-frame-wrapper">${createIframeHTML(video)}</div>
+        <div class="video-card-meta"><h3 class="video-mm-title">${video.titleMm}</h3><p class="video-en-sub">${video.titleEn}</p></div>
+        <button type="button" class="learn-btn"><span>လေ့လာရန် နှိပ်ပါ</span><span class="arrow">→</span></button>
+      `;
+      card.querySelector(".learn-btn").addEventListener("click", () => openDetailView(video));
+      gridEl.appendChild(card);
+    });
+
+    function shuffleQuestionChoices(item) {
+      const pairs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+      }
+      return { q: item.q, choices: pairs.map((p) => p.text), answer: pairs.findIndex((p) => p.isCorrect), explain: item.explain };
+    }
+
+    function pickTenRandom(sourceList) {
+      const copy = [...sourceList];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 10).map(shuffleQuestionChoices);
+    }
+
+    function resetSessionUI() {
+      currentLevel = null; currentTenItems = []; userSelections = {};
+      document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("levelPlaceholderNotice").style.display = "block";
+      document.getElementById("activeSessionBox").style.display = "none";
+      document.getElementById("scoreResultBox").style.display = "none";
+    }
+
+    function setModeUI(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
+    }
+
+    function openDetailView(video, options = {}) {
+      currentVideo = video;
+      document.getElementById("detailSlotBadge").textContent = `VIDEO #${String(video.id).padStart(2, "0")} // PARALLEL LINES`;
+      document.getElementById("detailVideoTitle").textContent = video.titleMm;
+      document.getElementById("detailVideoSub").textContent = video.titleEn;
+      document.getElementById("detailPlayerContainer").innerHTML = createIframeHTML(video);
+      resetSessionUI();
+      if (options.mode) setModeUI(options.mode);
+      gridView.style.display = "none";
+      detailView.style.display = "block";
+      if (options.level && questionsPool[options.level]) {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === options.level));
+        startRandomTenSession(options.level);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backToGridBtn.addEventListener("click", () => {
+      localStorage.removeItem("bog-return-state");
+      document.getElementById("detailPlayerContainer").innerHTML = "";
+      detailView.style.display = "none";
+      gridView.style.display = "block";
+    });
+
+    document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((tab) => {
+      tab.addEventListener("click", () => { setModeUI(tab.dataset.mode); if (currentLevel) startRandomTenSession(currentLevel); });
+    });
+
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startRandomTenSession(btn.dataset.level);
+      });
+    });
+
+    function startRandomTenSession(level) {
+      currentLevel = level;
+      const pool = currentMode === "questions" ? questionsPool[level] : puzzlesPool[level];
+      currentTenItems = pickTenRandom(pool);
+      userSelections = {};
+      document.getElementById("levelPlaceholderNotice").style.display = "none";
+      document.getElementById("activeSessionBox").style.display = "block";
+      document.getElementById("scoreResultBox").style.display = "none";
+      document.getElementById("sessionMetaText").textContent = `MODE // ${currentMode.toUpperCase()} • LEVEL // ${level.toUpperCase()} • 10 RANDOM FROM ${pool.length}`;
+      renderTenItems();
+      updateAnsweredCounter();
+    }
+
+    function renderTenItems() {
+      const qList = document.getElementById("activeQuestionsList");
+      const letters = ["A", "B", "C", "D"];
+      qList.innerHTML = currentTenItems.map((item, idx) => `
+        <div class="question-slot-card">
+          <div class="question-slot-head"><span class="module-num">#${String(idx + 1).padStart(2, "0")} / 10</span><span class="coord-tag">${currentLevel.toUpperCase()}</span></div>
+          <p class="question-text">${item.q}</p>
+          <div class="choice-pills">
+            ${item.choices.map((cText, cIdx) => `
+              <button type="button" class="choice-option-btn ${userSelections[idx] === cIdx ? "selected" : ""}" data-q-index="${idx}" data-c-index="${cIdx}">
+                <strong>${letters[cIdx]}.</strong><span>${cText}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      qList.querySelectorAll(".choice-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          userSelections[Number(btn.dataset.qIndex)] = Number(btn.dataset.cIndex);
+          btn.parentElement.querySelectorAll(".choice-option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    function updateAnsweredCounter() {
+      document.getElementById("answeredCounterText").textContent = `ဖြေဆိုပြီး: ${Object.keys(userSelections).length} / ${currentTenItems.length}`;
+    }
+
+    document.getElementById("reshuffleBtn").addEventListener("click", () => { if (currentLevel) startRandomTenSession(currentLevel); });
+
+    document.getElementById("submitAnswersBtn").addEventListener("click", () => {
+      const total = currentTenItems.length;
+      const done = Object.keys(userSelections).length;
+      if (done < total) {
+        alert(`မေးခွန်း/Puzzle ${total} ပုဒ်လုံးကို အရင်ဖြေဆိုပါ။ (${done}/${total} ဖြေဆိုပြီးပါပြီ)`);
+        return;
+      }
+
+      let score = 0;
+      const wrongItems = [];
+      const letters = ["A", "B", "C", "D"];
+      currentTenItems.forEach((item, idx) => {
+        const chosen = userSelections[idx];
+        if (chosen === item.answer) score += 1;
+        else wrongItems.push({
+          number: idx + 1, question: item.q,
+          userAnswer: `${letters[chosen]}. ${item.choices[chosen]}`,
+          correctAnswer: `${letters[item.answer]}. ${item.choices[item.answer]}`,
+          explain: item.explain
+        });
+      });
+
+      localStorage.setItem("bog-return-state", JSON.stringify({ page: "parallel.html", videoId: currentVideo.id, mode: currentMode, level: currentLevel }));
+      localStorage.setItem("bog-last-review", JSON.stringify({
+        moduleName: "မြင်းပြိုင်များနှင့် ဖြတ်မျဉ်းများ (Parallel & Intersecting Lines)",
+        videoTitle: currentVideo.titleMm,
+        mode: currentMode === "questions" ? "သီအိုရီ မေးခွန်းများ" : "မြင်းပြိုင်/ဖြတ်မျဉ်း Puzzles",
+        level: currentLevel.toUpperCase(),
+        score, total, wrongItems, returnUrl: "parallel.html"
+      }));
+
+      const scoreBox = document.getElementById("scoreResultBox");
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `
+        <span class="coord-tag">RESULT // QUIZ COMPLETED</span>
+        <div class="score-big">${score} / ${total} မှတ်</div>
+        <p class="placeholder-desc">မှန်ကန်သော အဖြေ ${score} ပုဒ် • မှားယွင်းသော အဖြေ ${wrongItems.length} ပုဒ်</p>
+        <div class="score-actions">
+          ${wrongItems.length > 0 ? `<a href="review.html" class="launch-btn"><span>မှားသွားသော အဖြေများ ပြန်ကြည့်ရန် (REVIEW)</span><span class="arrow">→</span></a>` : `<span class="formula-tag">အားလုံး မှန်ကန်ပါသည်!</span>`}
+          <button type="button" class="secondary-action-btn" onclick="startRandomTenSession('${currentLevel}')"><span>↻ အသစ် ၁၀ ပုဒ် ထပ်ဖြေရန်</span></button>
+        </div>
+      `;
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    (function restoreFromReviewIfNeeded() {
+      if (new URLSearchParams(window.location.search).get("fromReview") !== "1") return;
+      const raw = localStorage.getItem("bog-return-state");
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        localStorage.removeItem("bog-return-state");
+        const target = parallelVideos.find((v) => v.id === saved.videoId) || activeVideos[0] || parallelVideos[0];
+        if (target) openDetailView(target, { mode: saved.mode, level: saved.level });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic of Geometry (BOG)</title>
+
+  <!-- Tech & Myanmar Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-topic="main">
+  <!-- Animated Math + Tech Background Layer -->
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Floating Animated Wireframe Shapes -->
+    <svg class="floating-geo geo-triangle" viewBox="0 0 120 120">
+      <polygon points="60,12 108,98 12,98" />
+      <circle cx="60" cy="12" r="3" />
+      <circle cx="108" cy="98" r="3" />
+      <circle cx="12" cy="98" r="3" />
+    </svg>
+
+    <svg class="floating-geo geo-circle" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="44" />
+      <line x1="60" y1="60" x2="104" y2="60" stroke-dasharray="4 4" />
+      <circle cx="60" cy="60" r="3" />
+    </svg>
+
+    <svg class="floating-geo geo-parallel" viewBox="0 0 140 100">
+      <line x1="15" y1="30" x2="125" y2="30" />
+      <line x1="15" y1="70" x2="125" y2="70" />
+      <line x1="35" y1="90" x2="105" y2="10" stroke-dasharray="5 4" />
+    </svg>
+
+    <svg class="floating-geo geo-quad" viewBox="0 0 120 120">
+      <polygon points="30,20 105,30 90,100 15,90" />
+      <line x1="30" y1="20" x2="90" y2="100" stroke-dasharray="3 3" />
+    </svg>
+  </div>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- Top Section: Theme Changer ABOVE Title -->
+    <header class="hero-header">
+      <div class="theme-bar">
+        <span class="coord-tag">SYS // BOG.v1.0</span>
+
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle Dark and Light Theme"
+        >
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span>
+          <span>INTERACTIVE GEOMETRY ENGINE</span>
+        </div>
+
+        <h1 class="main-title" data-text="Basic of Geometry">
+          Basic of Geometry
+        </h1>
+
+        <p class="subtitle">
+          <span class="acronym">[ BOG ]</span> • သင်္ချာနှင့် နည်းပညာပေါင်းစပ်ထားသော ဂျီသြမေတြီ လေ့လာရေးစနစ်
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Menu Navigation Grid -->
+    <section class="menu-section" aria-label="Main Menu">
+      <div class="section-label">
+        <span class="line"></span>
+        <span>MAIN MENU // သင်ခန်းစာများ ရွေးချယ်ပါ</span>
+        <span class="line"></span>
+      </div>
+
+      <nav class="menu-grid">
+        <!-- Button 1: Parallel Lines -> parallel.html -->
+        <a
+          href="parallel.html"
+          class="menu-card card-1"
+          data-module="01"
+          data-mm="မြင်းပြိုင်များ"
+          data-en="PARALLEL LINES"
+          data-file="parallel.html"
+        >
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="module-num">01</span>
+            <div class="icon-box">
+              <svg viewBox="0 0 48 48" class="card-icon">
+                <line x1="6" y1="16" x2="42" y2="16" />
+                <line x1="6" y1="32" x2="42" y2="32" />
+                <line x1="14" y1="42" x2="34" y2="6" class="accent-stroke" />
+                <circle cx="28.5" cy="16" r="2.5" class="node-dot" />
+                <circle cx="19.5" cy="32" r="2.5" class="node-dot" />
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <h2 class="mm-title">မြင်းပြိုင်များ</h2>
+            <p class="en-title">PARALLEL LINES</p>
+          </div>
+          <div class="card-footer">
+            <span>Video • Quiz • XYZ</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- Button 2: Quadrilaterals / Rectangles -> rectangle.html -->
+        <a
+          href="rectangle.html"
+          class="menu-card card-2"
+          data-module="02"
+          data-mm="စတုဂံများ"
+          data-en="QUADRILATERALS / RECTANGLE"
+          data-file="rectangle.html"
+        >
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="module-num">02</span>
+            <div class="icon-box">
+              <svg viewBox="0 0 48 48" class="card-icon">
+                <polygon points="10,12 38,12 38,36 10,36" />
+                <line x1="10" y1="12" x2="38" y2="36" class="accent-stroke" stroke-dasharray="3 3" />
+                <circle cx="10" cy="12" r="2" class="node-dot" />
+                <circle cx="38" cy="12" r="2" class="node-dot" />
+                <circle cx="38" cy="36" r="2" class="node-dot" />
+                <circle cx="10" cy="36" r="2" class="node-dot" />
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <h2 class="mm-title">စတုဂံများ</h2>
+            <p class="en-title">RECTANGLE &amp; QUADRILATERALS</p>
+          </div>
+          <div class="card-footer">
+            <span>Video • Quiz • XYZ</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- Button 3: Triangles -> triangle.html -->
+        <a
+          href="triangle.html"
+          class="menu-card card-3"
+          data-module="03"
+          data-mm="တြိဂံများ"
+          data-en="TRIANGLES"
+          data-file="triangle.html"
+        >
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="module-num">03</span>
+            <div class="icon-box">
+              <svg viewBox="0 0 48 48" class="card-icon">
+                <polygon points="24,8 42,38 6,38" />
+                <path d="M 19,38 A 6,6 0 0 1 23,32" class="accent-stroke" />
+                <circle cx="24" cy="8" r="2.2" class="node-dot" />
+                <circle cx="42" cy="38" r="2.2" class="node-dot" />
+                <circle cx="6" cy="38" r="2.2" class="node-dot" />
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <h2 class="mm-title">တြိဂံများ</h2>
+            <p class="en-title">TRIANGLES</p>
+          </div>
+          <div class="card-footer">
+            <span>Video • Quiz • XYZ</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- Button 4: Circles -> circle.html -->
+        <a
+          href="circle.html"
+          class="menu-card card-4"
+          data-module="04"
+          data-mm="စက်ဝိုင်းများ"
+          data-en="CIRCLES"
+          data-file="circle.html"
+        >
+          <div class="card-glow"></div>
+          <div class="card-top">
+            <span class="module-num">04</span>
+            <div class="icon-box">
+              <svg viewBox="0 0 48 48" class="card-icon">
+                <circle cx="24" cy="24" r="16" />
+                <line x1="24" y1="24" x2="40" y2="24" class="accent-stroke" />
+                <circle cx="24" cy="24" r="2.5" class="node-dot" />
+                <circle cx="40" cy="24" r="2.2" class="node-dot" />
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <h2 class="mm-title">စက်ဝိုင်းများ</h2>
+            <p class="en-title">CIRCLES</p>
+          </div>
+          <div class="card-footer">
+            <span>Video • Quiz • XYZ</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      
+      </nav>
+    </section>
+
+    <footer class="footer">
+      <span>BASIC OF GEOMETRY (BOG)</span>
+      <span>•</span>
+      <span>DEVELOPED BY AKH (30.11.2026)</span>
+    </footer>
+  </main>
+
+  <!-- Module Preview Modal (Only triggers if target .html file does not exist yet) -->
+  <div id="moduleModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <span class="module-num" id="modalBadge">MODULE 05</span>
+        <button id="closeModal" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <h3 class="mm-title" id="modalMmTitle">ဉာဏ်စမ်း ပုစ္ဆာ ဖြေရှင်းချက် ဗီဒီယိုများ</h3>
+      <p class="en-title" id="modalEnTitle">QUIZ &amp; PROBLEM SOLUTION VIDEOS</p>
+      <p class="modal-desc">
+        ဤသင်ခန်းစာအတွက် ဖိုင်အသစ် (<code id="modalFileName">quiz-videos.html</code>) ကို သင့် Project Folder ထဲတွင် ဆက်လက်ဖန်တီးနိုင်ပါသည်။
+      </p>
+      <div class="modal-actions">
+        <button id="modalOkBtn" class="launch-btn" type="button">
+          <span>BACK TO MAIN MENU</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme Switcher & Navigation Script -->
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+
+    const savedTheme = localStorage.getItem("bog-theme") || "dark";
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeLabel.textContent = theme === "dark" ? "DARK MODE" : "LIGHT MODE";
+    }
+
+    const directPages = new Set([
+      "parallel.html",
+      "rectangle.html",
+      "triangle.html",
+      "circle.html"
+    ]);
+
+    const modal = document.getElementById("moduleModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const modalOkBtn = document.getElementById("modalOkBtn");
+
+    document.querySelectorAll(".menu-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+      });
+
+      card.addEventListener("click", async (e) => {
+        const targetFile = card.getAttribute("data-file");
+        e.preventDefault();
+
+        if (directPages.has(targetFile) || window.location.protocol !== "file:") {
+          window.location.href = targetFile;
+          return;
+        }
+
+        try {
+          const response = await fetch(targetFile, { method: "HEAD" });
+          if (response.ok) {
+            window.location.href = targetFile;
+            return;
+          }
+        } catch (err) {
+          // Optional page not created yet
+        }
+
+        document.getElementById("modalBadge").textContent = `MODULE ${card.dataset.module}`;
+        document.getElementById("modalMmTitle").textContent = card.dataset.mm;
+        document.getElementById("modalEnTitle").textContent = card.dataset.en;
+        document.getElementById("modalFileName").textContent = targetFile;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function hideModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    closeModalBtn.addEventListener("click", hideModal);
+    modalOkBtn.addEventListener("click", hideModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) hideModal();
+    });
+  </script>
+</body>
+</html>
