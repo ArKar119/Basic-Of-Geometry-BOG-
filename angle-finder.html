@@ -148,145 +148,208 @@
     };
 
     // --- Distinct SVG Diagram Builders ---
+    // Alternate Interior Angles: top-left interior corner vs bottom-right interior corner
     function svgAltTransversal(given, target) {
-      return `<svg width="340" height="170" viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
-        <line x1="25" y1="45" x2="315" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="25" y1="125" x2="315" y2="125" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="95" y1="15" x2="245" y2="155" stroke="#f59e0b" stroke-width="2.5"/>
-        <text x="165" y="36" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${given}</text>
-        <text x="182" y="116" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${target}</text>
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <line x1="25" y1="45" x2="335" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="25" y1="130" x2="335" y2="130" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="100" y1="15" x2="260" y2="160" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="116" y="64" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${given}</text>
+        <text x="244" y="121" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${target}</text>
       </svg>`;
     }
 
+    // Same-Side Interior Angles: both on the left interior side of the transversal
     function svgSameSideInterior(aTop, aBot) {
-      return `<svg width="340" height="170" viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
-        <line x1="30" y1="45" x2="310" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="30" y1="125" x2="310" y2="125" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="210" y1="15" x2="120" y2="155" stroke="#818cf8" stroke-width="2.5"/>
-        <text x="155" y="64" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${aTop}</text>
-        <text x="115" y="114" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${aBot}</text>
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="45" x2="330" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="30" y1="130" x2="330" y2="130" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="220" y1="15" x2="125" y2="160" stroke="#818cf8" stroke-width="2.5"/>
+        <text x="182" y="64" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${aTop}</text>
+        <text x="130" y="121" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${aBot}</text>
       </svg>`;
     }
 
+    // Intersecting Lines: centered around intersection (160, 85)
     function svgCrossLines(topA, rightA, botA, leftA) {
-      return `<svg width="300" height="165" viewBox="0 0 300 165" xmlns="http://www.w3.org/2000/svg">
-        <line x1="55" y1="25" x2="245" y2="140" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="55" y1="140" x2="245" y2="25" stroke="#f59e0b" stroke-width="2.5"/>
-        <text x="135" y="52" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${topA}</text>
-        <text x="186" y="87" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${rightA}</text>
-        <text x="135" y="124" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${botA}</text>
-        <text x="86" y="87" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${leftA}</text>
-      </svg>`;
-    }
-
-    function svgTwoTransversals(a1, a2) {
-      return `<svg width="350" height="170" viewBox="0 0 350 170" xmlns="http://www.w3.org/2000/svg">
-        <line x1="25" y1="45" x2="325" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="25" y1="125" x2="325" y2="125" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="70" y1="15" x2="145" y2="155" stroke="#f59e0b" stroke-width="2"/>
-        <line x1="270" y1="15" x2="195" y2="155" stroke="#818cf8" stroke-width="2"/>
-        <text x="95" y="36" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a1}</text>
-        <text x="204" y="116" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a2}</text>
-      </svg>`;
-    }
-
-    // Distinct Rectangle Layouts
-    function svgRectCornerSplit(p1, p2) {
       return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
-        <rect x="65" y="26" width="190" height="118" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="65" y1="26" x2="255" y2="144" stroke="#f59e0b" stroke-width="2"/>
-        <text x="74" y="45" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${p1}</text>
-        <text x="108" y="44" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${p2}</text>
+        <line x1="55" y1="25" x2="265" y2="145" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="55" y1="145" x2="265" y2="25" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="160" y="50" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${topA}</text>
+        <text x="206" y="89" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${rightA}</text>
+        <text x="160" y="128" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${botA}</text>
+        <text x="114" y="89" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${leftA}</text>
+      </svg>`;
+    }
+
+    // Two Transversals: interior corners inside the parallel band
+    function svgTwoTransversals(a1, a2) {
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <line x1="25" y1="45" x2="335" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="25" y1="130" x2="335" y2="130" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="75" y1="15" x2="150" y2="160" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="280" y1="15" x2="205" y2="160" stroke="#818cf8" stroke-width="2"/>
+        <text x="80" y="64" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${a1}</text>
+        <text x="236" y="121" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${a2}</text>
+      </svg>`;
+    }
+
+    // Distinct Rectangle Layouts (labels placed on opposite sides of the orange diagonal)
+    function svgRectCornerSplit(p1, p2) {
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="85" y="28" width="190" height="118" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="85" y1="28" x2="275" y2="146" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="92" y="72" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${p1}</text>
+        <text x="134" y="42" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${p2}</text>
       </svg>`;
     }
 
     function svgRectCenterDiagonals(centerA, sideA) {
-      return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
-        <rect x="65" y="26" width="190" height="118" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="65" y1="26" x2="255" y2="144" stroke="#f59e0b" stroke-width="2"/>
-        <line x1="255" y1="26" x2="65" y2="144" stroke="#818cf8" stroke-width="2"/>
-        <text x="145" y="75" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${centerA}</text>
-        <text x="185" y="89" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${sideA}</text>
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="85" y="28" width="190" height="118" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="85" y1="28" x2="275" y2="146" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="275" y1="28" x2="85" y2="146" stroke="#818cf8" stroke-width="2"/>
+        <text x="180" y="52" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${centerA}</text>
+        <text x="235" y="91" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${sideA}</text>
       </svg>`;
     }
 
     function svgRectExtBase(extA, innerA) {
-      return `<svg width="330" height="170" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg">
-        <rect x="60" y="34" width="175" height="106" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="235" y1="140" x2="305" y2="140" stroke="#f59e0b" stroke-width="2.5"/>
-        <text x="204" y="130" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${innerA}</text>
-        <text x="245" y="130" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${extA}</text>
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="34" width="175" height="106" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="245" y1="140" x2="320" y2="140" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="238" y="130" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${innerA}</text>
+        <text x="252" y="130" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${extA}</text>
       </svg>`;
     }
 
     function svgRectOppCornerRay(rayA, remA) {
-      return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
-        <rect x="65" y="28" width="190" height="114" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="65" y1="142" x2="185" y2="28" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
-        <text x="166" y="46" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${rayA}</text>
-        <text x="206" y="46" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${remA}</text>
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="85" y="28" width="190" height="118" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="85" y1="146" x2="275" y2="28" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="226" y="42" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${rayA}</text>
+        <text x="266" y="72" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${remA}</text>
       </svg>`;
     }
 
     // Distinct Triangle Layouts
     function svgTriInterior(topA, leftA, rightA) {
-      return `<svg width="310" height="170" viewBox="0 0 310 170" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="155,22 55,142 255,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <text x="142" y="48" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${topA}</text>
-        <text x="68" y="134" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${leftA}</text>
-        <text x="214" y="134" fill="#f8fafc" font-size="13" font-weight="bold" font-family="JetBrains Mono">${rightA}</text>
+      return `<svg width="330" height="170" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="165,22 65,142 265,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="165" y="48" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${topA}</text>
+        <text x="78" y="134" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${leftA}</text>
+        <text x="252" y="134" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${rightA}</text>
       </svg>`;
     }
 
     function svgTriExterior(in1, in2, extA) {
-      return `<svg width="330" height="170" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="145,24 55,142 225,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="225" y1="142" x2="305" y2="142" stroke="#f59e0b" stroke-width="2.5"/>
-        <text x="133" y="50" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${in1}</text>
-        <text x="68" y="134" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${in2}</text>
-        <text x="236" y="132" fill="#38bdf8" font-size="13" font-weight="bold" font-family="JetBrains Mono">${extA}</text>
+      return `<svg width="350" height="170" viewBox="0 0 350 170" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="150,24 60,142 230,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="230" y1="142" x2="315" y2="142" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="150" y="50" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${in1}</text>
+        <text x="74" y="134" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${in2}</text>
+        <text x="240" y="132" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${extA}</text>
       </svg>`;
     }
 
+    // Right-angled triangle (without extra inner line; right-angle corner at bottom-left)
     function svgTriRightAltitude(a1, a2) {
-      return `<svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="75,26 75,142 255,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="75" y1="26" x2="155" y2="142" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
-        <text x="82" y="48" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a1}</text>
-        <text x="122" y="134" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a2}</text>
+      return `<svg width="330" height="170" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,26 80,142 260,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <polyline points="80,128 94,128 94,142" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="88" y="58" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${a1}</text>
+        <text x="218" y="134" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${a2}</text>
       </svg>`;
     }
 
     // Distinct Circle Layouts
     function svgCircleCentralInscribed(cA, iA) {
-      return `<svg width="300" height="175" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="150" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <circle cx="150" cy="88" r="3" fill="#f59e0b"/>
-        <line x1="150" y1="88" x2="104" y2="134" stroke="#94a3b8" stroke-width="2"/>
-        <line x1="150" y1="88" x2="196" y2="134" stroke="#94a3b8" stroke-width="2"/>
-        <line x1="150" y1="24" x2="104" y2="134" stroke="#38bdf8" stroke-width="1.8"/>
-        <line x1="150" y1="24" x2="196" y2="134" stroke="#38bdf8" stroke-width="1.8"/>
-        <text x="136" y="106" fill="#f59e0b" font-size="12" font-weight="bold" font-family="JetBrains Mono">${cA}</text>
-        <text x="140" y="46" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${iA}</text>
+      return `<svg width="310" height="175" viewBox="0 0 310 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="155" cy="88" r="3" fill="#f59e0b"/>
+        <line x1="155" y1="88" x2="109" y2="134" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="155" y1="88" x2="201" y2="134" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="155" y1="24" x2="109" y2="134" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="155" y1="24" x2="201" y2="134" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="155" y="108" fill="#f59e0b" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${cA}</text>
+        <text x="155" y="46" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${iA}</text>
       </svg>`;
     }
 
-    function svgCircleSemicircle(a1, a2) {
-      return `<svg width="300" height="175" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="150" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <line x1="86" y1="88" x2="214" y2="88" stroke="#f59e0b" stroke-width="2.5"/>
-        <polygon points="86,88 214,88 175,29" fill="none" stroke="#818cf8" stroke-width="2"/>
-        <text x="102" y="81" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a1}</text>
-        <text x="164" y="54" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${a2}</text>
+    // Semicircle diagram (without the 90° hint label)
+    function svgCircleSemicircle(a2) {
+      return `<svg width="310" height="175" viewBox="0 0 310 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="155" cy="88" r="2.8" fill="#f59e0b"/>
+        <line x1="91" y1="88" x2="219" y2="88" stroke="#f59e0b" stroke-width="2.5"/>
+        <polygon points="91,88 219,88 180,29" fill="none" stroke="#818cf8" stroke-width="2"/>
+        <text x="172" y="54" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${a2}</text>
       </svg>`;
     }
 
     function svgCircleCyclic(op1, op2) {
-      return `<svg width="300" height="175" viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="150" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <polygon points="150,24 214,88 150,152 86,88" fill="none" stroke="#f59e0b" stroke-width="2"/>
-        <text x="140" y="44" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono">${op1}</text>
-        <text x="138" y="142" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">${op2}</text>
+      return `<svg width="310" height="175" viewBox="0 0 310 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="88" r="64" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="155,24 219,88 155,152 91,88" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        <text x="155" y="44" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${op1}</text>
+        <text x="155" y="142" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${op2}</text>
+      </svg>`;
+    }
+
+    // Chord (လေးကြိုး) Diagrams
+    function svgCircleChordBisect(half1, half2) {
+      return `<svg width="310" height="175" viewBox="0 0 310 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="85" r="62" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="155" cy="85" r="3" fill="#f59e0b"/>
+        <line x1="103" y1="118" x2="207" y2="118" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="155" y1="85" x2="155" y2="118" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="155,110 163,110 163,118" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="129" y="135" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${half1}</text>
+        <text x="181" y="135" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${half2}</text>
+      </svg>`;
+    }
+
+    function svgCircleEqualChords(d1, d2) {
+      return `<svg width="310" height="175" viewBox="0 0 310 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="88" r="62" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="155" cy="88" r="3" fill="#f59e0b"/>
+        <line x1="115" y1="40" x2="115" y2="136" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="195" y1="40" x2="195" y2="136" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="115" y1="88" x2="195" y2="88" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="135" y="81" fill="#f8fafc" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${d1}</text>
+        <text x="175" y="81" fill="#38bdf8" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${d2}</text>
+      </svg>`;
+    }
+
+    // Tangent (ဝန်းထိမျဉ်း) Diagrams
+    function svgCircleTangentRadius(angLabel) {
+      return `<svg width="310" height="175" viewBox="0 0 310 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="76" r="54" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="155" cy="76" r="3" fill="#f59e0b"/>
+        <line x1="155" y1="76" x2="155" y2="130" stroke="#818cf8" stroke-width="2.2"/>
+        <line x1="65" y1="130" x2="245" y2="130" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="165" y="122" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${angLabel}</text>
+      </svg>`;
+    }
+
+    function svgCircleTwoTangents(tTop, tBot) {
+      return `<svg width="330" height="175" viewBox="0 0 330 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="88" r="52" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="142" y1="41" x2="265" y2="88" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="142" y1="135" x2="265" y2="88" stroke="#f59e0b" stroke-width="2.5"/>
+        <circle cx="265" cy="88" r="3" fill="#f8fafc"/>
+        <text x="205" y="54" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${tTop}</text>
+        <text x="205" y="130" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${tBot}</text>
+      </svg>`;
+    }
+
+    function svgCircleAltSegment(tanA, insA) {
+      return `<svg width="310" height="175" viewBox="0 0 310 175" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="82" r="56" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="155,138 108,52 204,56" fill="none" stroke="#818cf8" stroke-width="2"/>
+        <line x1="65" y1="138" x2="245" y2="138" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="192" y="131" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${tanA}</text>
+        <text x="122" y="72" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${insA}</text>
       </svg>`;
     }
 
@@ -329,7 +392,11 @@
           { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ 2x° နှင့် 4x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("2x°", "4x°"), choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
           { q: "ပုံပါ ဝိသမတ်သတ်ထောင့်များ (3x + 5)° နှင့် (4x - 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgAltTransversal("(3x+5)°", "(4x-15)°"), choices: ["20", "15", "25", "10"], answer: 0, explain: "3x + 5 = 4x - 15 ⇒ x = 20။" },
           { q: "ပုံပါ ထောင့် (2x + 20)° နှင့် ကပ်လျက်ထောင့် 4x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCrossLines("(2x+20)°", "4x°", "", ""), choices: ["26.67° (80/3)", "30", "25", "20"], answer: 0, explain: "6x + 20 = 180 ⇒ 6x = 160 ⇒ x = 80/3 (26.67)။" },
-          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ (x + 40)° နှင့် (x + 60)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("(x+40)°", "(x+60)°"), choices: ["40", "50", "30", "60"], answer: 0, explain: "2x + 100 = 180 ⇒ 2x = 80 ⇒ x = 40။" }
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ (x + 40)° နှင့် (x + 60)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("(x+40)°", "(x+60)°"), choices: ["40", "50", "30", "60"], answer: 0, explain: "2x + 100 = 180 ⇒ 2x = 80 ⇒ x = 40။" },
+          { q: "ပုံပါ ထိပ်ဆိုင်ထောင့်များ (7x - 24)° နှင့် (3x + 16)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCrossLines("(7x-24)°", "", "(3x+16)°", ""), choices: ["10", "8", "12", "6"], answer: 0, explain: "7x - 24 = 3x + 16 ⇒ 4x = 40 ⇒ x = 10။" },
+          { q: "ပုံပါ အတွင်းဘက်တစ်ဖက်တည်းထောင့်များ (4x - 10)° နှင့် (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgSameSideInterior("(4x-10)°", "(2x+10)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "(4x - 10) + (2x + 10) = 180 ⇒ 6x = 180 ⇒ x = 30။" },
+          { q: "ပုံပါ ဝိသမတ်သတ်ထောင့်များ (5x - 18)° နှင့် (2x + 27)° ဖြစ်လျှင် ထောင့်တန်ဖိုးကို ရှာပါ။", svg: svgAltTransversal("(5x-18)°", "(2x+27)°"), choices: ["57°", "47°", "67°", "37°"], answer: 0, explain: "5x - 18 = 2x + 27 ⇒ 3x = 45 ⇒ x = 15; 2(15)+27 = 57°။" },
+          { q: "ပုံပါ ဖြတ်မျဉ်းနှစ်ကြောင်းမှ ဝိသမတ်သတ်ထောင့်များ (3x + 12)° နှင့် (5x - 18)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTwoTransversals("(3x+12)°", "(5x-18)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "3x + 12 = 5x - 18 ⇒ 2x = 30 ⇒ x = 15။" }
         ]
       },
       rectangle: {
@@ -367,7 +434,11 @@
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (x + 50)° နှင့် (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(x+50)°", "(2x+10)°"), choices: ["40", "30", "50", "20"], answer: 0, explain: "3x + 60 = 180 ⇒ 3x = 120 ⇒ x = 40။" },
           { q: "ပုံပါ ထောင့်မှန် 90° ကို (5x - 5)° နှင့် (x + 5)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(5x-5)°", "(x+5)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "6x = 90 ⇒ x = 15။" },
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (3x - 10)° နှင့် (3x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(3x-10)°", "(3x+10)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
-          { q: "ပုံပါ ထောင့်မှန် 90° ကို (2x + 30)° နှင့် x° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(2x+30)°", "x°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" }
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (2x + 30)° နှင့် x° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(2x+30)°", "x°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" },
+          { q: "ပုံပါ စတုဂံပြင်ပထောင့် (5x + 20)° နှင့် အတွင်းထောင့်မှန် 90° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectExtBase("(5x+20)°", "90°"), choices: ["14", "18", "12", "16"], answer: 0, explain: "5x + 20 = 90 ⇒ 5x = 70 ⇒ x = 14။" },
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (3x + 12)° နှင့် (2x + 18)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(3x+12)°", "(2x+18)°"), choices: ["12", "15", "10", "18"], answer: 0, explain: "5x + 30 = 90 ⇒ 5x = 60 ⇒ x = 12။" },
+          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (5x - 15)° နှင့် (3x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(5x-15)°", "(3x+15)°"), choices: ["22.5", "20", "25", "18"], answer: 0, explain: "8x = 180 ⇒ x = 22.5။" },
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (4x - 10)° နှင့် (2x + 10)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(4x-10)°", "(2x+10)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "6x = 90 ⇒ x = 15။" }
         ]
       },
       triangle: {
@@ -405,21 +476,26 @@
           { q: "ပုံပါ ပြင်ပထောင့် (5x - 10)° နှင့် အတွင်းထောင့်များ 40°, 50° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("40°", "50°", "(5x-10)°"), choices: ["20", "18", "22", "15"], answer: 0, explain: "5x - 10 = 90 ⇒ 5x = 100 ⇒ x = 20။" },
           { q: "ပုံပါ ထောင့်မှန်တြိဂံတွင် (x + 15)° နှင့် (2x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriRightAltitude("(x+15)°", "(2x+15)°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" },
           { q: "ပုံပါ တြိဂံထောင့်များ (2x - 10)°, (2x)°, (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriInterior("(2x-10)°", "2x°", "(2x+10)°"), choices: ["30", "20", "40", "25"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
-          { q: "ပုံပါ ပြင်ပထောင့် (4x - 20)° သည် 50° နှင့် 50° ပေါင်းလဒ်ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("50°", "50°", "(4x-20)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "4x - 20 = 100 ⇒ 4x = 120 ⇒ x = 30။" }
+          { q: "ပုံပါ ပြင်ပထောင့် (4x - 20)° သည် 50° နှင့် 50° ပေါင်းလဒ်ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("50°", "50°", "(4x-20)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "4x - 20 = 100 ⇒ 4x = 120 ⇒ x = 30။" },
+          { q: "ပုံပါ ပြင်ပထောင့် (6x - 12)° သည် အတွင်းထောင့် (2x + 8)° နှင့် (2x + 20)° ပေါင်းလဒ်ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriExterior("(2x+8)°", "(2x+20)°", "(6x-12)°"), choices: ["20", "15", "25", "18"], answer: 0, explain: "4x + 28 = 6x - 12 ⇒ 2x = 40 ⇒ x = 20။" },
+          { q: "ပုံပါ ထောင့်မှန်တြိဂံတွင် (4x - 6)° နှင့် (2x + 12)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriRightAltitude("(4x-6)°", "(2x+12)°"), choices: ["14", "12", "16", "10"], answer: 0, explain: "6x + 6 = 90 ⇒ 6x = 84 ⇒ x = 14။" },
+          { q: "ပုံပါ တြိဂံထောင့်များ (3x - 15)°, (2x + 10)°, (x + 25)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTriInterior("(3x-15)°", "(2x+10)°", "(x+25)°"), choices: ["26.67° (80/3)", "25", "30", "20"], answer: 0, explain: "6x + 20 = 180 ⇒ 6x = 160 ⇒ x = 80/3 (26.67)။" },
+          { q: "ပုံပါ ပြင်ပထောင့် (3x + 25)° သည် 55° နှင့် 50° ပေါင်းလဒ်ဖြစ်လျှင် ထောင့်တန်ဖိုးကို ရှာပါ။", svg: svgTriExterior("55°", "50°", "(3x+25)°"), choices: ["105°", "95°", "115°", "85°"], answer: 0, explain: "3x + 25 = 105° ဖြစ်သည်။" }
         ]
       },
       circle: {
         easy: [
           { q: "ပုံပါ စက်ဝိုင်းတွင် ဗဟိုထောင့် 80° ဖြစ်လျှင် စက်ဝိုင်းပေါ်ထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("80°", "x"), choices: ["40°", "80°", "160°", "20°"], answer: 0, explain: "80° ÷ 2 = 40° ဖြစ်သည်။" },
           { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 35° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "35°"), choices: ["70°", "35°", "140°", "55°"], answer: 0, explain: "2 × 35° = 70° ဖြစ်သည်။" },
-          { q: "ပုံပါ စက်ဝိုင်းတစ်ပိုင်းအတွင်း ထောင့် x ကို ရှာပါ။", svg: svgCircleSemicircle("90°", "x"), choices: ["90°", "45°", "60°", "180°"], answer: 0, explain: "အချင်းပေါ်တည်သော ထောင့်သည် 90° ဖြစ်သည်။" },
+          { q: "ပုံပါ စက်ဝိုင်းတစ်ပိုင်းအတွင်း ထောင့် x ကို ရှာပါ။", svg: svgCircleSemicircle("x"), choices: ["90°", "45°", "60°", "180°"], answer: 0, explain: "အချင်းပေါ်တည်သော စက်ဝိုင်းပေါ်ထောင့်သည် 90° ဖြစ်သည်။" },
           { q: "ပုံပါ စက်ဝိုင်းအတွင်းထည့် စတုဂံမှ မျက်နှာချင်းဆိုင်ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("70°", "x"), choices: ["110°", "70°", "20°", "90°"], answer: 0, explain: "180° - 70° = 110° ဖြစ်သည်။" },
           { q: "ပုံပါ ဗဟိုထောင့် 100° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("100°", "x"), choices: ["50°", "100°", "200°", "40°"], answer: 0, explain: "100° ÷ 2 = 50° ဖြစ်သည်။" },
           { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 25° ဖြစ်လျှင် ဗဟိုထောင့် y ကို ရှာပါ။", svg: svgCircleCentralInscribed("y", "25°"), choices: ["50°", "25°", "75°", "100°"], answer: 0, explain: "2 × 25° = 50° ဖြစ်သည်။" },
           { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် y ကို ရှာပါ။", svg: svgCircleCyclic("105°", "y"), choices: ["75°", "105°", "15°", "90°"], answer: 0, explain: "180° - 105° = 75° ဖြစ်သည်။" },
-          { q: "ပုံပါ ဗဟိုထောင့် 60° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("60°", "x"), choices: ["30°", "60°", "120°", "40°"], answer: 0, explain: "60° ÷ 2 = 30° ဖြစ်သည်။" },
-          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 45° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "45°"), choices: ["90°", "45°", "135°", "60°"], answer: 0, explain: "2 × 45° = 90° ဖြစ်သည်။" },
-          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("85°", "x"), choices: ["95°", "85°", "5°", "90°"], answer: 0, explain: "180° - 85° = 95° ဖြစ်သည်။" }
+          { q: "ပုံပါ ဗဟိုမှ လေးကြိုး (chord) ပေါ်သို့ ထောင့်မှန်ကျမျဉ်းဆွဲလျှင် x ကို ရှာပါ။", svg: svgCircleChordBisect("6 cm", "x"), choices: ["6 cm", "12 cm", "3 cm", "9 cm"], answer: 0, explain: "ဗဟိုမှ လေးကြိုးသို့ ထောင့်မှန်ကျမျဉ်းသည် လေးကြိုးကို ထက်ဝက်ပိုင်းသဖြင့် x = 6 cm။" },
+          { q: "ပုံပါ ဝန်းထိမျဉ်း (tangent) နှင့် ထိမှတ်ရှိ အချင်းဝက်ကြား ထောင့် x ကို ရှာပါ။", svg: svgCircleTangentRadius("x"), choices: ["90°", "45°", "60°", "180°"], answer: 0, explain: "ဝန်းထိမျဉ်းသည် ထိမှတ်ရှိ အချင်းဝက်နှင့် ထောင့်မှန် (90°) ကျသည်။" },
+          { q: "ပုံပါ ပြင်ပတစ်မှတ်မှ ဆွဲသော ဝန်းထိမျဉ်း (tangent) နှစ်ကြောင်းတွင် x ကို ရှာပါ။", svg: svgCircleTwoTangents("9 cm", "x"), choices: ["9 cm", "4.5 cm", "18 cm", "6 cm"], answer: 0, explain: "ပြင်ပတစ်မှတ်မှ စက်ဝိုင်းသို့ ဆွဲသော ဝန်းထိမျဉ်းအလျားများ တူညီသဖြင့် x = 9 cm။" },
+          { q: "ပုံပါ ဝန်းထိမျဉ်းနှင့် လေးကြိုးကြားထောင့် 55° ဖြစ်လျှင် မျက်နှာချင်းဆိုင် စက်ဝိုင်းပေါ်ထောင့် x ကို ရှာပါ။", svg: svgCircleAltSegment("55°", "x"), choices: ["55°", "125°", "35°", "110°"], answer: 0, explain: "ဝန်းထိမျဉ်းနှင့် လေးကြိုးကြားထောင့်သည် တစ်ဖက်ခုံးအတွင်းရှိ စက်ဝိုင်းပေါ်ထောင့်နှင့် ညီမျှ၍ x = 55°။" }
         ],
         normal: [
           { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 48° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "48°"), choices: ["96°", "48°", "24°", "132°"], answer: 0, explain: "2 × 48° = 96° ဖြစ်သည်။" },
@@ -427,23 +503,26 @@
           { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("118°", "x"), choices: ["62°", "118°", "28°", "90°"], answer: 0, explain: "180° - 118° = 62° ဖြစ်သည်။" },
           { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 53° ဖြစ်လျှင် ဗဟိုထောင့် y ကို ရှာပါ။", svg: svgCircleCentralInscribed("y", "53°"), choices: ["106°", "53°", "127°", "90°"], answer: 0, explain: "2 × 53° = 106° ဖြစ်သည်။" },
           { q: "ပုံပါ ဗဟိုထောင့် 94° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("94°", "x"), choices: ["47°", "94°", "188°", "43°"], answer: 0, explain: "94° ÷ 2 = 47° ဖြစ်သည်။" },
-          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် y ကို ရှာပါ။", svg: svgCircleCyclic("64°", "y"), choices: ["116°", "64°", "26°", "90°"], answer: 0, explain: "180° - 64° = 116° ဖြစ်သည်။" },
-          { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 61° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "61°"), choices: ["122°", "61°", "119°", "90°"], answer: 0, explain: "2 × 61° = 122° ဖြစ်သည်။" },
-          { q: "ပုံပါ ဗဟိုထောင့် 142° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("142°", "x"), choices: ["71°", "142°", "38°", "90°"], answer: 0, explain: "142° ÷ 2 = 71° ဖြစ်သည်။" },
-          { q: "ပုံပါ Cyclic စတုဂံမှ ထောင့် x ကို ရှာပါ။", svg: svgCircleCyclic("97°", "x"), choices: ["83°", "97°", "7°", "90°"], answer: 0, explain: "180° - 97° = 83° ဖြစ်သည်။" },
+          { q: "ပုံပါ တူညီသော လေးကြိုး (equal chords) နှစ်ကြောင်းသည် ဗဟိုမှ အကွာအဝေး တူညီလျှင် x ကို ရှာပါ။", svg: svgCircleEqualChords("5 cm", "x"), choices: ["5 cm", "10 cm", "2.5 cm", "7.5 cm"], answer: 0, explain: "တူညီသော လေးကြိုးများသည် ဗဟိုမှ အကွာအဝေး တူညီသဖြင့် x = 5 cm။" },
+          { q: "ပုံပါ လေးကြိုးတစ်ခုလုံး 16 cm ဖြစ်ပြီး ဗဟိုမှ ထောင့်မှန်ကျမျဉ်းဖြင့် ပိုင်းလျှင် x ကို ရှာပါ။", svg: svgCircleChordBisect("8 cm", "x"), choices: ["8 cm", "16 cm", "4 cm", "12 cm"], answer: 0, explain: "လေးကြိုးကို ထက်ဝက်ပိုင်းသဖြင့် x = 8 cm။" },
+          { q: "ပုံပါ ပြင်ပတစ်မှတ်မှ ဆွဲသော ဝန်းထိမျဉ်းနှစ်ကြောင်းတွင် x ကို ရှာပါ။", svg: svgCircleTwoTangents("13.5 cm", "x"), choices: ["13.5 cm", "27 cm", "6.75 cm", "10 cm"], answer: 0, explain: "ဝန်းထိမျဉ်းနှစ်ကြောင်း အလျားတူညီ၍ x = 13.5 cm။" },
+          { q: "ပုံပါ ဝန်းထိမျဉ်းနှင့် လေးကြိုးကြားထောင့် 68° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleAltSegment("68°", "x"), choices: ["68°", "112°", "22°", "136°"], answer: 0, explain: "Alternate Segment Theorem အရ x = 68°။" },
           { q: "ပုံပါ စက်ဝိုင်းပေါ်ထောင့် 29° ဖြစ်လျှင် ဗဟိုထောင့် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("x", "29°"), choices: ["58°", "29°", "151°", "61°"], answer: 0, explain: "2 × 29° = 58° ဖြစ်သည်။" }
         ],
         hard: [
           { q: "ပုံပါ ဗဟိုထောင့် 4x° နှင့် စက်ဝိုင်းပေါ်ထောင့် (x + 30)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("4x°", "(x+30)°"), choices: ["30", "20", "15", "40"], answer: 0, explain: "4x = 2(x + 30) ⇒ 2x = 60 ⇒ x = 30။" },
           { q: "ပုံပါ Cyclic စတုဂံထောင့်များ (2x + 10)° နှင့် (3x + 20)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("(2x+10)°", "(3x+20)°"), choices: ["30", "20", "40", "25"], answer: 0, explain: "5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30။" },
           { q: "ပုံပါ ဗဟိုထောင့် (3x + 10)° နှင့် စက်ဝိုင်းပေါ်ထောင့် (2x - 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("(3x+10)°", "(2x-10)°"), choices: ["30", "20", "25", "15"], answer: 0, explain: "3x + 10 = 4x - 20 ⇒ x = 30။" },
-          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ 2x° နှင့် 4x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("2x°", "4x°"), choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
-          { q: "ပုံပါ ဗဟိုထောင့် 6x° နှင့် စက်ဝိုင်းပေါ်ထောင့် (2x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("6x°", "(2x+15)°"), choices: ["15", "20", "10", "25"], answer: 0, explain: "6x = 4x + 30 ⇒ 2x = 30 ⇒ x = 15။" },
-          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ (x + 25)° နှင့် (2x + 5)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("(x+25)°", "(2x+5)°"), choices: ["50", "40", "60", "45"], answer: 0, explain: "3x + 30 = 180 ⇒ 3x = 150 ⇒ x = 50။" },
-          { q: "ပုံပါ ဗဟိုထောင့် 5x° နှင့် စက်ဝိုင်းပေါ်ထောင့် (x + 30)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("5x°", "(x+30)°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "5x = 2x + 60 ⇒ 3x = 60 ⇒ x = 20။" },
+          { q: "ပုံပါ စက်ဝိုင်းတစ်ပိုင်းအတွင်း ထောင့် (3x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleSemicircle("(3x+15)°"), choices: ["25", "20", "30", "15"], answer: 0, explain: "အချင်းပေါ်တည်သော ထောင့်သည် 90° ဖြစ်၍ 3x + 15 = 90 ⇒ x = 25။" },
+          { q: "ပုံပါ ဗဟိုမှ လေးကြိုးသို့ ထောင့်မှန်ကျမျဉ်းဖြင့် ပိုင်းထားသော အပိုင်းများ (2x + 3) နှင့် (4x - 5) ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleChordBisect("2x+3", "4x-5"), choices: ["4", "3", "5", "6"], answer: 0, explain: "2x + 3 = 4x - 5 ⇒ 2x = 8 ⇒ x = 4။" },
+          { q: "ပုံပါ ဝန်းထိမျဉ်းနှင့် အချင်းဝက်ကြားထောင့် (4x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleTangentRadius("(4x+10)°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "ဝန်းထိမျဉ်းနှင့် အချင်းဝက်ကြားထောင့်သည် 90° ဖြစ်၍ 4x + 10 = 90 ⇒ x = 20။" },
+          { q: "ပုံပါ ပြင်ပတစ်မှတ်မှ ဆွဲသော ဝန်းထိမျဉ်းနှစ်ကြောင်း (3x + 4) နှင့် (5x - 6) ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleTwoTangents("3x+4", "5x-6"), choices: ["5", "4", "6", "3"], answer: 0, explain: "3x + 4 = 5x - 6 ⇒ 2x = 10 ⇒ x = 5။" },
+          { q: "ပုံပါ ဝန်းထိမျဉ်းနှင့် လေးကြိုးကြားထောင့် (3x + 8)° နှင့် စက်ဝိုင်းပေါ်ထောင့် (2x + 23)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleAltSegment("(3x+8)°", "(2x+23)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "3x + 8 = 2x + 23 ⇒ x = 15။" },
+          { q: "ပုံပါ တူညီသော လေးကြိုးနှစ်ကြောင်း၏ ဗဟိုမှ အကွာအဝေးများ (2x + 1) နှင့် (3x - 4) ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleEqualChords("2x+1", "3x-4"), choices: ["5", "4", "6", "3"], answer: 0, explain: "2x + 1 = 3x - 4 ⇒ x = 5။" },
           { q: "ပုံပါ Cyclic စတုဂံထောင့်များ 3x° နှင့် 6x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("3x°", "6x°"), choices: ["20", "30", "15", "25"], answer: 0, explain: "9x = 180 ⇒ x = 20။" },
-          { q: "ပုံပါ ဗဟိုထောင့် (4x + 20)° နှင့် စက်ဝိုင်းပေါ်ထောင့် (x + 25)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("(4x+20)°", "(x+25)°"), choices: ["15", "20", "10", "25"], answer: 0, explain: "4x + 20 = 2x + 50 ⇒ 2x = 30 ⇒ x = 15။" },
-          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ (4x - 10)° နှင့် (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("(4x-10)°", "(2x+10)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "6x = 180 ⇒ x = 30။" }
+          { q: "ပုံပါ ဗဟိုထောင့် (8x - 10)° နှင့် စက်ဝိုင်းပေါ်ထောင့် (3x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCentralInscribed("(8x-10)°", "(3x+10)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "8x - 10 = 2(3x + 10) ⇒ 2x = 30 ⇒ x = 15။" },
+          { q: "ပုံပါ Cyclic စတုဂံထောင့်များ (5x - 15)° နှင့် (2x + 20)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgCircleCyclic("(5x-15)°", "(2x+20)°"), choices: ["25", "20", "30", "15"], answer: 0, explain: "7x + 5 = 180 ⇒ 7x = 175 ⇒ x = 25။" },
+          { q: "ပုံပါ ဝန်းထိမျဉ်းနှင့် လေးကြိုးကြားထောင့် (4x - 12)° နှင့် စက်ဝိုင်းပေါ်ထောင့် (2x + 18)° ဖြစ်လျှင် ထောင့်တန်ဖိုးကို ရှာပါ။", svg: svgCircleAltSegment("(4x-12)°", "(2x+18)°"), choices: ["48°", "38°", "58°", "15°"], answer: 0, explain: "4x - 12 = 2x + 18 ⇒ x = 15; ထောင့်တန်ဖိုး = 2(15) + 18 = 48°။" }
         ]
       }
     };
