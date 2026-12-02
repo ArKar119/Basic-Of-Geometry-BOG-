@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ဉာဏ်စမ်းပုစ္ဆာ video များ — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .puzzle-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .geo-puzzle-1 {
+      width: 165px;
+      top: 15%;
+      left: 6%;
+      stroke: var(--accent-secondary);
+      opacity: 0.26;
+      animation: floatSpin 26s linear infinite;
+    }
+
+    .geo-puzzle-2 {
+      width: 175px;
+      top: 22%;
+      right: 6%;
+      stroke: var(--accent-tertiary);
+      opacity: 0.25;
+      animation: floatBob 9.5s ease-in-out infinite alternate;
+    }
+
+    .geo-puzzle-3 {
+      width: 160px;
+      bottom: 14%;
+      left: 8%;
+      stroke: var(--accent-primary);
+      opacity: 0.25;
+      animation: pulseShape 7s ease-in-out infinite alternate;
+    }
+
+    .geo-puzzle-4 {
+      width: 155px;
+      bottom: 13%;
+      right: 8%;
+      stroke: var(--accent-secondary);
+      opacity: 0.24;
+      animation: floatSpin 32s linear infinite reverse;
+    }
+
+    .puzzle-mark {
+      font-family: "Orbitron", "Noto Sans Myanmar", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      fill: var(--accent-primary);
+      stroke: none;
+    }
+
+    .empty-video-slot {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--text-secondary);
+      font-family: "JetBrains Mono", "Noto Sans Myanmar", monospace;
+      font-size: 0.78rem;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08)),
+        var(--bg-secondary);
+    }
+  </style>
+</head>
+<body data-topic="puzzles">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <!-- ဉာဏ်စမ်းပုစ္ဆာ Theme Animations Behind Video Boxes -->
+  <div class="puzzle-bg-layer" aria-hidden="true">
+    <svg class="floating-geo geo-puzzle-1" viewBox="0 0 120 120">
+      <path d="M24 24 H50 A8 8 0 0 1 66 24 H96 V50 A8 8 0 0 0 96 66 V96 H66 A8 8 0 0 1 50 96 H24 V66 A8 8 0 0 0 24 50 Z" />
+      <circle cx="60" cy="60" r="3" />
+    </svg>
+
+    <svg class="floating-geo geo-puzzle-2" viewBox="0 0 120 120">
+      <polygon points="60,12 104,36 104,84 60,108 16,84 16,36" />
+      <text x="51" y="70" class="puzzle-mark">?</text>
+    </svg>
+
+    <svg class="floating-geo geo-puzzle-3" viewBox="0 0 120 120">
+      <rect x="20" y="20" width="80" height="80" rx="14" stroke-dasharray="6 4" />
+      <line x1="20" y1="60" x2="100" y2="60" stroke-dasharray="4 4" />
+      <line x1="60" y1="20" x2="60" y2="100" stroke-dasharray="4 4" />
+      <circle cx="60" cy="60" r="3.5" />
+    </svg>
+
+    <svg class="floating-geo geo-puzzle-4" viewBox="0 0 120 120">
+      <path d="M30 88 L60 22 L90 88 Z" />
+      <circle cx="60" cy="66" r="14" stroke-dasharray="3 3" />
+      <circle cx="60" cy="22" r="3" />
+    </svg>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a href="index.html" class="back-link"><span>←</span><span>MAIN MENU</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span>MODULE 05 // PUZZLE &amp; SOLUTION VIDEOS</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 class="subpage-mm-heading">ဉာဏ်စမ်းပုစ္ဆာ video များ — ဗီဒီယိုသင်ခန်းစာများ</h2>
+        <p class="subtitle"><span class="acronym">[ 4×4 VIDEO MATRIX ]</span> • ဗီဒီယိုအောက်ရှိ <strong>“လေ့လာရန် နှိပ်ပါ”</strong> ကို နှိပ်၍ ကြည့်ရှုပါ</p>
+      </div>
+    </header>
+
+    <section id="videoGridView" class="menu-section">
+      <div class="section-label"><span class="line"></span><span>4×4 VIDEO GRID // ဉာဏ်စမ်းပုစ္ဆာ ဗီဒီယိုများ</span><span class="line"></span></div>
+      <div id="videoGrid4x4" class="video-grid-4x4"></div>
+    </section>
+
+    <section id="detailView" class="detail-view" style="display: none;">
+      <div class="detail-toolbar">
+        <button id="backToGridBtn" class="back-btn" type="button"><span>←</span><span>ဗီဒီယိုစာရင်းသို့ ပြန်သွားရန်</span></button>
+        <span class="coord-tag" id="detailSlotBadge">VIDEO #01</span>
+      </div>
+
+      <div class="detail-video-box">
+        <div class="detail-video-header">
+          <h2 id="detailVideoTitle" class="mm-title">ဉာဏ်စမ်းပုစ္ဆာ ဗီဒီယို #01</h2>
+          <p id="detailVideoSub" class="en-title">PUZZLE VIDEO 01</p>
+        </div>
+        <div id="detailPlayerContainer" class="video-frame-wrapper detail-frame"></div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>MODULE 05: PUZZLE VIDEOS</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) {
+      root.setAttribute("data-theme", t);
+      themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE";
+    }
+
+    // Put your new YouTube video IDs inside embedId for each slot (5 slots provided)
+    const puzzleVideos = [
+      { id: 1, titleMm: "ဉာဏ်စမ်းပုစ္ဆာ ဗီဒီယို #01", titleEn: "PUZZLE VIDEO 01", embedId: "iKF6aRDuQnA" },
+      { id: 2, titleMm: "ဉာဏ်စမ်းပုစ္ဆာ ဗီဒီယို #02", titleEn: "PUZZLE VIDEO 02", embedId: "q4GS2neKPUo" },
+      { id: 3, titleMm: "ဉာဏ်စမ်းပုစ္ဆာ ဗီဒီယို #03", titleEn: "PUZZLE VIDEO 03", embedId: "fFXVmRzV64Y" },
+      { id: 4, titleMm: "ဉာဏ်စမ်းပုစ္ဆာ ဗီဒီယို #04", titleEn: "PUZZLE VIDEO 04", embedId: "Hu_2oVhLDwM" },
+      { id: 5, titleMm: "ဉာဏ်စမ်းပုစ္ဆာ ဗီဒီယို #05", titleEn: "PUZZLE VIDEO 05", embedId: "PcS4bU9IfDE" }
+    ];
+
+    const gridEl = document.getElementById("videoGrid4x4");
+    const gridView = document.getElementById("videoGridView");
+    const detailView = document.getElementById("detailView");
+    const backToGridBtn = document.getElementById("backToGridBtn");
+
+    function createIframeHTML(v) {
+      if (!v.embedId || v.embedId.trim() === "") {
+        return `<div class="empty-video-slot"><span>NO YOUTUBE ID YET // ${v.titleEn}</span></div>`;
+      }
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${v.embedId.trim()}?rel=0" title="${v.titleEn}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    }
+
+    puzzleVideos.forEach((video) => {
+      const card = document.createElement("article");
+      card.className = "video-slot-card";
+      card.innerHTML = `
+        <div class="video-card-top"><span class="module-num">VID ${String(video.id).padStart(2, "0")}</span><span class="coord-tag">PUZZLES</span></div>
+        <div class="video-frame-wrapper">${createIframeHTML(video)}</div>
+        <div class="video-card-meta"><h3 class="video-mm-title">${video.titleMm}</h3><p class="video-en-sub">${video.titleEn}</p></div>
+        <button type="button" class="learn-btn"><span>လေ့လာရန် နှိပ်ပါ</span><span class="arrow">→</span></button>
+      `;
+      card.querySelector(".learn-btn").addEventListener("click", () => openDetailView(video));
+      gridEl.appendChild(card);
+    });
+
+    function openDetailView(video) {
+      document.getElementById("detailSlotBadge").textContent = `VIDEO #${String(video.id).padStart(2, "0")} // PUZZLE VIDEOS`;
+      document.getElementById("detailVideoTitle").textContent = video.titleMm;
+      document.getElementById("detailVideoSub").textContent = video.titleEn;
+      document.getElementById("detailPlayerContainer").innerHTML = createIframeHTML(video);
+      gridView.style.display = "none";
+      detailView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backToGridBtn.addEventListener("click", () => {
+      document.getElementById("detailPlayerContainer").innerHTML = "";
+      detailView.style.display = "none";
+      gridView.style.display = "block";
+    });
+  </script>
+</body>
+</html>
