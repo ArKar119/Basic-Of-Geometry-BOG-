@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>သင်္ချာဆိုင်ရာ video များ (Math Videos) — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Math Animated Background Icons */
+    .math-icons-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .math-icon-svg {
+      position: absolute;
+      fill: none;
+      stroke: var(--accent-primary);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.3;
+    }
+
+    .math-icon-svg .math-accent {
+      stroke: var(--accent-tertiary);
+    }
+
+    .math-icon-svg .math-dot {
+      fill: var(--accent-secondary);
+      stroke: none;
+    }
+
+    .math-sym-1 {
+      width: 155px;
+      top: 13%;
+      left: 6%;
+      animation: mathSpinDrift 18s linear infinite;
+    }
+
+    .math-sym-2 {
+      width: 165px;
+      top: 17%;
+      right: 7%;
+      animation: mathBobPulse 9.5s ease-in-out infinite alternate;
+    }
+
+    .math-sym-3 {
+      width: 170px;
+      bottom: 13%;
+      left: 8%;
+      animation: mathBobPulse 11s ease-in-out infinite alternate-reverse;
+    }
+
+    .math-sym-4 {
+      width: 160px;
+      bottom: 12%;
+      right: 8%;
+      animation: mathWaveFloat 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes mathSpinDrift {
+      0% {
+        transform: rotate(0deg) translateY(0);
+      }
+      50% {
+        transform: rotate(180deg) translateY(-14px);
+      }
+      100% {
+        transform: rotate(360deg) translateY(0);
+      }
+    }
+
+    @keyframes mathBobPulse {
+      0% {
+        transform: translateY(0) scale(0.96) rotate(-3deg);
+      }
+      100% {
+        transform: translateY(-20px) scale(1.06) rotate(4deg);
+      }
+    }
+
+    @keyframes mathWaveFloat {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(-16px, -16px) scale(1.05);
+      }
+    }
+
+    .mode-switch-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .mode-tab-btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--bg-secondary); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .mode-tab-btn.active {
+      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      box-shadow: var(--glow-shadow);
+    }
+    .angle-finder-btn {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.16));
+    }
+    .quiz-progress-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px; padding: 12px 16px; border-radius: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--card-border);
+      font-family: "JetBrains Mono", "Noto Sans Myanmar", sans-serif; font-size: 0.85rem;
+    }
+    .choice-option-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", sans-serif; font-size: 0.92rem; text-align: left; cursor: pointer;
+    }
+    .choice-option-btn.selected {
+      border-color: var(--accent-primary); background: rgba(56, 189, 248, 0.22); font-weight: 700;
+    }
+    .submit-quiz-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+    .score-result-box {
+      margin-top: 22px; padding: 22px; border-radius: 16px;
+      border: 1.5px solid var(--accent-primary); background: var(--bg-secondary); text-align: center;
+    }
+    .score-big { font-family: "Orbitron", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-primary); margin: 8px 0; }
+    .score-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+    .secondary-action-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary);
+      font-family: "Noto Sans Myanmar", "JetBrains Mono", sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body data-topic="math">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Animated Math Icons -->
+    <div class="math-icons-layer">
+      <!-- Plus / Multiply / Division / Equals Operators -->
+      <svg class="math-icon-svg math-sym-1" viewBox="0 0 120 120">
+        <line x1="24" y1="36" x2="52" y2="36" />
+        <line x1="38" y1="22" x2="38" y2="50" />
+        <line x1="72" y1="24" x2="96" y2="48" class="math-accent" />
+        <line x1="96" y1="24" x2="72" y2="48" class="math-accent" />
+        <line x1="24" y1="84" x2="52" y2="84" />
+        <circle cx="38" cy="72" r="2.8" class="math-dot" />
+        <circle cx="38" cy="96" r="2.8" class="math-dot" />
+        <line x1="70" y1="78" x2="98" y2="78" class="math-accent" />
+        <line x1="70" y1="90" x2="98" y2="90" class="math-accent" />
+      </svg>
+
+      <!-- Square Root / Radical & Pi Symbol -->
+      <svg class="math-icon-svg math-sym-2" viewBox="0 0 130 120">
+        <polyline points="16,66 28,66 40,94 58,24 108,24" class="math-accent" />
+        <line x1="72" y1="46" x2="72" y2="94" />
+        <line x1="92" y1="46" x2="92" y2="94" />
+        <line x1="62" y1="46" x2="102" y2="46" />
+        <circle cx="108" cy="24" r="3" class="math-dot" />
+      </svg>
+
+      <!-- Infinity Loop -->
+      <svg class="math-icon-svg math-sym-3" viewBox="0 0 140 100">
+        <path
+          d="M 42,50 C 42,30 16,30 16,50 C 16,70 42,70 42,50 C 42,30 68,30 68,50 C 68,70 98,70 124,50"
+          class="math-accent"
+        />
+        <path
+          d="M 42,50 C 42,30 68,30 96,30 C 114,30 124,38 124,50 C 124,62 114,70 96,70 C 68,70 42,70 42,50 Z"
+        />
+        <circle cx="70" cy="50" r="3" class="math-dot" />
+      </svg>
+
+      <!-- Sine / Function Wave & Coordinate Axes -->
+      <svg class="math-icon-svg math-sym-4" viewBox="0 0 130 110">
+        <line x1="14" y1="55" x2="116" y2="55" />
+        <line x1="65" y1="14" x2="65" y2="96" />
+        <path
+          d="M 18,55 Q 32,20 46,55 T 74,55 T 102,55"
+          class="math-accent"
+        />
+        <circle cx="65" cy="55" r="3" class="math-dot" />
+      </svg>
+    </div>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a href="index.html" class="back-link"><span>←</span><span>MAIN MENU</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span>MODULE 07 // MATHEMATICS VIDEO LECTURES</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 class="subpage-mm-heading">သင်္ချာဆိုင်ရာ video များ — ဗီဒီယိုသင်ခန်းစာများ</h2>
+        <p class="subtitle"><span class="acronym">[ 4×4 VIDEO MATRIX ]</span> • ဗီဒီယိုအောက်ရှိ <strong>“လေ့လာရန် နှိပ်ပါ”</strong> ကို နှိပ်၍ ဖြေဆိုပါ</p>
+      </div>
+    </header>
+
+    <section id="videoGridView" class="menu-section">
+      <div class="section-label"><span class="line"></span><span>4×4 VIDEO GRID // သင်္ချာဆိုင်ရာ ဗီဒီယိုများ</span><span class="line"></span></div>
+      <div id="videoGrid4x4" class="video-grid-4x4"></div>
+    </section>
+
+    <section id="detailView" class="detail-view" style="display: none;">
+      <div class="detail-toolbar">
+        <button id="backToGridBtn" class="back-btn" type="button"><span>←</span><span>ဗီဒီယိုစာရင်းသို့ ပြန်သွားရန်</span></button>
+        <span class="coord-tag" id="detailSlotBadge">VIDEO #01</span>
+      </div>
+
+      <div class="detail-video-box">
+        <div class="detail-video-header">
+          <h2 id="detailVideoTitle" class="mm-title">သင်္ချာသင်ခန်းစာ ဗီဒီယို #01</h2>
+          <p id="detailVideoSub" class="en-title">MATH VIDEO LESSON 01</p>
+        </div>
+        <div id="detailPlayerContainer" class="video-frame-wrapper detail-frame"></div>
+      </div>
+
+      <div class="exercises-panel">
+        <div class="section-label compact-label"><span class="line"></span><span>QUESTIONS, PUZZLES &amp; ANGLE FINDER</span><span class="line"></span></div>
+
+        <div class="mode-switch-row" role="group" aria-label="Activity Type">
+          <button type="button" class="mode-tab-btn active" data-mode="questions">သင်္ချာ မေးခွန်းများ (Questions)</button>
+          <button type="button" class="mode-tab-btn" data-mode="puzzles">သင်္ချာ Puzzles</button>
+          <a href="angle-finder.html?topic=math" class="mode-tab-btn angle-finder-btn">ထောင့်ရှာပုစ္ဆာ ↗</a>
+        </div>
+
+        <p class="level-prompt">Level တစ်ခုကို ရွေးချယ်လိုက်လျှင် ၁၅ ပုဒ်အထက်မှ <strong>ကျပန်း ၁၀ ပုဒ်</strong> ရွေးထုတ်ပေးပါမည်-</p>
+
+        <div class="level-selector" role="group" aria-label="Difficulty Level">
+          <button type="button" class="level-btn" data-level="easy"><span class="level-dot easy-dot"></span><span>EASY (အလွယ်)</span></button>
+          <button type="button" class="level-btn" data-level="normal"><span class="level-dot normal-dot"></span><span>NORMAL (အသင့်အတင့်)</span></button>
+          <button type="button" class="level-btn" data-level="hard"><span class="level-dot hard-dot"></span><span>HARD (အခက်အခဲ)</span></button>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <div id="levelPlaceholderNotice" class="placeholder-card">
+            <span class="coord-tag">STATUS // SELECT LEVEL</span>
+            <p class="placeholder-mm">Easy / Normal / Hard ခလုတ်တစ်ခုခုကို နှိပ်ပါ</p>
+          </div>
+
+          <div id="activeSessionBox" style="display: none;">
+            <div class="quiz-progress-bar">
+              <span id="sessionMetaText"></span>
+              <span id="answeredCounterText">ဖြေဆိုပြီး: 0 / 10</span>
+            </div>
+            <div id="activeQuestionsList" class="questions-list"></div>
+            <div class="submit-quiz-row">
+              <button type="button" id="reshuffleBtn" class="secondary-action-btn"><span>↻ ၁၀ ပုဒ် ထပ်မံကျပန်းရွေးရန်</span></button>
+              <button type="button" id="submitAnswersBtn" class="launch-btn"><span>အဖြေများ တင်သွင်းရန် (SUBMIT)</span><span class="arrow">→</span></button>
+            </div>
+            <div id="scoreResultBox" class="score-result-box" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>MODULE 07: MATH VIDEOS</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) { root.setAttribute("data-theme", t); themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE"; }
+
+    const mathVideos = [
+      { id: 1, titleMm: "သင်္ချာသင်ခန်းစာ ဗီဒီယို #01", titleEn: "MATH VIDEO LESSON 01", embedId: "#" },
+      { id: 2, titleMm: "သင်္ချာသင်ခန်းစာ ဗီဒီယို #02", titleEn: "MATH VIDEO LESSON 02", embedId: "#" }
+    ];
+
+    const questionsPool = {
+      easy: [
+        { q: "12 + 28 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["40", "30", "42", "38"], answer: 0, explain: "12 + 28 = 40 ဖြစ်သည်။" },
+        { q: "85 - 37 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["48", "52", "42", "58"], answer: 0, explain: "85 - 37 = 48 ဖြစ်သည်။" },
+        { q: "9 × 7 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["63", "56", "72", "49"], answer: 0, explain: "9 × 7 = 63 ဖြစ်သည်။" },
+        { q: "96 ÷ 8 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["12", "14", "10", "16"], answer: 0, explain: "96 ÷ 8 = 12 ဖြစ်သည်။" },
+        { q: "√81 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["9", "8", "7", "18"], answer: 0, explain: "9 × 9 = 81 ဖြစ်၍ √81 = 9 ဖြစ်သည်။" },
+        { q: "5² + 4² ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["41", "81", "18", "29"], answer: 0, explain: "25 + 16 = 41 ဖြစ်သည်။" },
+        { q: "½ + ¼ ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["¾", "²⁄₆", "½", "1"], answer: 0, explain: "²⁄₄ + ¼ = ¾ ဖြစ်သည်။" },
+        { q: "0.5 + 0.75 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["1.25", "1.5", "0.8", "1.05"], answer: 0, explain: "0.5 + 0.75 = 1.25 ဖြစ်သည်။" },
+        { q: "15 ၏ 20% မှာ မည်မျှနည်း။", choices: ["3", "5", "2", "4"], answer: 0, explain: "15 × 0.20 = 3 ဖြစ်သည်။" },
+        { q: "2³ ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["8", "6", "9", "4"], answer: 0, explain: "2 × 2 × 2 = 8 ဖြစ်သည်။" },
+        { q: "100 - 64 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["36", "46", "26", "44"], answer: 0, explain: "100 - 64 = 36 ဖြစ်သည်။" },
+        { q: "14 × 5 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["70", "60", "75", "65"], answer: 0, explain: "14 × 5 = 70 ဖြစ်သည်။" },
+        { q: "144 ÷ 12 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["12", "11", "14", "10"], answer: 0, explain: "144 ÷ 12 = 12 ဖြစ်သည်။" },
+        { q: "√100 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["10", "50", "20", "100"], answer: 0, explain: "10 × 10 = 100 ဖြစ်၍ 10 ဖြစ်သည်။" },
+        { q: "3/5 ကို ဒသမကိန်းအဖြစ် ပြောင်းလျှင် မည်မျှနည်း။", choices: ["0.6", "0.35", "0.5", "0.75"], answer: 0, explain: "3 ÷ 5 = 0.6 ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "2x + 6 = 18 ဖြစ်လျှင် x ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["6", "12", "9", "4"], answer: 0, explain: "2x = 12 ⇒ x = 6 ဖြစ်သည်။" },
+        { q: "3(x - 2) = 15 ဖြစ်လျှင် x ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["7", "5", "3", "9"], answer: 0, explain: "x - 2 = 5 ⇒ x = 7 ဖြစ်သည်။" },
+        { q: "24, 36 နှင့် 48 တို့၏ အကြီးဆုံးဘုံသာဓက (GCD) မှာ မည်မျှနည်း။", choices: ["12", "6", "24", "144"], answer: 0, explain: "24, 36, 48 တို့ကို စားနိုင်သော အကြီးဆုံးကိန်းမှာ 12 ဖြစ်သည်။" },
+        { q: "6 နှင့် 8 တို့၏ အသေးဆုံးဘုံမြှောက်ကိန်း (LCM) မှာ မည်မျှနည်း။", choices: ["24", "48", "12", "14"], answer: 0, explain: "6 နှင့် 8 ၏ LCM မှာ 24 ဖြစ်သည်။" },
+        { q: "(x + 3)(x + 2) ကို ဖြန့်လျှင် မည်သို့ရမည်နည်း။", choices: ["x² + 5x + 6", "x² + 6x + 5", "x² + 5", "2x + 5"], answer: 0, explain: "x² + 2x + 3x + 6 = x² + 5x + 6 ဖြစ်သည်။" },
+        { q: "5x - 10 = 25 ဖြစ်လျှင် x ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["7", "3", "5", "8"], answer: 0, explain: "5x = 35 ⇒ x = 7 ဖြစ်သည်။" },
+        { q: "40 ၏ 25% မှာ မည်မျှနည်း။", choices: ["10", "8", "15", "20"], answer: 0, explain: "40 × ¼ = 10 ဖြစ်သည်။" },
+        { q: "(-4) × (-6) ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["24", "-24", "-10", "10"], answer: 0, explain: "အနှုတ် × အနှုတ် = အပေါင်း 24 ဖြစ်သည်။" },
+        { q: "x/4 = 9 ဖြစ်လျှင် x ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["36", "13", "2.25", "27"], answer: 0, explain: "x = 9 × 4 = 36 ဖြစ်သည်။" },
+        { q: "120 ကို 2 : 3 အချိုးဖြင့် ခွဲဝေလျှင် အကြီးပိုင်းမှာ မည်မျှနည်း။", choices: ["72", "48", "60", "80"], answer: 0, explain: "5k = 120 ⇒ k = 24; 3k = 72 ဖြစ်သည်။" },
+        { q: "7² - 3² ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["40", "16", "46", "28"], answer: 0, explain: "49 - 9 = 40 ဖြစ်သည်။" },
+        { q: "0.25 × 0.4 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["0.1", "0.01", "1.0", "0.65"], answer: 0, explain: "¼ × ⅖ = 1/10 = 0.1 ဖြစ်သည်။" },
+        { q: "6x + 4 = 4x + 16 ဖြစ်လျှင် x ကို ရှာပါ။", choices: ["6", "2", "12", "4"], answer: 0, explain: "2x = 12 ⇒ x = 6 ဖြစ်သည်။" },
+        { q: "¾ ကို ရာခိုင်နှုန်းအဖြစ် ပြောင်းလျှင် မည်မျှနည်း။", choices: ["75%", "25%", "50%", "80%"], answer: 0, explain: "¾ × 100% = 75% ဖြစ်သည်။" },
+        { q: "15, 20, 25 တို့၏ ပျမ်းမျှ (Average) မှာ မည်မျှနည်း။", choices: ["20", "15", "25", "30"], answer: 0, explain: "(15 + 20 + 25) ÷ 3 = 60 ÷ 3 = 20 ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "x² - 9 = 0 ဖြစ်လျှင် အပေါင်း x တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["3", "9", "-3", "0"], answer: 0, explain: "x² = 9 ⇒ x = ±3; အပေါင်းတန်ဖိုးမှာ 3 ဖြစ်သည်။" },
+        { q: "2x + y = 11 နှင့် x - y = 1 ဖြစ်လျှင် x ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["4", "3", "5", "2"], answer: 0, explain: "နှစ်ခုပေါင်းလျှင် 3x = 12 ⇒ x = 4 ဖြစ်သည်။" },
+        { q: "x + 1/x = 4 ဖြစ်လျှင် x² + 1/x² ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["14", "16", "12", "18"], answer: 0, explain: "(x + 1/x)² - 2 = 16 - 2 = 14 ဖြစ်သည်။" },
+        { q: "ကိန်းတစ်ခုကို 20% တိုးပြီးနောက် ရလဒ်ကို 20% လျှော့လျှင် မူလကိန်းနှင့် မည်သို့ဖြစ်မည်နည်း။", choices: ["4% လျော့နည်းမည်", "မပြောင်းလဲပါ", "4% တိုးလာမည်", "20% လျော့မည်"], answer: 0, explain: "1.2 × 0.8 = 0.96 ဖြစ်၍ 4% လျော့နည်းသည်။" },
+        { q: "3^(2x) = 81 ဖြစ်လျှင် x ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["2", "4", "3", "1"], answer: 0, explain: "81 = 3⁴ ⇒ 2x = 4 ⇒ x = 2 ဖြစ်သည်။" },
+        { q: "x² - 5x + 6 = 0 ၏ အဖြေ (Roots) နှစ်ခုမှာ မည်သည့်အရာများနည်း။", choices: ["2 နှင့် 3", "-2 နှင့် -3", "1 နှင့် 6", "-1 နှင့် -6"], answer: 0, explain: "(x - 2)(x - 3) = 0 ⇒ x = 2, 3 ဖြစ်သည်။" },
+        { q: "a : b = 2 : 3 နှင့် b : c = 4 : 5 ဆိုလျှင် a : c အချိုးမှာ မည်သို့နည်း။", choices: ["8 : 15", "2 : 5", "6 : 15", "4 : 9"], answer: 0, explain: "a/c = (2/3) × (4/5) = 8/15 ဖြစ်သည်။" },
+        { q: "log₁₀(1000) ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["3", "10", "100", "2"], answer: 0, explain: "10³ = 1000 ဖြစ်၍ log₁₀(1000) = 3 ဖြစ်သည်။" },
+        { q: "2x + y = 11 နှင့် x - y = 1 ဖြစ်လျှင် y ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["3", "4", "2", "5"], answer: 0, explain: "x = 4 ဆိုလျှင် y = 4 - 1 = 3 ဖြစ်သည်။" },
+        { q: "x² + 6x + 9 ကို သာဓကခွဲ (Factorize) လျှင် မည်သို့ရမည်နည်း။", choices: ["(x + 3)²", "(x - 3)²", "(x + 9)(x + 1)", "(x + 6)(x + 3)"], answer: 0, explain: "(x + 3)² = x² + 6x + 9 ဖြစ်သည်။" },
+        { q: "√50 + √18 ကို ရိုးရှင်းစွာရေးလျှင် မည်သို့ရမည်နည်း။", choices: ["8√2", "√68", "6√2", "15√2"], answer: 0, explain: "5√2 + 3√2 = 8√2 ဖြစ်သည်။" },
+        { q: "4x - 7 > 13 ဖြစ်လျှင် x ၏ အခြေအနေမှာ မည်သို့နည်း။", choices: ["x > 5", "x < 5", "x > 1.5", "x > 20"], answer: 0, explain: "4x > 20 ⇒ x > 5 ဖြစ်သည်။" },
+        { q: "5! (5 Factorial) ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["120", "24", "60", "25"], answer: 0, explain: "5 × 4 × 3 × 2 × 1 = 120 ဖြစ်သည်။" },
+        { q: "x² - 16 = (x - 4)(?) တွင် မေးခွန်းသင်္ကေတနေရာ၌ မည်သည့်အရာရှိသနည်း။", choices: ["x + 4", "x - 4", "x + 16", "4x"], answer: 0, explain: "a² - b² = (a - b)(a + b) ဖြစ်သည်။" },
+        { q: "2^(x+1) = 32 ဖြစ်လျှင် x ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["4", "5", "3", "6"], answer: 0, explain: "32 = 2⁵ ⇒ x + 1 = 5 ⇒ x = 4 ဖြစ်သည်။" }
+      ]
+    };
+
+    const puzzlesPool = {
+      easy: [
+        { q: "Puzzle E-01: 7 + 8 × 2 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["23", "30", "22", "17"], answer: 0, explain: "မြှောက်ကိန်းကို အရင်တွက်၍ 7 + 16 = 23 ဖြစ်သည်။" },
+        { q: "Puzzle E-02: 20 - 4 × 3 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["8", "48", "16", "12"], answer: 0, explain: "20 - 12 = 8 ဖြစ်သည်။" },
+        { q: "Puzzle E-03: (6 + 4) × 5 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["50", "26", "30", "40"], answer: 0, explain: "10 × 5 = 50 ဖြစ်သည်။" },
+        { q: "Puzzle E-04: 36 ÷ 6 + 4 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["10", "3.6", "12", "8"], answer: 0, explain: "6 + 4 = 10 ဖြစ်သည်။" },
+        { q: "Puzzle E-05: 50 - 15 - 10 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["25", "45", "35", "15"], answer: 0, explain: "50 - 25 = 25 ဖြစ်သည်။" },
+        { q: "Puzzle E-06: 11 × 11 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["121", "111", "131", "22"], answer: 0, explain: "11 × 11 = 121 ဖြစ်သည်။" },
+        { q: "Puzzle E-07: 1 + 2 + 3 + 4 + 5 ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["15", "10", "20", "12"], answer: 0, explain: "ပေါင်းလဒ် 15 ဖြစ်သည်။" },
+        { q: "Puzzle E-08: 72 ÷ 9 × 2 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["16", "4", "18", "8"], answer: 0, explain: "8 × 2 = 16 ဖြစ်သည်။" },
+        { q: "Puzzle E-09: 100 ÷ 4 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["25", "20", "50", "40"], answer: 0, explain: "25 ဖြစ်သည်။" },
+        { q: "Puzzle E-10: 13 + 17 - 10 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["20", "30", "10", "40"], answer: 0, explain: "30 - 10 = 20 ဖြစ်သည်။" },
+        { q: "Puzzle E-11: 6² ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["36", "12", "24", "18"], answer: 0, explain: "6 × 6 = 36 ဖြစ်သည်။" },
+        { q: "Puzzle E-12: 81 ÷ 9 + 1 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["10", "9", "8", "11"], answer: 0, explain: "9 + 1 = 10 ဖြစ်သည်။" },
+        { q: "Puzzle E-13: 4 × 4 + 4 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["20", "32", "16", "24"], answer: 0, explain: "16 + 4 = 20 ဖြစ်သည်။" },
+        { q: "Puzzle E-14: 60 - (20 + 15) ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["25", "55", "35", "15"], answer: 0, explain: "60 - 35 = 25 ဖြစ်သည်။" },
+        { q: "Puzzle E-15: 2 × 3 × 4 ၏ ရလဒ်မှာ မည်မျှနည်း။", choices: ["24", "9", "14", "18"], answer: 0, explain: "24 ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "Puzzle N-01: ပေါင်းလဒ် 45 နှင့် ခြားနားချက် 9 ရှိသော ကိန်းနှစ်ခုအနက် ကိန်းကြီးမှာ မည်မျှနည်း။", choices: ["27", "18", "36", "24"], answer: 0, explain: "(45 + 9) ÷ 2 = 54 ÷ 2 = 27 ဖြစ်သည်။" },
+        { q: "Puzzle N-02: ပေါင်းလဒ် 45 နှင့် ခြားနားချက် 9 ရှိသော ကိန်းနှစ်ခုအနက် ကိန်းငယ်မှာ မည်မျှနည်း။", choices: ["18", "27", "9", "15"], answer: 0, explain: "27 - 9 = 18 ဖြစ်သည်။" },
+        { q: "Puzzle N-03: 2, 6, 18, 54 နောက်လာမည့် ကိန်းမှာ မည်မျှနည်း။", choices: ["162", "108", "72", "216"], answer: 0, explain: "3 ဆစီ မြှောက်သွား၍ 54 × 3 = 162 ဖြစ်သည်။" },
+        { q: "Puzzle N-04: 3x + 5 = 20 ဆိုလျှင် x ကို ရှာပါ။", choices: ["5", "15", "8", "3"], answer: 0, explain: "3x = 15 ⇒ x = 5 ဖြစ်သည်။" },
+        { q: "Puzzle N-05: 5, 9, 13, 17 နောက်လာမည့် ကိန်းမှာ မည်မျှနည်း။", choices: ["21", "20", "22", "19"], answer: 0, explain: "4 စီ ပေါင်းသွား၍ 17 + 4 = 21 ဖြစ်သည်။" },
+        { q: "Puzzle N-06: 120 ၏ 15% မှာ မည်မျှနည်း။", choices: ["18", "15", "20", "12"], answer: 0, explain: "120 × 0.15 = 18 ဖြစ်သည်။" },
+        { q: "Puzzle N-07: x/3 + 2 = 6 ဆိုလျှင် x ကို ရှာပါ။", choices: ["12", "24", "18", "9"], answer: 0, explain: "x/3 = 4 ⇒ x = 12 ဖြစ်သည်။" },
+        { q: "Puzzle N-08: 1 + 3 + 5 + 7 + 9 ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["25", "20", "30", "16"], answer: 0, explain: "ဂဏန်းမ ၅ လုံးပေါင်းလဒ် 5² = 25 ဖြစ်သည်။" },
+        { q: "Puzzle N-09: 2 + 4 + 6 + 8 + 10 ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["30", "20", "25", "40"], answer: 0, explain: "30 ဖြစ်သည်။" },
+        { q: "Puzzle N-10: 64 ၏ နှစ်ထပ်ကိန်းရင်း (Square root) မှာ မည်မျှနည်း။", choices: ["8", "32", "4", "16"], answer: 0, explain: "8 ဖြစ်သည်။" },
+        { q: "Puzzle N-11: 3² + 4² ၏ နှစ်ထပ်ကိန်းရင်းမှာ မည်မျှနည်း။", choices: ["5", "7", "25", "12"], answer: 0, explain: "√(9 + 16) = √25 = 5 ဖြစ်သည်။" },
+        { q: "Puzzle N-12: 200 ကို 3 : 2 အချိုးဖြင့် ခွဲလျှင် အကြီးပိုင်း မည်မျှနည်း။", choices: ["120", "80", "100", "140"], answer: 0, explain: "5k = 200 ⇒ 3k = 120 ဖြစ်သည်။" },
+        { q: "Puzzle N-13: 7(x + 1) = 28 ဆိုလျှင် x ကို ရှာပါ။", choices: ["3", "4", "21", "5"], answer: 0, explain: "x + 1 = 4 ⇒ x = 3 ဖြစ်သည်။" },
+        { q: "Puzzle N-14: 100 - 3(4²) ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["52", "76", "88", "64"], answer: 0, explain: "100 - 3(16) = 100 - 48 = 52 ဖြစ်သည်။" },
+        { q: "Puzzle N-15: 0.125 ကို ရာခိုင်နှုန်းအဖြစ် ပြောင်းလျှင် မည်မျှနည်း။", choices: ["12.5%", "1.25%", "25%", "50%"], answer: 0, explain: "0.125 × 100% = 12.5% ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "Puzzle H-01: 1, 1, 2, 3, 5, 8 နောက်လာမည့် ကိန်းမှာ မည်မျှနည်း။", choices: ["13", "11", "16", "10"], answer: 0, explain: "Fibonacci ကိန်းစဉ်ဖြစ်၍ 5 + 8 = 13 ဖြစ်သည်။" },
+        { q: "Puzzle H-02: x + y = 10 နှင့် xy = 21 ဆိုလျှင် x² + y² မှာ မည်မျှနည်း။", choices: ["58", "100", "79", "42"], answer: 0, explain: "10² - 2(21) = 100 - 42 = 58 ဖြစ်သည်။" },
+        { q: "Puzzle H-03: 4^x = 64 ဆိုလျှင် x ကို ရှာပါ။", choices: ["3", "4", "16", "2"], answer: 0, explain: "4³ = 64 ⇒ x = 3 ဖြစ်သည်။" },
+        { q: "Puzzle H-04: 2x - 3 = 9 ဆိုလျှင် 4x + 1 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["25", "24", "13", "19"], answer: 0, explain: "2x = 12 ⇒ x = 6; 4(6) + 1 = 25 ဖြစ်သည်။" },
+        { q: "Puzzle H-05: 1² + 2² + 3² + 4² ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["30", "20", "100", "25"], answer: 0, explain: "1 + 4 + 9 + 16 = 30 ဖြစ်သည်။" },
+        { q: "Puzzle H-06: 1³ + 2³ + 3³ ပေါင်းလဒ်မှာ မည်မျှနည်း။", choices: ["36", "18", "27", "6"], answer: 0, explain: "1 + 8 + 27 = 36 ဖြစ်သည်။" },
+        { q: "Puzzle H-07: ကိန်းတစ်ခု၏ 3/4 သည် 45 ဖြစ်လျှင် ထိုကိန်းမှာ မည်မျှနည်း။", choices: ["60", "33.75", "75", "90"], answer: 0, explain: "45 × (4/3) = 60 ဖြစ်သည်။" },
+        { q: "Puzzle H-08: x - 1/x = 3 ဆိုလျှင် x² + 1/x² မှာ မည်မျှနည်း။", choices: ["11", "7", "9", "12"], answer: 0, explain: "3² + 2 = 9 + 2 = 11 ဖြစ်သည်။" },
+        { q: "Puzzle H-09: 6! ÷ 4! ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["30", "24", "15", "120"], answer: 0, explain: "6 × 5 = 30 ဖြစ်သည်။" },
+        { q: "Puzzle H-10: 5x + 2y = 20 တွင် x = 2 ဆိုလျှင် y ကို ရှာပါ။", choices: ["5", "10", "2.5", "4"], answer: 0, explain: "10 + 2y = 20 ⇒ 2y = 10 ⇒ y = 5 ဖြစ်သည်။" },
+        { q: "Puzzle H-11: (2^3)^2 ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["64", "36", "12", "16"], answer: 0, explain: "2⁶ = 64 ဖြစ်သည်။" },
+        { q: "Puzzle H-12: log₂(32) ၏ တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["5", "4", "6", "16"], answer: 0, explain: "2⁵ = 32 ဖြစ်၍ 5 ဖြစ်သည်။" },
+        { q: "Puzzle H-13: 2, 5, 10, 17, 26 နောက်လာမည့် ကိန်းမှာ မည်မျှနည်း။", choices: ["37", "35", "36", "38"], answer: 0, explain: "n² + 1 ပုံစံဖြစ်၍ 6² + 1 = 37 ဖြစ်သည်။" },
+        { q: "Puzzle H-14: (x - 5)² = 16 ဆိုလျှင် အပေါင်း x တန်ဖိုးမှာ မည်မျှနည်း။", choices: ["9", "1", "21", "11"], answer: 0, explain: "x - 5 = 4 ⇒ x = 9 ဖြစ်သည်။" },
+        { q: "Puzzle H-15: 100 ကို 25% တိုးပြီးနောက် ရလဒ်၏ 50% မှာ မည်မျှနည်း။", choices: ["62.5", "75", "50", "125"], answer: 0, explain: "125 × 0.5 = 62.5 ဖြစ်သည်။" }
+      ]
+    };
+
+    const gridEl = document.getElementById("videoGrid4x4");
+    const gridView = document.getElementById("videoGridView");
+    const detailView = document.getElementById("detailView");
+    const backToGridBtn = document.getElementById("backToGridBtn");
+
+    let currentVideo = mathVideos[0];
+    let currentMode = "questions";
+    let currentLevel = null;
+    let currentTenItems = [];
+    let userSelections = {};
+
+    function createIframeHTML(v) {
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${v.embedId}?rel=0" title="${v.titleEn}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    }
+
+    const activeVideos = mathVideos.filter((v) => v.embedId && v.embedId.trim() !== "");
+    activeVideos.forEach((video) => {
+      const card = document.createElement("article");
+      card.className = "video-slot-card";
+      card.innerHTML = `
+        <div class="video-card-top"><span class="module-num">VID ${String(video.id).padStart(2, "0")}</span><span class="coord-tag">MATH</span></div>
+        <div class="video-frame-wrapper">${createIframeHTML(video)}</div>
+        <div class="video-card-meta"><h3 class="video-mm-title">${video.titleMm}</h3><p class="video-en-sub">${video.titleEn}</p></div>
+        <button type="button" class="learn-btn"><span>လေ့လာရန် နှိပ်ပါ</span><span class="arrow">→</span></button>
+      `;
+      card.querySelector(".learn-btn").addEventListener("click", () => openDetailView(video));
+      gridEl.appendChild(card);
+    });
+
+    function shuffleQuestionChoices(item) {
+      const pairs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+      }
+      return { q: item.q, choices: pairs.map((p) => p.text), answer: pairs.findIndex((p) => p.isCorrect), explain: item.explain };
+    }
+
+    function pickTenRandom(sourceList) {
+      const copy = [...sourceList];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 10).map(shuffleQuestionChoices);
+    }
+
+    function resetSessionUI() {
+      currentLevel = null; currentTenItems = []; userSelections = {};
+      document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("levelPlaceholderNotice").style.display = "block";
+      document.getElementById("activeSessionBox").style.display = "none";
+      document.getElementById("scoreResultBox").style.display = "none";
+    }
+
+    function setModeUI(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
+    }
+
+    function openDetailView(video, options = {}) {
+      currentVideo = video;
+      document.getElementById("detailSlotBadge").textContent = `VIDEO #${String(video.id).padStart(2, "0")} // MATH VIDEOS`;
+      document.getElementById("detailVideoTitle").textContent = video.titleMm;
+      document.getElementById("detailVideoSub").textContent = video.titleEn;
+      document.getElementById("detailPlayerContainer").innerHTML = createIframeHTML(video);
+      resetSessionUI();
+      if (options.mode) setModeUI(options.mode);
+      gridView.style.display = "none";
+      detailView.style.display = "block";
+      if (options.level && questionsPool[options.level]) {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === options.level));
+        startRandomTenSession(options.level);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backToGridBtn.addEventListener("click", () => {
+      localStorage.removeItem("bog-return-state");
+      document.getElementById("detailPlayerContainer").innerHTML = "";
+      detailView.style.display = "none";
+      gridView.style.display = "block";
+    });
+
+    document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((tab) => {
+      tab.addEventListener("click", () => { setModeUI(tab.dataset.mode); if (currentLevel) startRandomTenSession(currentLevel); });
+    });
+
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startRandomTenSession(btn.dataset.level);
+      });
+    });
+
+    function startRandomTenSession(level) {
+      currentLevel = level;
+      const pool = currentMode === "questions" ? questionsPool[level] : puzzlesPool[level];
+      currentTenItems = pickTenRandom(pool);
+      userSelections = {};
+      document.getElementById("levelPlaceholderNotice").style.display = "none";
+      document.getElementById("activeSessionBox").style.display = "block";
+      document.getElementById("scoreResultBox").style.display = "none";
+      document.getElementById("sessionMetaText").textContent = `MODE // ${currentMode.toUpperCase()} • LEVEL // ${level.toUpperCase()} • 10 RANDOM FROM ${pool.length}`;
+      renderTenItems();
+      updateAnsweredCounter();
+    }
+
+    function renderTenItems() {
+      const qList = document.getElementById("activeQuestionsList");
+      const letters = ["A", "B", "C", "D"];
+      qList.innerHTML = currentTenItems.map((item, idx) => `
+        <div class="question-slot-card">
+          <div class="question-slot-head"><span class="module-num">#${String(idx + 1).padStart(2, "0")} / 10</span><span class="coord-tag">${currentLevel.toUpperCase()}</span></div>
+          <p class="question-text">${item.q}</p>
+          <div class="choice-pills">
+            ${item.choices.map((cText, cIdx) => `
+              <button type="button" class="choice-option-btn ${userSelections[idx] === cIdx ? "selected" : ""}" data-q-index="${idx}" data-c-index="${cIdx}">
+                <strong>${letters[cIdx]}.</strong><span>${cText}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      qList.querySelectorAll(".choice-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          userSelections[Number(btn.dataset.qIndex)] = Number(btn.dataset.cIndex);
+          btn.parentElement.querySelectorAll(".choice-option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    function updateAnsweredCounter() {
+      document.getElementById("answeredCounterText").textContent = `ဖြေဆိုပြီး: ${Object.keys(userSelections).length} / ${currentTenItems.length}`;
+    }
+
+    document.getElementById("reshuffleBtn").addEventListener("click", () => { if (currentLevel) startRandomTenSession(currentLevel); });
+
+    document.getElementById("submitAnswersBtn").addEventListener("click", () => {
+      const total = currentTenItems.length;
+      const done = Object.keys(userSelections).length;
+      if (done < total) {
+        alert(`မေးခွန်း/Puzzle ${total} ပုဒ်လုံးကို အရင်ဖြေဆိုပါ။ (${done}/${total} ဖြေဆိုပြီးပါပြီ)`);
+        return;
+      }
+
+      let score = 0;
+      const wrongItems = [];
+      const letters = ["A", "B", "C", "D"];
+      currentTenItems.forEach((item, idx) => {
+        const chosen = userSelections[idx];
+        if (chosen === item.answer) score += 1;
+        else wrongItems.push({
+          number: idx + 1, question: item.q,
+          userAnswer: `${letters[chosen]}. ${item.choices[chosen]}`,
+          correctAnswer: `${letters[item.answer]}. ${item.choices[item.answer]}`,
+          explain: item.explain
+        });
+      });
+
+      localStorage.setItem("bog-return-state", JSON.stringify({ page: "math.html", videoId: currentVideo.id, mode: currentMode, level: currentLevel }));
+      localStorage.setItem("bog-last-review", JSON.stringify({
+        moduleName: "သင်္ချာဆိုင်ရာ video များ (Math Videos)",
+        videoTitle: currentVideo.titleMm,
+        mode: currentMode === "questions" ? "သင်္ချာ မေးခွန်းများ" : "သင်္ချာ Puzzles",
+        level: currentLevel.toUpperCase(),
+        score, total, wrongItems, returnUrl: "math.html"
+      }));
+
+      const scoreBox = document.getElementById("scoreResultBox");
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `
+        <span class="coord-tag">RESULT // QUIZ COMPLETED</span>
+        <div class="score-big">${score} / ${total} မှတ်</div>
+        <p class="placeholder-desc">မှန်ကန်သော အဖြေ ${score} ပုဒ် • မှားယွင်းသော အဖြေ ${wrongItems.length} ပုဒ်</p>
+        <div class="score-actions">
+          ${wrongItems.length > 0 ? `<a href="review.html" class="launch-btn"><span>မှားသွားသော အဖြေများ ပြန်ကြည့်ရန် (REVIEW)</span><span class="arrow">→</span></a>` : `<span class="formula-tag">အားလုံး မှန်ကန်ပါသည်!</span>`}
+          <button type="button" class="secondary-action-btn" onclick="startRandomTenSession('${currentLevel}')"><span>↻ အသစ် ၁၀ ပုဒ် ထပ်ဖြေရန်</span></button>
+        </div>
+      `;
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    (function restoreFromReviewIfNeeded() {
+      if (new URLSearchParams(window.location.search).get("fromReview") !== "1") return;
+      const raw = localStorage.getItem("bog-return-state");
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        localStorage.removeItem("bog-return-state");
+        const target = mathVideos.find((v) => v.id === saved.videoId) || activeVideos[0] || mathVideos[0];
+        if (target) openDetailView(target, { mode: saved.mode, level: saved.level });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

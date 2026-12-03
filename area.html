@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ဧရိယာများ ရှာခြင်း (Area Calculations) — Basic of Geometry (BOG)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600;700&family=Orbitron:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-topic="area">
+  <div class="math-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Animated Area Icons -->
+    <div class="area-bg-layer">
+      <svg class="area-icon-svg area-shape-1" viewBox="0 0 120 120">
+        <rect x="20" y="20" width="80" height="80" rx="4" class="area-fill" />
+        <line x1="46.6" y1="20" x2="46.6" y2="100" class="area-accent" />
+        <line x1="73.3" y1="20" x2="73.3" y2="100" class="area-accent" />
+        <line x1="20" y1="46.6" x2="100" y2="46.6" class="area-accent" />
+        <line x1="20" y1="73.3" x2="100" y2="73.3" class="area-accent" />
+        <circle cx="20" cy="20" r="3" class="area-dot" />
+        <circle cx="100" cy="100" r="3" class="area-dot" />
+      </svg>
+
+      <svg class="area-icon-svg area-shape-2" viewBox="0 0 120 120">
+        <polygon points="60,18 104,96 16,96" class="area-fill" />
+        <line x1="60" y1="18" x2="60" y2="96" class="area-accent" />
+        <line x1="16" y1="106" x2="104" y2="106" />
+        <circle cx="60" cy="18" r="3" class="area-dot" />
+        <circle cx="60" cy="96" r="3" class="area-dot" />
+      </svg>
+
+      <svg class="area-icon-svg area-shape-3" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="42" class="area-fill" />
+        <path d="M 60,60 L 102,60 A 42,42 0 0 0 84,25 Z" class="area-fill" />
+        <line x1="60" y1="60" x2="102" y2="60" class="area-accent" />
+        <circle cx="60" cy="60" r="3.2" class="area-dot" />
+      </svg>
+
+      <svg class="area-icon-svg area-shape-4" viewBox="0 0 130 110">
+        <polygon points="34,24 108,24 94,84 20,84" class="area-fill" />
+        <line x1="56" y1="24" x2="56" y2="84" class="area-accent" />
+        <circle cx="34" cy="24" r="3" class="area-dot" />
+        <circle cx="94" cy="84" r="3" class="area-dot" />
+      </svg>
+    </div>
+  </div>
+
+  <main class="container subpage-container">
+    <header class="hero-header">
+      <div class="theme-bar sub-top-bar">
+        <a href="index.html" class="back-link"><span>←</span><span>MAIN MENU</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark and Light Theme">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label" id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+
+      <div class="title-wrapper">
+        <div class="badge-pill"><span class="pulse-dot"></span><span>MODULE 06 // AREA CALCULATIONS &amp; FORMULAS</span></div>
+        <h1 class="main-title sub-main-title">Basic of Geometry</h1>
+        <h2 class="subpage-mm-heading">ဧရိယာများ ရှာခြင်း — ဗီဒီယိုသင်ခန်းစာများ</h2>
+        <p class="subtitle"><span class="acronym">[ 4×4 VIDEO MATRIX ]</span> • ဗီဒီယိုအောက်ရှိ <strong>“လေ့လာရန် နှိပ်ပါ”</strong> ကို နှိပ်၍ ဖြေဆိုပါ</p>
+      </div>
+    </header>
+
+    <section id="videoGridView" class="menu-section">
+      <div class="section-label"><span class="line"></span><span>4×4 VIDEO GRID // ဧရိယာရှာနည်း ဗီဒီယိုများ</span><span class="line"></span></div>
+      <div id="videoGrid4x4" class="video-grid-4x4"></div>
+    </section>
+
+    <section id="detailView" class="detail-view" style="display: none;">
+      <div class="detail-toolbar">
+        <button id="backToGridBtn" class="back-btn" type="button"><span>←</span><span>ဗီဒီယိုစာရင်းသို့ ပြန်သွားရန်</span></button>
+        <span class="coord-tag" id="detailSlotBadge">VIDEO #01</span>
+      </div>
+
+      <div class="detail-video-box">
+        <div class="detail-video-header">
+          <h2 id="detailVideoTitle" class="mm-title">ဧရိယာရှာနည်း သင်ခန်းစာ #01</h2>
+          <p id="detailVideoSub" class="en-title">AREA CALCULATIONS LESSON 01</p>
+        </div>
+        <div id="detailPlayerContainer" class="video-frame-wrapper detail-frame"></div>
+      </div>
+
+      <div class="exercises-panel">
+        <div class="section-label compact-label"><span class="line"></span><span>QUESTIONS, PUZZLES &amp; ANGLE FINDER</span><span class="line"></span></div>
+
+        <div class="mode-switch-row" role="group" aria-label="Activity Type">
+          <button type="button" class="mode-tab-btn active" data-mode="questions">ဧရိယာ မေးခွန်းများ (Questions)</button>
+          <button type="button" class="mode-tab-btn" data-mode="puzzles">ဧရိယာ Puzzles</button>
+          <a href="angle-finder.html?topic=area" class="mode-tab-btn angle-finder-btn">ထောင့်ရှာပုစ္ဆာ ↗</a>
+        </div>
+
+        <p class="level-prompt">Level တစ်ခုကို ရွေးချယ်လိုက်လျှင် ၁၅ ပုဒ်အထက်မှ <strong>ကျပန်း ၁၀ ပုဒ်</strong> ရွေးထုတ်ပေးပါမည်-</p>
+
+        <div class="level-selector" role="group" aria-label="Difficulty Level">
+          <button type="button" class="level-btn" data-level="easy"><span class="level-dot easy-dot"></span><span>EASY (အလွယ်)</span></button>
+          <button type="button" class="level-btn" data-level="normal"><span class="level-dot normal-dot"></span><span>NORMAL (အသင့်အတင့်)</span></button>
+          <button type="button" class="level-btn" data-level="hard"><span class="level-dot hard-dot"></span><span>HARD (အခက်အခဲ)</span></button>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <div id="levelPlaceholderNotice" class="placeholder-card">
+            <span class="coord-tag">STATUS // SELECT LEVEL</span>
+            <p class="placeholder-mm">Easy / Normal / Hard ခလုတ်တစ်ခုခုကို နှိပ်ပါ</p>
+          </div>
+
+          <div id="activeSessionBox" style="display: none;">
+            <div class="quiz-progress-bar">
+              <span id="sessionMetaText"></span>
+              <span id="answeredCounterText">ဖြေဆိုပြီး: 0 / 10</span>
+            </div>
+            <div id="activeQuestionsList" class="questions-list"></div>
+            <div class="submit-quiz-row">
+              <button type="button" id="reshuffleBtn" class="secondary-action-btn"><span>↻ ၁၀ ပုဒ် ထပ်မံကျပန်းရွေးရန်</span></button>
+              <button type="button" id="submitAnswersBtn" class="launch-btn"><span>အဖြေများ တင်သွင်းရန် (SUBMIT)</span><span class="arrow">→</span></button>
+            </div>
+            <div id="scoreResultBox" class="score-result-box" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>BASIC OF GEOMETRY (BOG)</span><span>•</span><span>MODULE 06: AREA CALCULATIONS</span></footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    applyTheme(localStorage.getItem("bog-theme") || "dark");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("bog-theme", next);
+    });
+    function applyTheme(t) { root.setAttribute("data-theme", t); themeLabel.textContent = t === "dark" ? "DARK MODE" : "LIGHT MODE"; }
+
+    const areaVideos = [
+      { id: 1, titleMm: "ဧရိယာရှာနည်း သင်ခန်းစာ #01", titleEn: "AREA CALCULATIONS LESSON 01", embedId: "#" },
+      { id: 2, titleMm: "ဧရိယာရှာနည်း သင်ခန်းစာ #02", titleEn: "AREA CALCULATIONS LESSON 02", embedId: "#" }
+    ];
+
+    const questionsPool = {
+      easy: [
+        { q: "အလျား 8 cm နှင့် အနံ 5 cm ရှိသော ထောင့်မှန်စတုဂံ၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["40 cm²", "26 cm²", "13 cm²", "80 cm²"], answer: 0, explain: "ဧရိယာ = အလျား × အနံ = 8 × 5 = 40 cm² ဖြစ်သည်။" },
+        { q: "အနားတစ်ဖက် 6 cm ရှိသော စတုရန်းတစ်ခု၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["36 cm²", "24 cm²", "12 cm²", "18 cm²"], answer: 0, explain: "စတုရန်းဧရိယာ = 6 × 6 = 36 cm² ဖြစ်သည်။" },
+        { q: "အခြေ 10 cm နှင့် အမြင့် 6 cm ရှိသော တြိဂံ၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["30 cm²", "60 cm²", "16 cm²", "20 cm²"], answer: 0, explain: "တြိဂံဧရိယာ = ½ × အခြေ × အမြင့် = ½ × 10 × 6 = 30 cm² ဖြစ်သည်။" },
+        { q: "အခြေ 9 cm နှင့် အမြင့် 4 cm ရှိသော မျဉ်းပြိုင်စတုဂံ (Parallelogram) ၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["36 cm²", "18 cm²", "26 cm²", "13 cm²"], answer: 0, explain: "မျဉ်းပြိုင်စတုဂံဧရိယာ = အခြေ × အမြင့် = 9 × 4 = 36 cm² ဖြစ်သည်။" },
+        { q: "စတုရန်းတစ်ခု၏ ဧရိယာ 49 cm² ဖြစ်လျှင် အနားတစ်ဖက်မှာ မည်မျှနည်း။", choices: ["7 cm", "14 cm", "12.25 cm", "24.5 cm"], answer: 0, explain: "√49 = 7 cm ဖြစ်သည်။" },
+        { q: "ထောင့်မှန်စတုဂံတစ်ခု၏ ဧရိယာ 24 cm² ဖြစ်ပြီး အလျား 6 cm ဆိုလျှင် အနံမှာ မည်မျှနည်း။", choices: ["4 cm", "18 cm", "12 cm", "6 cm"], answer: 0, explain: "အနံ = 24 ÷ 6 = 4 cm ဖြစ်သည်။" },
+        { q: "အခြေ 8 cm နှင့် အမြင့် 5 cm ရှိသော တြိဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["20 cm²", "40 cm²", "13 cm²", "26 cm²"], answer: 0, explain: "½ × 8 × 5 = 20 cm² ဖြစ်သည်။" },
+        { q: "အနားတစ်ဖက် 5 m ရှိသော စတုရန်းဧရိယာမှာ မည်မျှနည်း။", choices: ["25 m²", "20 m²", "10 m²", "15 m²"], answer: 0, explain: "5 × 5 = 25 m² ဖြစ်သည်။" },
+        { q: "အလျား 12 cm နှင့် အနံ 3 cm ရှိသော ထောင့်မှန်စတုဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["36 cm²", "30 cm²", "15 cm²", "24 cm²"], answer: 0, explain: "12 × 3 = 36 cm² ဖြစ်သည်။" },
+        { q: "ဧရိယာ၏ ယူနစ်ကို မည်သို့ရေးသားသနည်း။", choices: ["cm² / m²", "cm / m", "cm³ / m³", "deg"], answer: 0, explain: "ဧရိယာကို စတုရန်းယူနစ် (cm², m²) ဖြင့် ဖော်ပြသည်။" },
+        { q: "အခြေ 12 cm နှင့် အမြင့် 5 cm ရှိသော တြိဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["30 cm²", "60 cm²", "17 cm²", "24 cm²"], answer: 0, explain: "½ × 12 × 5 = 30 cm² ဖြစ်သည်။" },
+        { q: "စတုရန်းဧရိယာ 64 cm² ဆိုလျှင် အနားအရှည်မှာ မည်မျှနည်း။", choices: ["8 cm", "16 cm", "32 cm", "4 cm"], answer: 0, explain: "√64 = 8 cm ဖြစ်သည်။" },
+        { q: "အလျား 7 cm နှင့် အနံ 4 cm ရှိသော ထောင့်မှန်စတုဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["28 cm²", "22 cm²", "11 cm²", "14 cm²"], answer: 0, explain: "7 × 4 = 28 cm² ဖြစ်သည်။" },
+        { q: "အခြေ 6 cm နှင့် အမြင့် 7 cm ရှိသော မျဉ်းပြိုင်စတုဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["42 cm²", "21 cm²", "26 cm²", "13 cm²"], answer: 0, explain: "6 × 7 = 42 cm² ဖြစ်သည်။" },
+        { q: "စတုရန်းတစ်ခု၏ အနား 9 cm ဆိုလျှင် ဧရိယာမှာ မည်မျှနည်း။", choices: ["81 cm²", "36 cm²", "18 cm²", "72 cm²"], answer: 0, explain: "9 × 9 = 81 cm² ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "အပြိုင်အနားများ 6 cm နှင့် 10 cm ရှိပြီး အမြင့် 5 cm ရှိသော Trapezoid ဧရိယာမှာ မည်မျှနည်း။", choices: ["40 cm²", "80 cm²", "21 cm²", "30 cm²"], answer: 0, explain: "½ × (6 + 10) × 5 = 40 cm² ဖြစ်သည်။" },
+        { q: "ထောင့်ဖြတ်မျဉ်း 8 cm နှင့် 6 cm ရှိသော စိန်ပုံစတုဂံ (Rhombus) ဧရိယာမှာ မည်မျှနည်း။", choices: ["24 cm²", "48 cm²", "14 cm²", "12 cm²"], answer: 0, explain: "½ × 8 × 6 = 24 cm² ဖြစ်သည်။" },
+        { q: "အချင်းဝက် 7 cm ရှိသော စက်ဝိုင်း၏ ဧရိယာ (π = 22/7) မှာ မည်မျှနည်း။", choices: ["154 cm²", "44 cm²", "22 cm²", "77 cm²"], answer: 0, explain: "(22/7) × 7 × 7 = 154 cm² ဖြစ်သည်။" },
+        { q: "ဧရိယာ 48 cm² ရှိသော တြိဂံ၏ အခြေ 12 cm ဖြစ်လျှင် အမြင့်မှာ မည်မျှနည်း။", choices: ["8 cm", "4 cm", "6 cm", "16 cm"], answer: 0, explain: "½ × 12 × h = 48 ⇒ h = 8 cm ဖြစ်သည်။" },
+        { q: "အလျား 10 m နှင့် အနံ 6 m ရှိသော ကြမ်းပြင်တွင် 2 m × 2 m ကြွေပြား ဘယ်နှစ်ချပ် လိုအပ်သနည်း။", choices: ["15 ချပ်", "30 ချပ်", "12 ချပ်", "20 ချပ်"], answer: 0, explain: "60 ÷ 4 = 15 ချပ် ဖြစ်သည်။" },
+        { q: "ပတ်လည်အရှည် 24 cm ရှိသော စတုရန်းတစ်ခု၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["36 cm²", "64 cm²", "48 cm²", "24 cm²"], answer: 0, explain: "အနား = 6 cm; ဧရိယာ = 36 cm² ဖြစ်သည်။" },
+        { q: "အချင်း 14 cm ရှိသော စက်ဝိုင်း၏ ဧရိယာ (π = 22/7) မှာ မည်မျှနည်း။", choices: ["154 cm²", "44 cm²", "308 cm²", "88 cm²"], answer: 0, explain: "r = 7 cm; πr² = 154 cm² ဖြစ်သည်။" },
+        { q: "အခြေ 14 cm နှင့် အမြင့် 9 cm ရှိသော တြိဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["63 cm²", "126 cm²", "23 cm²", "46 cm²"], answer: 0, explain: "½ × 14 × 9 = 63 cm² ဖြစ်သည်။" },
+        { q: "အပြိုင်အနား 4 cm နှင့် 8 cm ရှိပြီး ဧရိယာ 30 cm² ရှိသော Trapezoid ၏ အမြင့်မှာ မည်မျှနည်း။", choices: ["5 cm", "6 cm", "4 cm", "7.5 cm"], answer: 0, explain: "½ × 12 × h = 30 ⇒ h = 5 cm ဖြစ်သည်။" },
+        { q: "ထောင့်မှန်ခံအနားမဟုတ်သော အနားနှစ်ဖက် 6 cm နှင့် 8 cm ရှိသော ထောင့်မှန်တြိဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["24 cm²", "48 cm²", "14 cm²", "30 cm²"], answer: 0, explain: "½ × 6 × 8 = 24 cm² ဖြစ်သည်။" },
+        { q: "ဧရိယာ 72 cm² ရှိပြီး အမြင့် 8 cm ရှိသော မျဉ်းပြိုင်စတုဂံ၏ အခြေမှာ မည်မျှနည်း။", choices: ["9 cm", "8 cm", "18 cm", "6 cm"], answer: 0, explain: "72 ÷ 8 = 9 cm ဖြစ်သည်။" },
+        { q: "ထောင့်ဖြတ်မျဉ်း 10 cm ရှိသော စတုရန်းတစ်ခု၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["50 cm²", "100 cm²", "25 cm²", "20 cm²"], answer: 0, explain: "½ × 10² = 50 cm² ဖြစ်သည်။" },
+        { q: "အချင်းဝက် 3.5 cm ရှိသော စက်ဝိုင်းဧရိယာ (π = 22/7) မှာ မည်မျှနည်း။", choices: ["38.5 cm²", "22 cm²", "77 cm²", "11 cm²"], answer: 0, explain: "(22/7) × 3.5 × 3.5 = 38.5 cm² ဖြစ်သည်။" },
+        { q: "အလျား 15 cm နှင့် အနံ 8 cm ရှိသော ထောင့်မှန်စတုဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["120 cm²", "46 cm²", "60 cm²", "90 cm²"], answer: 0, explain: "15 × 8 = 120 cm² ဖြစ်သည်။" },
+        { q: "အခြေ 16 cm နှင့် အမြင့် 5 cm ရှိသော တြိဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["40 cm²", "80 cm²", "21 cm²", "32 cm²"], answer: 0, explain: "½ × 16 × 5 = 40 cm² ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "12 m × 10 m မြက်ခင်းပြင်ပတ်လည်တွင် 2 m အကျယ် လမ်းဖောက်လျှင် လမ်းဧရိယာမှာ မည်မျှနည်း။", choices: ["104 m²", "120 m²", "224 m²", "88 m²"], answer: 0, explain: "(16 × 14) - (12 × 10) = 224 - 120 = 104 m² ဖြစ်သည်။" },
+        { q: "စတုရန်းတစ်ခု၏ အနားကို 2 ဆ တိုးလိုက်လျှင် ဧရိယာမှာ ဘယ်နှစ်ဆ တိုးလာမည်နည်း။", choices: ["4 ဆ", "2 ဆ", "8 ဆ", "6 ဆ"], answer: 0, explain: "(2a)² = 4a² ဖြစ်၍ 4 ဆ တိုးလာသည်။" },
+        { q: "အခြေ (x + 4) cm နှင့် အမြင့် 6 cm ရှိသော တြိဂံဧရိယာ 42 cm² ဆိုလျှင် x ကို ရှာပါ။", choices: ["10", "14", "8", "12"], answer: 0, explain: "½ × (x + 4) × 6 = 42 ⇒ x + 4 = 14 ⇒ x = 10။" },
+        { q: "အချင်းဝက် 7 cm စက်ဝိုင်း၏ 90° ကဏ္ဍဧရိယာ (π = 22/7) မှာ မည်မျှနည်း။", choices: ["38.5 cm²", "77 cm²", "154 cm²", "19.25 cm²"], answer: 0, explain: "¼ × 154 = 38.5 cm² ဖြစ်သည်။" },
+        { q: "အချိုး 3 : 2 ရှိပြီး ဧရိယာ 96 cm² ရှိသော ထောင့်မှန်စတုဂံ၏ ပတ်လည်အရှည်မှာ မည်မျှနည်း။", choices: ["40 cm", "20 cm", "48 cm", "32 cm"], answer: 0, explain: "6k² = 96 ⇒ k = 4; အနားများ 12, 8 ⇒ 2(20) = 40 cm ဖြစ်သည်။" },
+        { q: "တြိဂံ၏ အခြေကို 2 ဆ နှင့် အမြင့်ကို 3 ဆ တိုးလျှင် ဧရိယာမှာ ဘယ်နှစ်ဆ ဖြစ်မည်နည်း။", choices: ["6 ဆ", "5 ဆ", "3 ဆ", "9 ဆ"], answer: 0, explain: "2 × 3 = 6 ဆ ဖြစ်သည်။" },
+        { q: "အနား 3 cm, 4 cm, 5 cm ရှိသော တြိဂံဧရိယာမှာ မည်မျှနည်း။", choices: ["6 cm²", "12 cm²", "10 cm²", "7.5 cm²"], answer: 0, explain: "½ × 3 × 4 = 6 cm² ဖြစ်သည်။" },
+        { q: "ဧရိယာ 154 cm² ရှိသော စက်ဝိုင်း၏ အချင်းဝက်မှာ မည်မျှနည်း။", choices: ["7 cm", "14 cm", "21 cm", "3.5 cm"], answer: 0, explain: "r² = 49 ⇒ r = 7 cm ဖြစ်သည်။" },
+        { q: "20 cm × 14 cm စတုဂံထဲမှ r = 7 cm စက်ဝိုင်းဖြတ်ထုတ်လျှင် ကျန်ဧရိယာ (π = 22/7) မှာ မည်မျှနည်း။", choices: ["126 cm²", "280 cm²", "154 cm²", "140 cm²"], answer: 0, explain: "280 - 154 = 126 cm² ဖြစ်သည်။" },
+        { q: "အပြိုင်အနား 8 cm နှင့် 12 cm ရှိပြီး ဧရိယာ 50 cm² ရှိသော Trapezoid ၏ အမြင့်မှာ မည်မျှနည်း။", choices: ["5 cm", "10 cm", "4 cm", "6 cm"], answer: 0, explain: "½ × 20 × h = 50 ⇒ h = 5 cm ဖြစ်သည်။" },
+        { q: "အနား (2x + 1) cm ရှိပြီး ဧရိယာ 49 cm² ရှိသော စတုရန်းအတွက် x ကို ရှာပါ။", choices: ["3", "4", "2", "6"], answer: 0, explain: "2x + 1 = 7 ⇒ x = 3။" },
+        { q: "ဧရိယာ 60 cm² နှင့် ထောင့်ဖြတ်မျဉ်းတစ်ခု 10 cm ရှိသော Rhombus ၏ အခြားထောင့်ဖြတ်မျဉ်းမှာ မည်မျှနည်း။", choices: ["12 cm", "6 cm", "24 cm", "10 cm"], answer: 0, explain: "½ × 10 × d₂ = 60 ⇒ d₂ = 12 cm ဖြစ်သည်။" },
+        { q: "အမြင့်တူပြီး အခြေ 18 cm နှင့် 12 cm ရှိသော တြိဂံနှစ်ခု၏ ဧရိယာအချိုးမှာ မည်သို့နည်း။", choices: ["3 : 2", "2 : 3", "9 : 4", "6 : 1"], answer: 0, explain: "18 : 12 = 3 : 2 ဖြစ်သည်။" },
+        { q: "16 cm × 9 cm ထောင့်မှန်စတုဂံနှင့် ဧရိယာတူသော စတုရန်းတစ်ခု၏ အနားမှာ မည်မျှနည်း။", choices: ["12 cm", "144 cm", "25 cm", "10 cm"], answer: 0, explain: "√144 = 12 cm ဖြစ်သည်။" },
+        { q: "60° ကဏ္ဍဧရိယာ 77 cm² ရှိသော စက်ဝိုင်းတစ်ခုလုံး၏ ဧရိယာမှာ မည်မျှနည်း။", choices: ["462 cm²", "231 cm²", "154 cm²", "308 cm²"], answer: 0, explain: "77 × 6 = 462 cm² ဖြစ်သည်။" }
+      ]
+    };
+
+    const puzzlesPool = {
+      easy: [
+        { q: "Puzzle E-01: အလျား 4 cm, အနံ 3 cm ထောင့်မှန်စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["12 cm²", "14 cm²", "7 cm²", "24 cm²"], answer: 0, explain: "4 × 3 = 12 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-02: အနား 5 cm စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["25 cm²", "20 cm²", "10 cm²", "15 cm²"], answer: 0, explain: "5 × 5 = 25 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-03: အခြေ 6 cm, အမြင့် 4 cm တြိဂံဧရိယာ မည်မျှနည်း။", choices: ["12 cm²", "24 cm²", "10 cm²", "20 cm²"], answer: 0, explain: "½ × 6 × 4 = 12 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-04: အခြေ 7 cm, အမြင့် 3 cm မျဉ်းပြိုင်စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["21 cm²", "20 cm²", "10 cm²", "14 cm²"], answer: 0, explain: "7 × 3 = 21 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-05: ဧရိယာ 16 cm² ရှိသော စတုရန်း၏ အနား မည်မျှနည်း။", choices: ["4 cm", "8 cm", "2 cm", "16 cm"], answer: 0, explain: "√16 = 4 cm ဖြစ်သည်။" },
+        { q: "Puzzle E-06: အလျား 9 cm, အနံ 2 cm ထောင့်မှန်စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["18 cm²", "22 cm²", "11 cm²", "36 cm²"], answer: 0, explain: "9 × 2 = 18 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-07: အခြေ 8 cm, အမြင့် 3 cm တြိဂံဧရိယာ မည်မျှနည်း။", choices: ["12 cm²", "24 cm²", "11 cm²", "16 cm²"], answer: 0, explain: "½ × 8 × 3 = 12 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-08: အနား 10 cm စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["100 cm²", "40 cm²", "20 cm²", "50 cm²"], answer: 0, explain: "10 × 10 = 100 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-09: အလျား 5 cm, အနံ 5 cm ပုံသဏ္ဌာန်ဧရိယာ မည်မျှနည်း။", choices: ["25 cm²", "20 cm²", "10 cm²", "15 cm²"], answer: 0, explain: "25 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-10: အခြေ 10 cm, အမြင့် 2 cm တြိဂံဧရိယာ မည်မျှနည်း။", choices: ["10 cm²", "20 cm²", "12 cm²", "5 cm²"], answer: 0, explain: "½ × 10 × 2 = 10 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-11: ဧရိယာ 36 cm² ရှိသော စတုရန်း၏ အနား မည်မျှနည်း။", choices: ["6 cm", "9 cm", "12 cm", "18 cm"], answer: 0, explain: "√36 = 6 cm ဖြစ်သည်။" },
+        { q: "Puzzle E-12: အလျား 11 cm, အနံ 2 cm ထောင့်မှန်စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["22 cm²", "26 cm²", "13 cm²", "44 cm²"], answer: 0, explain: "11 × 2 = 22 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-13: အခြေ 4 cm, အမြင့် 5 cm မျဉ်းပြိုင်စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["20 cm²", "10 cm²", "18 cm²", "9 cm²"], answer: 0, explain: "4 × 5 = 20 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-14: အနား 3 cm စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["9 cm²", "12 cm²", "6 cm²", "18 cm²"], answer: 0, explain: "3 × 3 = 9 cm² ဖြစ်သည်။" },
+        { q: "Puzzle E-15: အခြေ 6 cm, အမြင့် 6 cm တြိဂံဧရိယာ မည်မျှနည်း။", choices: ["18 cm²", "36 cm²", "12 cm²", "24 cm²"], answer: 0, explain: "½ × 6 × 6 = 18 cm² ဖြစ်သည်။" }
+      ],
+      normal: [
+        { q: "Puzzle N-01: ပတ်လည် 20 cm ရှိသော စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["25 cm²", "40 cm²", "100 cm²", "20 cm²"], answer: 0, explain: "အနား = 5 cm ⇒ 5² = 25 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-02: ထောင့်ဖြတ်မျဉ်း 6 cm နှင့် 4 cm ရှိသော Rhombus ဧရိယာ မည်မျှနည်း။", choices: ["12 cm²", "24 cm²", "10 cm²", "20 cm²"], answer: 0, explain: "½ × 6 × 4 = 12 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-03: အပြိုင်အနား 5 cm, 7 cm နှင့် အမြင့် 4 cm ရှိသော Trapezoid ဧရိယာ မည်မျှနည်း။", choices: ["24 cm²", "48 cm²", "16 cm²", "28 cm²"], answer: 0, explain: "½ × 12 × 4 = 24 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-04: ဧရိယာ 30 cm² နှင့် အခြေ 10 cm ရှိသော တြိဂံ၏ အမြင့် မည်မျှနည်း။", choices: ["6 cm", "3 cm", "15 cm", "12 cm"], answer: 0, explain: "½ × 10 × h = 30 ⇒ h = 6 cm ဖြစ်သည်။" },
+        { q: "Puzzle N-05: အချင်းဝက် 7 cm ရှိသော စက်ဝိုင်းတစ်ခြမ်း (Semicircle) ဧရိယာ (π = 22/7) မည်မျှနည်း။", choices: ["77 cm²", "154 cm²", "44 cm²", "22 cm²"], answer: 0, explain: "½ × 154 = 77 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-06: ဧရိယာ 54 cm² နှင့် အခြေ 9 cm ရှိသော မျဉ်းပြိုင်စတုဂံ၏ အမြင့် မည်မျှနည်း။", choices: ["6 cm", "12 cm", "9 cm", "3 cm"], answer: 0, explain: "54 ÷ 9 = 6 cm ဖြစ်သည်။" },
+        { q: "Puzzle N-07: အလျား 14 cm, အနံ 5 cm ထောင့်မှန်စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["70 cm²", "38 cm²", "35 cm²", "140 cm²"], answer: 0, explain: "14 × 5 = 70 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-08: ပတ်လည် 32 cm ရှိသော စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["64 cm²", "128 cm²", "32 cm²", "16 cm²"], answer: 0, explain: "အနား = 8 cm ⇒ 8² = 64 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-09: အခြေ 18 cm နှင့် အမြင့် 4 cm ရှိသော တြိဂံဧရိယာ မည်မျှနည်း။", choices: ["36 cm²", "72 cm²", "22 cm²", "44 cm²"], answer: 0, explain: "½ × 18 × 4 = 36 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-10: ထောင့်ဖြတ်မျဉ်း 12 cm ရှိသော စတုရန်းဧရိယာ မည်မျှနည်း။", choices: ["72 cm²", "144 cm²", "48 cm²", "36 cm²"], answer: 0, explain: "½ × 144 = 72 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-11: အပြိုင်အနား 3 cm, 9 cm နှင့် အမြင့် 6 cm ရှိသော Trapezoid ဧရိယာ မည်မျှနည်း။", choices: ["36 cm²", "72 cm²", "18 cm²", "54 cm²"], answer: 0, explain: "½ × 12 × 6 = 36 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-12: ဧရိယာ 45 cm² နှင့် အမြင့် 9 cm ရှိသော တြိဂံ၏ အခြေ မည်မျှနည်း။", choices: ["10 cm", "5 cm", "15 cm", "20 cm"], answer: 0, explain: "½ × b × 9 = 45 ⇒ b = 10 cm ဖြစ်သည်။" },
+        { q: "Puzzle N-13: အချင်း 28 cm ရှိသော စက်ဝိုင်း၏ အချင်းဝက် မည်မျှနည်း။", choices: ["14 cm", "56 cm", "7 cm", "21 cm"], answer: 0, explain: "28 ÷ 2 = 14 cm ဖြစ်သည်။" },
+        { q: "Puzzle N-14: အလျား 13 cm, အနံ 6 cm ထောင့်မှန်စတုဂံဧရိယာ မည်မျှနည်း။", choices: ["78 cm²", "38 cm²", "39 cm²", "65 cm²"], answer: 0, explain: "13 × 6 = 78 cm² ဖြစ်သည်။" },
+        { q: "Puzzle N-15: အခြေ 11 cm, အမြင့် 8 cm ရှိသော တြိဂံဧရိယာ မည်မျှနည်း။", choices: ["44 cm²", "88 cm²", "19 cm²", "38 cm²"], answer: 0, explain: "½ × 11 × 8 = 44 cm² ဖြစ်သည်။" }
+      ],
+      hard: [
+        { q: "Puzzle H-01: စတုရန်း၏ အနားကို 3 ဆ တိုးလိုက်လျှင် ဧရိယာမှာ ဘယ်နှစ်ဆ ဖြစ်မည်နည်း။", choices: ["9 ဆ", "3 ဆ", "6 ဆ", "12 ဆ"], answer: 0, explain: "3² = 9 ဆ ဖြစ်သည်။" },
+        { q: "Puzzle H-02: အလျား 10 cm, အနံ 8 cm စတုဂံထဲမှ 4 cm × 3 cm စတုဂံတစ်ခု ဖြတ်ထုတ်လျှင် ကျန်ဧရိယာ မည်မျှနည်း။", choices: ["68 cm²", "80 cm²", "12 cm²", "92 cm²"], answer: 0, explain: "80 - 12 = 68 cm² ဖြစ်သည်။" },
+        { q: "Puzzle H-03: အခြေ 2x cm နှင့် အမြင့် 5 cm ရှိသော တြိဂံဧရိယာ 35 cm² ဆိုလျှင် x ကို ရှာပါ။", choices: ["7", "14", "5", "10"], answer: 0, explain: "½ × 2x × 5 = 35 ⇒ 5x = 35 ⇒ x = 7။" },
+        { q: "Puzzle H-04: Rhombus ၏ ဧရိယာ 40 cm² ဖြစ်ပြီး ထောင့်ဖြတ်မျဉ်းတစ်ခု 8 cm ဆိုလျှင် အခြားတစ်ခု မည်မျှနည်း။", choices: ["10 cm", "5 cm", "20 cm", "8 cm"], answer: 0, explain: "½ × 8 × d₂ = 40 ⇒ d₂ = 10 cm ဖြစ်သည်။" },
+        { q: "Puzzle H-05: 180° ရှိသော စက်ဝိုင်းကဏ္ဍ (Semicircle) ၏ r = 7 cm ဆိုလျှင် ဧရိယာ (π = 22/7) မည်မျှနည်း။", choices: ["77 cm²", "154 cm²", "38.5 cm²", "44 cm²"], answer: 0, explain: "77 cm² ဖြစ်သည်။" },
+        { q: "Puzzle H-06: အလျားနှင့် အနံ အချိုး 4 : 3 ရှိပြီး ဧရိယာ 48 cm² ရှိသော စတုဂံ၏ အလျား မည်မျှနည်း။", choices: ["8 cm", "6 cm", "12 cm", "4 cm"], answer: 0, explain: "12k² = 48 ⇒ k = 2 ⇒ အလျား = 8 cm ဖြစ်သည်။" },
+        { q: "Puzzle H-07: တြိဂံနှစ်ခု၏ ဧရိယာအချိုး 5 : 3 ဖြစ်ပြီး အမြင့်တူလျှင် အခြေအချိုးမှာ မည်သို့နည်း။", choices: ["5 : 3", "3 : 5", "25 : 9", "15 : 1"], answer: 0, explain: "5 : 3 ဖြစ်သည်။" },
+        { q: "Puzzle H-08: အနား 5 cm, 12 cm, 13 cm ရှိသော ထောင့်မှန်တြိဂံဧရိယာ မည်မျှနည်း။", choices: ["30 cm²", "60 cm²", "78 cm²", "65 cm²"], answer: 0, explain: "½ × 5 × 12 = 30 cm² ဖြစ်သည်။" },
+        { q: "Puzzle H-09: အပြိုင်အနား 7 cm, 9 cm နှင့် ဧရိယာ 48 cm² ရှိသော Trapezoid ၏ အမြင့် မည်မျှနည်း။", choices: ["6 cm", "8 cm", "4 cm", "12 cm"], answer: 0, explain: "½ × 16 × h = 48 ⇒ h = 6 cm ဖြစ်သည်။" },
+        { q: "Puzzle H-10: စတုရန်းတစ်ခု၏ ဧရိယာ 121 cm² ဆိုလျှင် ပတ်လည်အရှည် မည်မျှနည်း။", choices: ["44 cm", "22 cm", "11 cm", "48 cm"], answer: 0, explain: "အနား = 11 cm ⇒ 4 × 11 = 44 cm ဖြစ်သည်။" },
+        { q: "Puzzle H-11: (x + 2) cm အနားရှိ စတုရန်းဧရိယာ 64 cm² ဆိုလျှင် x ကို ရှာပါ။", choices: ["6", "8", "4", "10"], answer: 0, explain: "x + 2 = 8 ⇒ x = 6။" },
+        { q: "Puzzle H-12: အခြေကို 4 ဆ တိုးလိုက်လျှင် (အမြင့်မပြောင်း) တြိဂံဧရိယာမှာ ဘယ်နှစ်ဆ ဖြစ်မည်နည်း။", choices: ["4 ဆ", "2 ဆ", "8 ဆ", "16 ဆ"], answer: 0, explain: "4 ဆ ဖြစ်သည်။" },
+        { q: "Puzzle H-13: 25 cm × 16 cm ထောင့်မှန်စတုဂံနှင့် ဧရိယာတူသော စတုရန်း၏ အနား မည်မျှနည်း။", choices: ["20 cm", "400 cm", "41 cm", "25 cm"], answer: 0, explain: "√400 = 20 cm ဖြစ်သည်။" },
+        { q: "Puzzle H-14: 45° ကဏ္ဍဧရိယာ 19.25 cm² ရှိသော စက်ဝိုင်းတစ်ခုလုံး၏ ဧရိယာ မည်မျှနည်း။", choices: ["154 cm²", "77 cm²", "308 cm²", "38.5 cm²"], answer: 0, explain: "19.25 × 8 = 154 cm² ဖြစ်သည်။" },
+        { q: "Puzzle H-15: အလျား 12 cm, အနံ 10 cm စတုဂံပတ်လည် 1 cm လမ်းဧရိယာ မည်မျှနည်း။", choices: ["48 cm²", "120 cm²", "168 cm²", "44 cm²"], answer: 0, explain: "(14 × 12) - (12 × 10) = 168 - 120 = 48 cm² ဖြစ်သည်။" }
+      ]
+    };
+
+    const gridEl = document.getElementById("videoGrid4x4");
+    const gridView = document.getElementById("videoGridView");
+    const detailView = document.getElementById("detailView");
+    const backToGridBtn = document.getElementById("backToGridBtn");
+
+    let currentVideo = areaVideos[0];
+    let currentMode = "questions";
+    let currentLevel = null;
+    let currentTenItems = [];
+    let userSelections = {};
+
+    function createIframeHTML(v) {
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${v.embedId}?rel=0" title="${v.titleEn}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+    }
+
+    const activeVideos = areaVideos.filter((v) => v.embedId && v.embedId.trim() !== "");
+    activeVideos.forEach((video) => {
+      const card = document.createElement("article");
+      card.className = "video-slot-card";
+      card.innerHTML = `
+        <div class="video-card-top"><span class="module-num">VID ${String(video.id).padStart(2, "0")}</span><span class="coord-tag">AREA</span></div>
+        <div class="video-frame-wrapper">${createIframeHTML(video)}</div>
+        <div class="video-card-meta"><h3 class="video-mm-title">${video.titleMm}</h3><p class="video-en-sub">${video.titleEn}</p></div>
+        <button type="button" class="learn-btn"><span>လေ့လာရန် နှိပ်ပါ</span><span class="arrow">→</span></button>
+      `;
+      card.querySelector(".learn-btn").addEventListener("click", () => openDetailView(video));
+      gridEl.appendChild(card);
+    });
+
+    function shuffleQuestionChoices(item) {
+      const pairs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+      }
+      return { q: item.q, choices: pairs.map((p) => p.text), answer: pairs.findIndex((p) => p.isCorrect), explain: item.explain };
+    }
+
+    function pickTenRandom(sourceList) {
+      const copy = [...sourceList];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 10).map(shuffleQuestionChoices);
+    }
+
+    function resetSessionUI() {
+      currentLevel = null; currentTenItems = []; userSelections = {};
+      document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("levelPlaceholderNotice").style.display = "block";
+      document.getElementById("activeSessionBox").style.display = "none";
+      document.getElementById("scoreResultBox").style.display = "none";
+    }
+
+    function setModeUI(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
+    }
+
+    function openDetailView(video, options = {}) {
+      currentVideo = video;
+      document.getElementById("detailSlotBadge").textContent = `VIDEO #${String(video.id).padStart(2, "0")} // AREA CALCULATIONS`;
+      document.getElementById("detailVideoTitle").textContent = video.titleMm;
+      document.getElementById("detailVideoSub").textContent = video.titleEn;
+      document.getElementById("detailPlayerContainer").innerHTML = createIframeHTML(video);
+      resetSessionUI();
+      if (options.mode) setModeUI(options.mode);
+      gridView.style.display = "none";
+      detailView.style.display = "block";
+      if (options.level && questionsPool[options.level]) {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.toggle("active", b.dataset.level === options.level));
+        startRandomTenSession(options.level);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backToGridBtn.addEventListener("click", () => {
+      localStorage.removeItem("bog-return-state");
+      document.getElementById("detailPlayerContainer").innerHTML = "";
+      detailView.style.display = "none";
+      gridView.style.display = "block";
+    });
+
+    document.querySelectorAll(".mode-tab-btn[data-mode]").forEach((tab) => {
+      tab.addEventListener("click", () => { setModeUI(tab.dataset.mode); if (currentLevel) startRandomTenSession(currentLevel); });
+    });
+
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startRandomTenSession(btn.dataset.level);
+      });
+    });
+
+    function startRandomTenSession(level) {
+      currentLevel = level;
+      const pool = currentMode === "questions" ? questionsPool[level] : puzzlesPool[level];
+      currentTenItems = pickTenRandom(pool);
+      userSelections = {};
+      document.getElementById("levelPlaceholderNotice").style.display = "none";
+      document.getElementById("activeSessionBox").style.display = "block";
+      document.getElementById("scoreResultBox").style.display = "none";
+      document.getElementById("sessionMetaText").textContent = `MODE // ${currentMode.toUpperCase()} • LEVEL // ${level.toUpperCase()} • 10 RANDOM FROM ${pool.length}`;
+      renderTenItems();
+      updateAnsweredCounter();
+    }
+
+    function renderTenItems() {
+      const qList = document.getElementById("activeQuestionsList");
+      const letters = ["A", "B", "C", "D"];
+      qList.innerHTML = currentTenItems.map((item, idx) => `
+        <div class="question-slot-card">
+          <div class="question-slot-head"><span class="module-num">#${String(idx + 1).padStart(2, "0")} / 10</span><span class="coord-tag">${currentLevel.toUpperCase()}</span></div>
+          <p class="question-text">${item.q}</p>
+          <div class="choice-pills">
+            ${item.choices.map((cText, cIdx) => `
+              <button type="button" class="choice-option-btn ${userSelections[idx] === cIdx ? "selected" : ""}" data-q-index="${idx}" data-c-index="${cIdx}">
+                <strong>${letters[cIdx]}.</strong><span>${cText}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      qList.querySelectorAll(".choice-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          userSelections[Number(btn.dataset.qIndex)] = Number(btn.dataset.cIndex);
+          btn.parentElement.querySelectorAll(".choice-option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    function updateAnsweredCounter() {
+      document.getElementById("answeredCounterText").textContent = `ဖြေဆိုပြီး: ${Object.keys(userSelections).length} / ${currentTenItems.length}`;
+    }
+
+    document.getElementById("reshuffleBtn").addEventListener("click", () => { if (currentLevel) startRandomTenSession(currentLevel); });
+
+    document.getElementById("submitAnswersBtn").addEventListener("click", () => {
+      const total = currentTenItems.length;
+      const done = Object.keys(userSelections).length;
+      if (done < total) {
+        alert(`မေးခွန်း/Puzzle ${total} ပုဒ်လုံးကို အရင်ဖြေဆိုပါ။ (${done}/${total} ဖြေဆိုပြီးပါပြီ)`);
+        return;
+      }
+
+      let score = 0;
+      const wrongItems = [];
+      const letters = ["A", "B", "C", "D"];
+      currentTenItems.forEach((item, idx) => {
+        const chosen = userSelections[idx];
+        if (chosen === item.answer) score += 1;
+        else wrongItems.push({
+          number: idx + 1, question: item.q,
+          userAnswer: `${letters[chosen]}. ${item.choices[chosen]}`,
+          correctAnswer: `${letters[item.answer]}. ${item.choices[item.answer]}`,
+          explain: item.explain
+        });
+      });
+
+      localStorage.setItem("bog-return-state", JSON.stringify({ page: "area.html", videoId: currentVideo.id, mode: currentMode, level: currentLevel }));
+      localStorage.setItem("bog-last-review", JSON.stringify({
+        moduleName: "ဧရိယာများ ရှာခြင်း (Area Calculations)",
+        videoTitle: currentVideo.titleMm,
+        mode: currentMode === "questions" ? "ဧရိယာ မေးခွန်းများ" : "ဧရိယာ Puzzles",
+        level: currentLevel.toUpperCase(),
+        score, total, wrongItems, returnUrl: "area.html"
+      }));
+
+      const scoreBox = document.getElementById("scoreResultBox");
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `
+        <span class="coord-tag">RESULT // QUIZ COMPLETED</span>
+        <div class="score-big">${score} / ${total} မှတ်</div>
+        <p class="placeholder-desc">မှန်ကန်သော အဖြေ ${score} ပုဒ် • မှားယွင်းသော အဖြေ ${wrongItems.length} ပုဒ်</p>
+        <div class="score-actions">
+          ${wrongItems.length > 0 ? `<a href="review.html" class="launch-btn"><span>မှားသွားသော အဖြေများ ပြန်ကြည့်ရန် (REVIEW)</span><span class="arrow">→</span></a>` : `<span class="formula-tag">အားလုံး မှန်ကန်ပါသည်!</span>`}
+          <button type="button" class="secondary-action-btn" onclick="startRandomTenSession('${currentLevel}')"><span>↻ အသစ် ၁၀ ပုဒ် ထပ်ဖြေရန်</span></button>
+        </div>
+      `;
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    (function restoreFromReviewIfNeeded() {
+      if (new URLSearchParams(window.location.search).get("fromReview") !== "1") return;
+      const raw = localStorage.getItem("bog-return-state");
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        localStorage.removeItem("bog-return-state");
+        const target = areaVideos.find((v) => v.id === saved.videoId) || activeVideos[0] || areaVideos[0];
+        if (target) openDetailView(target, { mode: saved.mode, level: saved.level });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
