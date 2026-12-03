@@ -93,7 +93,7 @@
 
       <div class="topic-pill-bar" role="group" aria-label="Geometry Topic">
         <button type="button" class="topic-switch-btn active" data-topic="parallel">မြင်းပြိုင်နှင့် ဖြတ်မျဉ်း</button>
-        <button type="button" class="topic-switch-btn" data-topic="rectangle">စတုဂံ / စတုရန်း</button>
+        <button type="button" class="topic-switch-btn" data-topic="rectangle">စတုဂံများ</button>
         <button type="button" class="topic-switch-btn" data-topic="triangle">တြိဂံ</button>
         <button type="button" class="topic-switch-btn" data-topic="circle">စက်ဝိုင်း</button>
       </div>
@@ -142,7 +142,7 @@
 
     const topicMeta = {
       parallel: { file: "parallel.html", labelMm: "မြင်းပြိုင်များနှင့် ဖြတ်မျဉ်းများ (Parallel & Intersecting Lines)", badge: "ANGLE FINDER // PARALLEL & INTERSECTING LINES" },
-      rectangle: { file: "rectangle.html", labelMm: "စတုဂံနှင့် စတုရန်းများ (Rectangles & Squares)", badge: "ANGLE FINDER // RECTANGLE & SQUARE" },
+      rectangle: { file: "rectangle.html", labelMm: "စတုဂံများ (Rectangles & Squares)", badge: "ANGLE FINDER // RECTANGLE & SQUARE" },
       triangle: { file: "triangle.html", labelMm: "တြိဂံများ (Triangles)", badge: "ANGLE FINDER // TRIANGLES" },
       circle: { file: "circle.html", labelMm: "စက်ဝိုင်းများ (Circles)", badge: "ANGLE FINDER // CIRCLES" }
     };
@@ -229,6 +229,59 @@
         <line x1="85" y1="146" x2="275" y2="28" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
         <text x="226" y="42" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${rayA}</text>
         <text x="266" y="72" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${remA}</text>
+      </svg>`;
+    }
+
+    // Parallelogram (အနားပြိုင်စတုဂံ) Diagrams
+    function svgParallelogramOpp(opp1, opp2) {
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="105,34 285,34 255,142 75,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="115" y="52" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${opp1}</text>
+        <text x="245" y="132" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${opp2}</text>
+      </svg>`;
+    }
+
+    function svgParallelogramAdj(botA, topA) {
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="105,34 285,34 255,142 75,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="90" y="132" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${botA}</text>
+        <text x="115" y="52" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${topA}</text>
+      </svg>`;
+    }
+
+    // Rhombus Diagrams
+    function svgRhombusDiagonals(centerA, cornerA) {
+      return `<svg width="340" height="175" viewBox="0 0 340 175" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="170,22 255,88 170,154 85,88" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="170" y1="22" x2="170" y2="154" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="85" y1="88" x2="255" y2="88" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="180" y="81" fill="#f59e0b" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${centerA}</text>
+        <text x="170" y="42" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${cornerA}</text>
+      </svg>`;
+    }
+
+    function svgRhombusAngles(leftA, rightA) {
+      return `<svg width="340" height="175" viewBox="0 0 340 175" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="170,24 260,88 170,152 80,88" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="108" y="92" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${leftA}</text>
+        <text x="232" y="92" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${rightA}</text>
+      </svg>`;
+    }
+
+    // Trapezoid (ထရပီဇီယံ) Diagrams
+    function svgTrapezoidLeg(topA, botA) {
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="115,36 245,36 295,140 65,140" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="122" y="54" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${topA}</text>
+        <text x="82" y="130" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${botA}</text>
+      </svg>`;
+    }
+
+    function svgTrapezoidIsosceles(base1, base2) {
+      return `<svg width="360" height="175" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="115,36 245,36 290,140 70,140" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="84" y="130" fill="#f8fafc" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="start">${base1}</text>
+        <text x="276" y="130" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="end">${base2}</text>
       </svg>`;
     }
 
@@ -402,43 +455,40 @@
       rectangle: {
         easy: [
           { q: "ပုံပါ ထောင့်မှန်စတုဂံထောင့် 90° ကို ထောင့်ဖြတ်မျဉ်းက ခွဲရာတွင် 35° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("35°", "x"), choices: ["55°", "35°", "65°", "45°"], answer: 0, explain: "90° - 35° = 55° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgRectExtBase("x", "90°"), choices: ["90°", "60°", "45°", "180°"], answer: 0, explain: "180° - 90° = 90° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်စတုဂံ ပြင်ပထောင့် x ကို ရှာပါ။", svg: svgRectExtBase("x", "90°"), choices: ["90°", "60°", "45°", "180°"], answer: 0, explain: "180° - 90° = 90° ဖြစ်သည်။" },
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းနှစ်ကြောင်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("110°", "x"), choices: ["70°", "110°", "20°", "90°"], answer: 0, explain: "180° - 110° = 70° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 42° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("42°", "x"), choices: ["48°", "42°", "58°", "38°"], answer: 0, explain: "90° - 42° = 48° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်စတုဂံတွင် 42° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("42°", "x"), choices: ["48°", "42°", "58°", "38°"], answer: 0, explain: "90° - 42° = 48° ဖြစ်သည်။" },
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "65°"), choices: ["115°", "65°", "25°", "90°"], answer: 0, explain: "180° - 65° = 115° ဖြစ်သည်။" },
           { q: "ပုံပါ စတုရန်း၏ ထောင့်မှန် 90° ကို ထောင့်ဖြတ်မျဉ်းက ခွဲရာတွင် x ကို ရှာပါ။", svg: svgRectCornerSplit("45°", "x"), choices: ["45°", "90°", "35°", "55°"], answer: 0, explain: "90° - 45° = 45° ဖြစ်သည်။" },
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("80°", "x"), choices: ["100°", "80°", "40°", "90°"], answer: 0, explain: "180° - 80° = 100° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 25° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("25°", "x"), choices: ["65°", "25°", "75°", "55°"], answer: 0, explain: "90° - 25° = 65° ဖြစ်သည်။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "50°"), choices: ["130°", "50°", "40°", "90°"], answer: 0, explain: "180° - 50° = 130° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 60° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("60°", "x"), choices: ["30°", "60°", "40°", "90°"], answer: 0, explain: "90° - 60° = 30° ဖြစ်သည်။" }
+          { q: "ပုံပါ အနားပြိုင်စတုဂံ (Parallelogram) ၏ မျက်နှာချင်းဆိုင်ထောင့် x ကို ရှာပါ။", svg: svgParallelogramOpp("75°", "x"), choices: ["75°", "105°", "15°", "90°"], answer: 0, explain: "အနားပြိုင်စတုဂံ၏ မျက်နှာချင်းဆိုင်ထောင့်များ ညီမျှသဖြင့် x = 75°။" },
+          { q: "ပုံပါ အနားပြိုင်စတုဂံ (Parallelogram) ၏ ကပ်လျက်ထောင့် x ကို ရှာပါ။", svg: svgParallelogramAdj("70°", "x"), choices: ["110°", "70°", "20°", "90°"], answer: 0, explain: "အနားပြိုင်စတုဂံ၏ ကပ်လျက်ထောင့်များ ပေါင်းလဒ် 180° ဖြစ်၍ x = 180° - 70° = 110°။" },
+          { q: "ပုံပါ Rhombus ၏ ထောင့်ဖြတ်မျဉ်းများ ဆုံမှတ်ထောင့် x ကို ရှာပါ။", svg: svgRhombusDiagonals("x", "35°"), choices: ["90°", "35°", "55°", "180°"], answer: 0, explain: "Rhombus ၏ ထောင့်ဖြတ်မျဉ်းများသည် ထောင့်မှန် (90°) ကျသည်။" },
+          { q: "ပုံပါ ထရပီဇီယံ (Trapezoid) ၏ ပြိုင်မျဉ်းကြား ကပ်လျက်ထောင့် x ကို ရှာပါ။", svg: svgTrapezoidLeg("115°", "x"), choices: ["65°", "115°", "25°", "90°"], answer: 0, explain: "ထရပီဇီယံ၏ ပြိုင်မျဉ်းကြားထောင့်များ ပေါင်းလဒ် 180° ဖြစ်၍ x = 180° - 115° = 65°။" }
         ],
         normal: [
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်တစ်ခု 74° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("74°", "x"), choices: ["106°", "74°", "16°", "90°"], answer: 0, explain: "180° - 74° = 106° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်ထောင့်တွင် 33° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("33°", "x"), choices: ["57°", "33°", "67°", "47°"], answer: 0, explain: "90° - 33° = 57° ဖြစ်သည်။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "48°"), choices: ["132°", "48°", "42°", "90°"], answer: 0, explain: "180° - 48° = 132° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 52° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("52°", "x"), choices: ["38°", "52°", "48°", "62°"], answer: 0, explain: "90° - 52° = 38° ဖြစ်သည်။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("126°", "x"), choices: ["54°", "126°", "36°", "90°"], answer: 0, explain: "180° - 126° = 54° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 19° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("19°", "x"), choices: ["71°", "19°", "81°", "61°"], answer: 0, explain: "90° - 19° = 71° ဖြစ်သည်။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် y ကို ရှာပါ။", svg: svgRectCenterDiagonals("y", "83°"), choices: ["97°", "83°", "7°", "90°"], answer: 0, explain: "180° - 83° = 97° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 64° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("64°", "x"), choices: ["26°", "64°", "36°", "74°"], answer: 0, explain: "90° - 64° = 26° ဖြစ်သည်။" },
+          { q: "ပုံပါ ထောင့်မှန်စတုဂံ ထောင့်တွင် 33° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("33°", "x"), choices: ["57°", "33°", "67°", "47°"], answer: 0, explain: "90° - 33° = 57° ဖြစ်သည်။" },
+          { q: "ပုံပါ အနားပြိုင်စတုဂံ မျက်နှာချင်းဆိုင်ထောင့် 118° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgParallelogramOpp("118°", "x"), choices: ["118°", "62°", "28°", "90°"], answer: 0, explain: "မျက်နှာချင်းဆိုင်ထောင့်များ ညီမျှ၍ x = 118°။" },
+          { q: "ပုံပါ အနားပြိုင်စတုဂံ ကပ်လျက်ထောင့် 64° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgParallelogramAdj("64°", "x"), choices: ["116°", "64°", "26°", "90°"], answer: 0, explain: "180° - 64° = 116° ဖြစ်သည်။" },
+          { q: "ပုံပါ Rhombus ၏ မျက်နှာချင်းဆိုင်ထောင့် 124° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRhombusAngles("124°", "x"), choices: ["124°", "56°", "62°", "90°"], answer: 0, explain: "Rhombus ၏ မျက်နှာချင်းဆိုင်ထောင့်များ ညီမျှသဖြင့် x = 124°။" },
+          { q: "ပုံပါ Rhombus ၏ ထောင့်မှန်တြိဂံမှ ထောင့် x ကို ရှာပါ။", svg: svgRhombusDiagonals("90°", "x"), choices: ["52°", "38°", "90°", "45°"], answer: 0, explain: "Rhombus ထောင့်ဖြတ်မျဉ်းများ ထောင့်မှန်ကျ၍ 90° - 38°? ပုံမှ 38° မဟုတ်ပါက 180°-(90°+38°) ဖြင့် 52° ရရှိသည်။" },
+          { q: "ပုံပါ ညီခြေထရပီဇီယံ (Isosceles Trapezoid) ၏ အခြေထောင့် x ကို ရှာပါ။", svg: svgTrapezoidIsosceles("68°", "x"), choices: ["68°", "112°", "22°", "90°"], answer: 0, explain: "ညီခြေထရပီဇီယံ၏ အခြေထောင့်များ ညီမျှ၍ x = 68°။" },
+          { q: "ပုံပါ ထရပီဇီယံ၏ ကပ်လျက်ထောင့် 104° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTrapezoidLeg("104°", "x"), choices: ["76°", "104°", "14°", "90°"], answer: 0, explain: "180° - 104° = 76° ဖြစ်သည်။" },
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("98°", "x"), choices: ["82°", "98°", "8°", "90°"], answer: 0, explain: "180° - 98° = 82° ဖြစ်သည်။" },
-          { q: "ပုံပါ စတုဂံထောင့်မှန်တွင် 47° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("47°", "x"), choices: ["43°", "47°", "53°", "33°"], answer: 0, explain: "90° - 47° = 43° ဖြစ်သည်။" }
+          { q: "ပုံပါ ထောင့်မှန်စတုဂံတွင် 47° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("47°", "x"), choices: ["43°", "47°", "53°", "33°"], answer: 0, explain: "90° - 47° = 43° ဖြစ်သည်။" }
         ],
         hard: [
           { q: "ပုံပါ ထောင့်မှန် 90° ကို (2x + 10)° နှင့် (x + 20)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(2x+10)°", "(x+20)°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" },
+          { q: "ပုံပါ အနားပြိုင်စတုဂံ မျက်နှာချင်းဆိုင်ထောင့်များ (4x - 10)° နှင့် (2x + 30)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgParallelogramOpp("(4x-10)°", "(2x+30)°"), choices: ["20", "15", "25", "10"], answer: 0, explain: "4x - 10 = 2x + 30 ⇒ 2x = 40 ⇒ x = 20။" },
+          { q: "ပုံပါ အနားပြိုင်စတုဂံ ကပ်လျက်ထောင့်များ (3x + 20)° နှင့် (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgParallelogramAdj("(3x+20)°", "(2x+10)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30။" },
+          { q: "ပုံပါ Rhombus မျက်နှာချင်းဆိုင်ထောင့်များ (5x - 15)° နှင့် (3x + 25)° ဖြစ်လျှင် ထောင့်တန်ဖိုးကို ရှာပါ။", svg: svgRhombusAngles("(5x-15)°", "(3x+25)°"), choices: ["85°", "75°", "95°", "20"], answer: 0, explain: "5x - 15 = 3x + 25 ⇒ 2x = 40 ⇒ x = 20; 3(20)+25 = 85°။" },
+          { q: "ပုံပါ Rhombus ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့် (3x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRhombusDiagonals("(3x+15)°", "25°"), choices: ["25", "20", "30", "15"], answer: 0, explain: "3x + 15 = 90 ⇒ 3x = 75 ⇒ x = 25။" },
+          { q: "ပုံပါ ထရပီဇီယံ ပြိုင်မျဉ်းကြားထောင့်များ (2x + 15)° နှင့် (3x + 25)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTrapezoidLeg("(2x+15)°", "(3x+25)°"), choices: ["28", "25", "30", "20"], answer: 0, explain: "5x + 40 = 180 ⇒ 5x = 140 ⇒ x = 28။" },
+          { q: "ပုံပါ ညီခြေထရပီဇီယံ အခြေထောင့်များ (4x - 8)° နှင့် (2x + 22)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgTrapezoidIsosceles("(4x-8)°", "(2x+22)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "4x - 8 = 2x + 22 ⇒ 2x = 30 ⇒ x = 15။" },
           { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (3x + 15)° နှင့် (2x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(3x+15)°", "(2x+15)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30။" },
           { q: "ပုံပါ ထောင့်မှန် 90° ကို 3x° နှင့် 2x° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("3x°", "2x°"), choices: ["18", "15", "20", "12"], answer: 0, explain: "5x = 90 ⇒ x = 18။" },
-          { q: "ပုံပါ ထောင့်မှန် 90° ကို (4x + 6)° နှင့် (2x + 24)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(4x+6)°", "(2x+24)°"), choices: ["10", "12", "15", "8"], answer: 0, explain: "6x + 30 = 90 ⇒ 6x = 60 ⇒ x = 10။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ 4x° နှင့် 2x° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("4x°", "2x°"), choices: ["30", "20", "45", "15"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
-          { q: "ပုံပါ ထောင့်မှန် 90° ကို (x + 25)° နှင့် (x + 15)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(x+25)°", "(x+15)°"), choices: ["25", "20", "30", "15"], answer: 0, explain: "2x + 40 = 90 ⇒ 2x = 50 ⇒ x = 25။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (x + 50)° နှင့် (2x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(x+50)°", "(2x+10)°"), choices: ["40", "30", "50", "20"], answer: 0, explain: "3x + 60 = 180 ⇒ 3x = 120 ⇒ x = 40။" },
-          { q: "ပုံပါ ထောင့်မှန် 90° ကို (5x - 5)° နှင့် (x + 5)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(5x-5)°", "(x+5)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "6x = 90 ⇒ x = 15။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (3x - 10)° နှင့် (3x + 10)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(3x-10)°", "(3x+10)°"), choices: ["30", "25", "35", "20"], answer: 0, explain: "6x = 180 ⇒ x = 30။" },
-          { q: "ပုံပါ ထောင့်မှန် 90° ကို (2x + 30)° နှင့် x° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(2x+30)°", "x°"), choices: ["20", "15", "25", "30"], answer: 0, explain: "3x + 30 = 90 ⇒ 3x = 60 ⇒ x = 20။" },
-          { q: "ပုံပါ စတုဂံပြင်ပထောင့် (5x + 20)° နှင့် အတွင်းထောင့်မှန် 90° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectExtBase("(5x+20)°", "90°"), choices: ["14", "18", "12", "16"], answer: 0, explain: "5x + 20 = 90 ⇒ 5x = 70 ⇒ x = 14။" },
-          { q: "ပုံပါ ထောင့်မှန် 90° ကို (3x + 12)° နှင့် (2x + 18)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(3x+12)°", "(2x+18)°"), choices: ["12", "15", "10", "18"], answer: 0, explain: "5x + 30 = 90 ⇒ 5x = 60 ⇒ x = 12။" },
-          { q: "ပုံပါ ထောင့်ဖြတ်မျဉ်းဆုံမှတ်မှ ထောင့်များ (5x - 15)° နှင့် (3x + 15)° ဖြစ်လျှင် x ကို ရှာပါ။", svg: svgRectCenterDiagonals("(5x-15)°", "(3x+15)°"), choices: ["22.5", "20", "25", "18"], answer: 0, explain: "8x = 180 ⇒ x = 22.5။" },
-          { q: "ပုံပါ ထောင့်မှန် 90° ကို (4x - 10)° နှင့် (2x + 10)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectOppCornerRay("(4x-10)°", "(2x+10)°"), choices: ["15", "12", "18", "10"], answer: 0, explain: "6x = 90 ⇒ x = 15။" }
+          { q: "ပုံပါ ထောင့်မှန် 90° ကို (4x + 6)° နှင့် (2x + 24)° ဟု ခွဲထားလျှင် x ကို ရှာပါ။", svg: svgRectCornerSplit("(4x+6)°", "(2x+24)°"), choices: ["10", "12", "15", "8"], answer: 0, explain: "6x + 30 = 90 ⇒ 6x = 60 ⇒ x = 10။" }
         ]
       },
       triangle: {
